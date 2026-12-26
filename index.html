@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HemaDose" />
+  <title>HemaDose — حاسبة جرعات أورام الدم</title>
+  <link id="pwa-manifest" rel="manifest" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-2: #1d6fa5;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #10b981;
+      --warn-bg: #fffbeb;
+      --warn-bd: #f59e0b;
+      --err-bg: #fef2f2;
+      --err-bd: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(15, 76, 129, 0.22);
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 13px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.05s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+
+    main {
+      max-width: 920px;
+      margin: 18px auto 48px;
+      padding: 0 14px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-row input { flex: 1; min-width: 0; }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid rgba(29, 111, 165, 0.35);
+      border-color: var(--primary-2);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .kpi-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .kpi .k-label { font-size: 12px; color: var(--muted); }
+    .kpi .k-val { font-size: 20px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+    .alert {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      margin-top: 10px;
+      border-right: 4px solid;
+    }
+
+    .alert-err { background: var(--err-bg); border-color: var(--err-bd); color: #7f1d1d; }
+    .alert-warn { background: var(--warn-bg); border-color: var(--warn-bd); color: #78350f; }
+    .alert-ok { background: var(--ok-bg); border-color: var(--ok-bd); color: #064e3b; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .pill-warn { background: #fef3c7; color: #92400e; }
+
+    .hidden { display: none !important; }
+
+    .print-header, .print-sign { display: none; }
+
+    @media print {
+      body { background: #fff; }
+      header.app-header, .no-print, .chips { display: none !important; }
+      main { margin: 0; max-width: 100%; padding: 0; gap: 10px; }
+      .card { border: 1px solid #94a3b8; box-shadow: none; break-inside: avoid; }
+      .print-header {
+        display: block;
+        border-bottom: 2px solid #0f4c81;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+      }
+      .print-sign {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 24px;
+        padding-top: 12px;
+        border-top: 1px dashed #64748b;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">HD</div>
+        <div>
+          <h1>HemaDose</h1>
+          <p>حاسبة جرعات بروتوكولات أورام الدم (Du Bois BSA)</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <button type="button" class="btn btn-ghost" id="btn-install" hidden>تثبيت التطبيق</button>
+        <button type="button" class="btn btn-light" id="btn-print">طباعة / PDF</button>
+        <button type="button" class="btn btn-ghost" id="btn-export">حفظ كملف (.txt)</button>
+        <button type="button" class="btn btn-ghost" id="btn-reset">إعادة ضبط</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="print-header">
+      <h2 style="margin:0;color:#0f4c81;">HemaDose — ورقة حساب جرعات العلاج الكيماوي</h2>
+      <div id="print-meta" style="font-size:12.5px;color:#334155;margin-top:4px;"></div>
+    </div>
+
+    <section class="card">
+      <h2 class="step-title"><span class="step-num">1</span> اختيار البروتوكول العلاجي</h2>
+      <div class="grid-2">
+        <label class="field">
+          ابحث أو اكتب اسم البروتوكول
+          <input type="text" id="protocol-search" list="protocol-datalist" placeholder="مثال: R-CHOP, ABVD, BEACOPP, R-ICE..." autocomplete="off" />
+          <datalist id="protocol-datalist"></datalist>
+        </label>
+        <label class="field">
+          معرّف المريض / MRN (اختياري للطباعة)
+          <input type="text" id="patient-id" placeholder="مثال: MRN-2026-041" />
+        </label>
+      </div>
+      <div class="chips" id="protocol-chips"></div>
+      <div id="protocol-summary" class="alert alert-ok hidden"></div>
+    </section>
+
+    <section class="card hidden" id="step-anthropometrics">
+      <h2 class="step-title"><span class="step-num">2</span> الطول والوزن وحساب BSA (Du Bois)</h2>
+      <div class="grid-2">
+        <label class="field">
+          الوزن
+          <div class="input-row">
+            <input type="number" id="weight-val" step="0.1" min="0" placeholder="مثال: 75" />
+            <select id="weight-unit" style="max-width:95px;">
+              <option value="kg">kg</option>
+              <option value="lb">lb</option>
+            </select>
+          </div>
+        </label>
+        <label class="field">
+          الطول
+          <div class="input-row">
+            <input type="number" id="height-val" step="0.1" min="0" placeholder="مثال: 172" />
+            <select id="height-unit" style="max-width:95px;">
+              <option value="cm">cm</option>
+              <option value="m">m</option>
+            </select>
+          </div>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <label><input type="checkbox" id="cap-bsa" /> تحديد سقف BSA عند 2.0 m² (حسب السياسة المحلية)</label>
+        <label><input type="checkbox" id="apply-caps" checked /> تطبيق الحدود القصوى للأدوية (مثل Vincristine 2 mg)</label>
+      </div>
+
+      <div class="kpi-box">
+        <div class="kpi">
+          <div class="k-label">الوزن الموحّد</div>
+          <div class="k-val" id="kpi-kg">—</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">الطول الموحّد</div>
+          <div class="k-val" id="kpi-cm">—</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">BSA (Du Bois)</div>
+          <div class="k-val" id="kpi-bsa">—</div>
+        </div>
+      </div>
+
+      <div id="anthro-alerts"></div>
+    </section>
+
+    <section class="card hidden" id="step-organ">
+      <h2 class="step-title"><span class="step-num">3</span> تقييم القصور الكلوي والكبدي</h2>
+      <div class="grid-3">
+        <label class="field">
+          قصور كلوي
+          <select id="renal-status">
+            <option value="none">لا</option>
+            <option value="aki">نعم — حاد (AKI)</option>
+            <option value="ckd">نعم — مزمن (CKD)</option>
+          </select>
+        </label>
+        <label class="field hidden" id="crcl-wrap">
+          تصفية الكرياتينين CrCl (mL/min)
+          <input type="number" id="crcl-val" step="1" min="0" placeholder="مثال: 45" />
+        </label>
+        <label class="field">
+          قصور كبدي
+          <select id="hepatic-status">
+            <option value="no">لا</option>
+            <option value="yes">نعم</option>
+          </select>
+        </label>
+        <label class="field hidden" id="bili-wrap">
+          البيليروبين الكلي Bilirubin (mg/dL)
+          <input type="number" id="bili-val" step="0.1" min="0" placeholder="مثال: 2.4" />
+        </label>
+      </div>
+      <div id="organ-alerts"></div>
+    </section>
+
+    <section class="card hidden" id="step-doses">
+      <h2 class="step-title"><span class="step-num">4</span> الجرعات المحسوبة والتعديلات الإرشادية</h2>
+      <div id="dose-gate-msg"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الدواء</th>
+              <th>الجرعة القياسية</th>
+              <th>الأيام</th>
+              <th>التعديل المقترح</th>
+              <th>الجرعة المحسوبة</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody id="dose-tbody"></tbody>
+        </table>
+      </div>
+      <div class="alert alert-warn" style="margin-top:12px;">
+        تنبيه: القيم الحسابية إرشادية للمراجعة السريرية المزدوجة (الطبيب المختص + الصيدلي السريري) ولا تُغني عن بروتوكول المركز المعتمد.
+      </div>
+      <div class="print-sign">
+        <div>توقيع الطبيب المختص: ______________________</div>
+        <div>توقيع الصيدلي السريري: ____________________</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PROTOCOLS = {
+      "R-CHOP": {
+        name: "R-CHOP (DLBCL)",
+        cycle: "كل 21 يوماً",
+        drugs: [
+          { name: "Rituximab", dose: 375, unit: "mg/m2", days: "Day 1", capMg: null, hep: "none", renal: "none" },
+          { name: "Cyclophosphamide", dose: 750, unit: "mg/m2", days: "Day 1", capMg: null, hep: "none", renal: "cyclophosphamide" },
+          { name: "Doxorubicin", dose: 50, unit: "mg/m2", days: "Day 1", capMg: null, hep: "anthracycline", renal: "none" },
+          { name: "Vincristine", dose: 1.4, unit: "mg/m2", days: "Day 1", capMg: 2.0, hep: "vinca", renal: "none" },
+          { name: "Prednisone", dose: 100, unit: "mg", days: "Days 1–5", capMg: null, hep: "none", renal: "none", fixed: true }
+        ]
+      },
+      "ABVD": {
+        name: "ABVD (Hodgkin Lymphoma)",
+        cycle: "كل 28 يوماً (Day 1 & 15)",
+        drugs: [
+          { name: "Doxorubicin", dose: 25, unit: "mg/m2", days: "Days 1, 15", capMg: null, hep: "anthracycline", renal: "none" },
+          { name: "Bleomycin", dose: 10, unit: "IU/m2", days: "Days 1, 15", capMg: null, hep: "none", renal: "bleomycin" },
+          { name: "Vinblastine", dose: 6, unit: "mg/m2", days: "Days 1, 15", capMg: null, hep: "vinca", renal: "none" },
+          { name: "Dacarbazine", dose: 375, unit: "mg/m2", days: "Days 1, 15", capMg: null, hep: "none", renal: "none" }
+        ]
+      },
+      "BEACOPP Escalated": {
+        name: "BEACOPP Escalated",
+        cycle: "كل 21 يوماً",
+        drugs: [
+          { name: "Bleomycin", dose: 10, unit: "IU/m2", days: "Day 8", capMg: null, hep: "none", renal: "bleomycin" },
+          { name: "Etoposide", dose: 200, unit: "mg/m2", days: "Days 1–3", capMg: null, hep: "etoposide", renal: "etoposide" },
+          { name: "Doxorubicin", dose: 35, unit: "mg/m2", days: "Day 1", capMg: null, hep: "anthracycline", renal: "none" },
+          { name: "Cyclophosphamide", dose: 1250, unit: "mg/m2", days: "Day 1", capMg: null, hep: "none", renal: "cyclophosphamide" },
+          { name: "Procarbazine", dose: 100, unit: "mg/m2", days: "Days 1–7", capMg: null, hep: "none", renal: "none" },
+          { name: "Prednisone", dose: 40, unit: "mg/m2", days: "Days 1–14", capMg: null, hep: "none", renal: "none" }
+        ]
+      },
+      "R-CVP": {
+        name: "R-CVP (Follicular Lymphoma)",
+        cycle: "كل 21 يوماً",
+        drugs: [
+          { name: "Rituximab", dose: 375, unit: "mg/m2", days: "Day 1", capMg: null, hep: "none", renal: "none" },
+          { name: "Cyclophosphamide", dose: 750, unit: "mg/m2", days: "Day 1", capMg: null, hep: "none", renal: "cyclophosphamide" },
+          { name: "Vincristine", dose: 1.4, unit: "mg/m2", days: "Day 1", capMg: 2.0, hep: "vinca", renal: "none" },
+          { name: "Prednisolone", dose: 40, unit: "mg/m2", days: "Days 1–5", capMg: null, hep: "none", renal: "none" }
+        ]
+      },
+      "R-Bendamustine": {
+        name: "R-Bendamustine",
+        cycle: "كل 28 يوماً",
+        drugs: [
+          { name: "Rituximab", dose: 375, unit: "mg/m2", days: "Day 1", capMg: null, hep: "none", renal: "none" },
+          { name: "Bendamustine", dose: 90, unit: "mg/m2", days: "Days 1–2", capMg: null, hep: "bendamustine", renal: "none" }
+        ]
+      },
+      "VTD": {
+        name: "VTD (Multiple Myeloma)",
+        cycle: "كل 21 يوماً",
+        drugs: [
+          { name: "Bortezomib", dose: 1.3, unit: "mg/m2", days: "Days 1, 4, 8, 11", capMg: null, hep: "bortezomib", renal: "none" },
+          { name: "Thalidomide", dose: 100, unit: "mg", days: "Days 1–21", capMg: null, hep: "none", renal: "none", fixed: true },
+          { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4, 8–11", capMg: null, hep: "none", renal: "none", fixed: true }
+        ]
+      },
+      "R-ICE": {
+        name: "R-ICE (Salvage Lymphoma)",
+        cycle: "كل 14–21 يوماً",
+        drugs: [
+          { name: "Rituximab", dose: 375, unit: "mg/m2", days: "Day 1", capMg: null, hep: "none", renal: "none" },
+          { name: "Ifosfamide", dose: 5000, unit: "mg/m2", days: "Day 2 (مع Mesna)", capMg: null, hep: "none", renal: "ifosfamide" },
+          { name: "Carboplatin", dose: 5, unit: "AUC (إرشادي)", days: "Day 2", capMg: null, hep: "none", renal: "none", aucNote: true },
+          { name: "Etoposide", dose: 100, unit: "mg/m2", days: "Days 1–3", capMg: null, hep: "etoposide", renal: "etoposide" }
+        ]
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const state = {
+      protocolKey: "",
+      weight: "",
+      weightUnit: "kg",
+      height: "",
+      heightUnit: "cm",
+      capBsa: false,
+      applyCaps: true,
+      renalStatus: "none",
+      crcl: "",
+      hepaticStatus: "no",
+      bili: ""
+    };
+
+    function initManifest() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0f4c81"/><text x="64" y="78" text-anchor="middle" fill="#fff" font-size="48" font-family="Arial,sans-serif" font-weight="700">HD</text></svg>`;
+      const manifest = {
+        name: "HemaDose",
+        short_name: "HemaDose",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#f4f7fb",
+        theme_color: "#0f4c81",
+        icons: [{ src: "data:image/svg+xml," + encodeURIComponent(svg), sizes: "128x128", type: "image/svg+xml" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      $("pwa-manifest").href = URL.createObjectURL(blob);
+    }
+
+    function initProtocolUI() {
+      const list = $("protocol-datalist");
+      const chips = $("protocol-chips");
+      Object.keys(PROTOCOLS).forEach((key) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        list.appendChild(opt);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = key;
+        btn.dataset.key = key;
+        btn.addEventListener("click", () => selectProtocol(key));
+        chips.appendChild(btn);
+      });
+    }
+
+    function selectProtocol(key) {
+      const match = Object.keys(PROTOCOLS).find((k) => k.toLowerCase() === key.trim().toLowerCase());
+      state.protocolKey = match || "";
+      $("protocol-search").value = match || key;
+
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.key === state.protocolKey);
+      });
+
+      const summary = $("protocol-summary");
+      if (state.protocolKey) {
+        const p = PROTOCOLS[state.protocolKey];
+        summary.textContent = `البروتوكول المختار: ${p.name} — الجدولة: ${p.cycle}`;
+        summary.classList.remove("hidden");
+        $("step-anthropometrics").classList.remove("hidden");
+        $("step-organ").classList.remove("hidden");
+        $("step-doses").classList.remove("hidden");
+      } else {
+        summary.classList.add("hidden");
+        $("step-anthropometrics").classList.add("hidden");
+        $("step-organ").classList.add("hidden");
+        $("step-doses").classList.add("hidden");
+      }
+      render();
+    }
+
+    function getValidation() {
+      const anthroErr = [];
+      const anthroWarn = [];
+      const organErr = [];
+      const organWarn = [];
+
+      const wRaw = parseFloat(state.weight);
+      const hRaw = parseFloat(state.height);
+
+      let kg = NaN;
+      let cm = NaN;
+
+      if (state.weight !== "") {
+        if (!Number.isFinite(wRaw) || wRaw <= 0) {
+          anthroErr.push("الوزن يجب أن يكون رقماً موجباً.");
+        } else {
+          kg = state.weightUnit === "lb" ? wRaw * 0.45359237 : wRaw;
+          if (kg < 20 || kg > 260) anthroErr.push("الوزن خارج النطاق المنطقي للبالغين (20–260 kg).");
+          else if (kg < 40 || kg > 160) anthroWarn.push("الوزن متطرف نسبياً؛ يُنصح بمراجعة وحدة الإدخال.");
+        }
+      }
+
+      if (state.height !== "") {
+        if (!Number.isFinite(hRaw) || hRaw <= 0) {
+          anthroErr.push("الطول يجب أن يكون رقماً موجباً.");
+        } else {
+          cm = state.heightUnit === "m" ? hRaw * 100 : hRaw;
+          if (state.heightUnit === "cm" && hRaw < 3) anthroErr.push("يبدو أنك أدخلت الطول بالمتر مع اختيار cm.");
+          if (state.heightUnit === "m" && hRaw > 3) anthroErr.push("يبدو أنك أدخلت الطول بالسنتيمتر مع اختيار m.");
+          if (!anthroErr.length && (cm < 120 || cm > 230)) {
+            anthroErr.push("الطول خارج النطاق المنطقي للبالغين (120–230 cm).");
+          }
+        }
+      }
+
+      let crcl = NaN;
+      if (state.renalStatus !== "none") {
+        crcl = parseFloat(state.crcl);
+        if (state.crcl === "" || !Number.isFinite(crcl) || crcl < 0 || crcl > 200) {
+          organErr.push("أدخل قيمة CrCl صحيحة بين 0 و 200 mL/min.");
+        }
+      }
+
+      let bili = NaN;
+      if (state.hepaticStatus === "yes") {
+        bili = parseFloat(state.bili);
+        if (state.bili === "" || !Number.isFinite(bili) || bili < 0 || bili > 60) {
+          organErr.push("أدخل قيمة Bilirubin صحيحة بين 0 و 60 mg/dL.");
+        }
+      }
+
+      const canCalculate =
+        Boolean(state.protocolKey) &&
+        Number.isFinite(kg) &&
+        Number.isFinite(cm) &&
+        anthroErr.length === 0 &&
+        organErr.length === 0;
+
+      const rawBsa = canCalculate ? 0.007184 * Math.pow(kg, 0.425) * Math.pow(cm, 0.725) : NaN;
+      const bsa = canCalculate ? (state.capBsa ? Math.min(rawBsa, 2.0) : rawBsa) : NaN;
+
+      if (canCalculate && rawBsa > 2.0 && !state.capBsa) {
+        anthroWarn.push(`BSA المحسوبة (${rawBsa.toFixed(2)} m²) تتجاوز 2.0 m²؛ تحقق من سياسة السقف المعتمدة.`);
+      }
+
+      return { kg, cm, bsa, canCalculate, anthroErr, anthroWarn, organErr, organWarn, crcl, bili };
+    }
+
+    function computeDrug(drug, v) {
+      let factor = 1;
+      const notes = [];
+      let modLabel = "قياسي";
+
+      if (drug.aucNote) {
+        return {
+          baseText: `${drug.dose} ${drug.unit}`,
+          modLabel: "مراجعة صيدلانية",
+          doseText: "تُحسب بصيغة Calvert (AUC)",
+          notes: "تعتمد على GFR/CrCl ولا تُحسب بـ BSA."
+        };
+      }
+
+      if (drug.fixed) {
+        return {
+          baseText: `${drug.dose} ${drug.unit}`,
+          modLabel: "ثابت",
+          doseText: `${drug.dose} ${drug.unit}`,
+          notes: "جرعة ثابتة غير مرتبطة بـ BSA."
+        };
+      }
+
+      let rawDose = drug.dose * v.bsa;
+
+      if (state.hepaticStatus === "yes" && Number.isFinite(v.bili)) {
+        if (drug.hep === "anthracycline") {
+          if (v.bili > 5) { factor = 0; modLabel = "إيقاف مقترح"; notes.push("Bilirubin > 5 mg/dL"); }
+          else if (v.bili >= 3) { factor = Math.min(factor, 0.5); modLabel = "خفض 50%"; notes.push("Bilirubin 3–5 mg/dL"); }
+          else if (v.bili >= 1.2) { factor = Math.min(factor, 0.75); modLabel = "خفض 25%"; notes.push("Bilirubin 1.2–3 mg/dL"); }
+        } else if (drug.hep === "vinca") {
+          if (v.bili > 3) { factor = Math.min(factor, 0.5); modLabel = "خفض 50%"; notes.push("Bilirubin > 3 mg/dL"); }
+        } else if (drug.hep === "etoposide") {
+          if (v.bili > 5) { factor = 0; modLabel = "إيقاف مقترح"; notes.push("Bilirubin > 5 mg/dL"); }
+          else if (v.bili >= 1.5) { factor = Math.min(factor, 0.5); modLabel = "خفض 50%"; notes.push("Bilirubin 1.5–5 mg/dL"); }
+        } else if (drug.hep === "bortezomib") {
+          if (v.bili > 1.5) { factor = Math.min(factor, 0.7); modLabel = "خفض إرشادي"; notes.push("Bilirubin > 1.5 mg/dL"); }
+        }
+      }
+
+      if (state.renalStatus !== "none" && Number.isFinite(v.crcl)) {
+        if (drug.renal === "bleomycin" && v.crcl < 50) {
+          notes.push("خطر سمية رئوية عند انخفاض CrCl؛ راجع الاستطباب.");
+        }
+        if (drug.renal === "ifosfamide" && v.crcl < 50) {
+          modLabel = "تنبيه كلوي";
+          notes.push("مراقبة دقيقة / تعديل حسب البروتوكول.");
+        }
+        if (drug.renal === "cyclophosphamide" && v.crcl < 10) {
+          factor = Math.min(factor, 0.75);
+          modLabel = "خفض 25%";
+          notes.push("CrCl < 10 mL/min");
+        }
+      }
+
+      rawDose *= factor;
+
+      if (state.applyCaps && drug.capMg && rawDose > drug.capMg) {
+        rawDose = drug.capMg;
+        notes.push(`مطبّق حد أقصى ${drug.capMg} mg`);
+      }
+
+      const unitOut = drug.unit.replace("/m2", "");
+      return {
+        baseText: `${drug.dose} ${drug.unit}`,
+        modLabel,
+        doseText: `${rawDose.toFixed(1)} ${unitOut}`,
+        notes: notes.length ? notes.join(" • ") : "—"
+      };
+    }
+
+    function renderAlerts(containerId, errors, warnings) {
+      const el = $(containerId);
+      el.innerHTML = "";
+      errors.forEach((m) => {
+        const d = document.createElement("div");
+        d.className = "alert alert-err";
+        d.textContent = "خطأ إدخالي: " + m;
+        el.appendChild(d);
+      });
+      warnings.forEach((m) => {
+        const d = document.createElement("div");
+        d.className = "alert alert-warn";
+        d.textContent = "تنبيه: " + m;
+        el.appendChild(d);
+      });
+    }
+
+    function render() {
+      const v = getValidation();
+
+      $("kpi-kg").textContent = Number.isFinite(v.kg) ? `${v.kg.toFixed(1)} kg` : "—";
+      $("kpi-cm").textContent = Number.isFinite(v.cm) ? `${v.cm.toFixed(1)} cm` : "—";
+      $("kpi-bsa").textContent = Number.isFinite(v.bsa) ? `${v.bsa.toFixed(2)} m²` : "—";
+
+      $("crcl-wrap").classList.toggle("hidden", state.renalStatus === "none");
+      $("bili-wrap").classList.toggle("hidden", state.hepaticStatus !== "yes");
+
+      renderAlerts("anthro-alerts", v.anthroErr, v.anthroWarn);
+      renderAlerts("organ-alerts", v.organErr, v.organWarn);
+
+      const gate = $("dose-gate-msg");
+      const tbody = $("dose-tbody");
+      tbody.innerHTML = "";
+
+      if (!state.protocolKey) return;
+
+      if (!v.canCalculate) {
+        gate.innerHTML = `<div class="alert alert-warn">أدخل الطول والوزن (وأي قيم مخبرية مطلوبة) بصورة صحيحة لعرض الجرعات.</div>`;
+        return;
+      }
+
+      gate.innerHTML = "";
+      const p = PROTOCOLS[state.protocolKey];
+
+      p.drugs.forEach((drug) => {
+        const row = computeDrug(drug, v);
+        const tr = document.createElement("tr");
+        const pillClass = row.modLabel === "قياسي" || row.modLabel === "ثابت" ? "pill" : "pill pill-warn";
+        tr.innerHTML = `
+          <td><strong>${drug.name}</strong></td>
+          <td>${row.baseText}</td>
+          <td>${drug.days}</td>
+          <td><span class="${pillClass}">${row.modLabel}</span></td>
+          <td><strong>${row.doseText}</strong></td>
+          <td>${row.notes}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      $("print-meta").textContent =
+        `البروتوكول: ${state.protocolKey} | MRN: ${$("patient-id").value || "غير محدد"} | ` +
+        `الوزن: ${v.kg.toFixed(1)} kg | الطول: ${v.cm.toFixed(1)} cm | BSA: ${v.bsa.toFixed(2)} m² | ` +
+        `الكلية: ${state.renalStatus}${state.renalStatus !== "none" ? ` (CrCl ${v.crcl})` : ""} | ` +
+        `الكبد: ${state.hepaticStatus === "yes" ? `نعم (Bili ${v.bili})` : "لا"} | التاريخ: ${new Date().toLocaleString("ar")}`;
+    }
+
+    function bindEvents() {
+      $("protocol-search").addEventListener("input", (e) => selectProtocol(e.target.value));
+      $("patient-id").addEventListener("input", render);
+
+      $("weight-val").addEventListener("input", (e) => { state.weight = e.target.value; render(); });
+      $("weight-unit").addEventListener("change", (e) => { state.weightUnit = e.target.value; render(); });
+      $("height-val").addEventListener("input", (e) => { state.height = e.target.value; render(); });
+      $("height-unit").addEventListener("change", (e) => { state.heightUnit = e.target.value; render(); });
+
+      $("cap-bsa").addEventListener("change", (e) => { state.capBsa = e.target.checked; render(); });
+      $("apply-caps").addEventListener("change", (e) => { state.applyCaps = e.target.checked; render(); });
+
+      $("renal-status").addEventListener("change", (e) => { state.renalStatus = e.target.value; render(); });
+      $("crcl-val").addEventListener("input", (e) => { state.crcl = e.target.value; render(); });
+      $("hepatic-status").addEventListener("change", (e) => { state.hepaticStatus = e.target.value; render(); });
+      $("bili-val").addEventListener("input", (e) => { state.bili = e.target.value; render(); });
+
+      $("btn-print").addEventListener("click", () => window.print());
+
+      $("btn-export").addEventListener("click", () => {
+        const v = getValidation();
+        if (!v.canCalculate) {
+          alert("يرجى إكمال البيانات الصحيحة أولاً قبل التصدير.");
+          return;
+        }
+        const p = PROTOCOLS[state.protocolKey];
+        const lines = [
+          "HemaDose — ملخص جرعات العلاج الكيماوي",
+          $("print-meta").textContent,
+          "----------------------------------------",
+          ...p.drugs.map((d) => {
+            const r = computeDrug(d, v);
+            return `${d.name} (${d.days}): ${r.doseText} [${r.modLabel}] — ${r.notes}`;
+          })
+        ];
+        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `HemaDose_${state.protocolKey}.txt`;
+        a.click();
+      });
+
+      $("btn-reset").addEventListener("click", () => {
+        state.protocolKey = "";
+        state.weight = "";
+        state.height = "";
+        state.crcl = "";
+        state.bili = "";
+        state.renalStatus = "none";
+        state.hepaticStatus = "no";
+        $("protocol-search").value = "";
+        $("patient-id").value = "";
+        $("weight-val").value = "";
+        $("height-val").value = "";
+        $("renal-status").value = "none";
+        $("hepatic-status").value = "no";
+        $("crcl-val").value = "";
+        $("bili-val").value = "";
+        selectProtocol("");
+      });
+
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        $("btn-install").hidden = false;
+      });
+      $("btn-install").addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        $("btn-install").hidden = true;
+      });
+    }
+
+    initManifest();
+    initProtocolUI();
+    bindEvents();
+  </script>
+</body>
+</html>
