@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="HemaDose" />
-  <title>HemaDose — حاسبة جرعات أورام الدم</title>
+  <title>HemaDose — Chemotherapy Dose Calculator</title>
   <link id="pwa-manifest" rel="manifest" />
   <link id="app-icon" rel="icon" type="image/svg+xml" />
   <link id="apple-icon" rel="apple-touch-icon" />
@@ -18,7 +18,6 @@
       --text: #0f172a;
       --muted: #475569;
       --primary: #0f4c81;
-      --primary-2: #1d6fa5;
       --accent-red: #b91c1c;
       --accent-red-soft: #fef2f2;
       --border: #cbd5e1;
@@ -31,10 +30,7 @@
       --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       width: 100%;
@@ -51,7 +47,6 @@
       line-height: 1.5;
     }
 
-    /* حافظ على نظام الأرقام والواحدات الإنكليزية (الواحدة على يمين الرقم) */
     .ltr-num {
       direction: ltr;
       unicode-bidi: isolate;
@@ -60,13 +55,40 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .welcome-banner {
+      background: #0b1324;
+      color: #fecaca;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .welcome-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-session {
+      font-size: 11px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     header.app-header {
       position: sticky;
       top: 0;
       z-index: 30;
       background: linear-gradient(135deg, #0f172a 0%, #0f4c81 65%, #991b1b 100%);
       color: #fff;
-      padding: 12px 14px;
+      padding: 11px 14px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
       width: 100%;
     }
@@ -75,10 +97,15 @@
       max-width: 600px;
       margin: 0 auto;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .header-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .brand {
@@ -89,34 +116,31 @@
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 19px;
-      letter-spacing: 0.3px;
-      line-height: 1.15;
-    }
-
+    .brand h1 { margin: 0; font-size: 18.5px; line-height: 1.15; }
     .brand .creator {
       margin: 1px 0 0;
       font-size: 11px;
-      font-weight: 500;
       color: #fecaca;
-      letter-spacing: 0.2px;
       direction: ltr;
-      text-align: right;
+      text-align: left;
     }
+    .brand p.subtitle { margin: 2px 0 0; font-size: 11.5px; opacity: 0.92; }
 
-    .brand p.subtitle {
-      margin: 2px 0 0;
-      font-size: 11.5px;
-      opacity: 0.92;
+    .lang-select {
+      max-width: 155px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(15,23,42,0.75);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
     }
 
     .header-actions {
@@ -126,18 +150,15 @@
       width: 100%;
     }
 
-    button, select, input {
-      font-family: inherit;
-      font-size: 14.5px;
-    }
+    button, select, input { font-family: inherit; font-size: 14.5px; }
 
     .btn {
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 8px 11px;
+      padding: 8px 10px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12.5px;
       flex: 1 1 auto;
       text-align: center;
       white-space: nowrap;
@@ -145,12 +166,15 @@
 
     .btn:active { transform: scale(0.98); }
     .btn-light { background: #fff; color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-red { background: var(--accent-red); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
     .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
 
     main {
       width: 100%;
       max-width: 600px;
-      margin: 12px auto 40px;
+      margin: 12px auto 44px;
       padding: 0 12px;
       display: flex;
       flex-direction: column;
@@ -173,7 +197,7 @@
       align-items: center;
       gap: 8px;
       margin: 0 0 10px;
-      font-size: 15.5px;
+      font-size: 15px;
       color: var(--primary);
     }
 
@@ -190,23 +214,32 @@
       flex-shrink: 0;
     }
 
-    .stack {
+    .tabs {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
     }
 
-    @media (max-width: 420px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
+
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 420px) { .grid-2 { grid-template-columns: 1fr; } }
 
     label.field {
       display: flex;
@@ -217,7 +250,6 @@
       min-width: 0;
     }
 
-    /* العنوان وكلمة (اختياري) في سطر واحد دائماً */
     .field-label {
       display: inline-flex;
       align-items: center;
@@ -226,27 +258,12 @@
       white-space: nowrap;
     }
 
-    .opt-tag {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--muted);
-      white-space: nowrap;
-    }
+    .opt-tag { font-size: 11px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 
-    .input-row {
-      display: flex;
-      gap: 6px;
-      width: 100%;
-    }
+    .input-row { display: flex; gap: 6px; width: 100%; }
+    .input-row input { flex: 1; min-width: 0; }
 
-    .input-row input {
-      flex: 1;
-      min-width: 0;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    select {
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], select {
       width: 100%;
       max-width: 100%;
       padding: 10px 11px;
@@ -262,17 +279,29 @@
       border-color: var(--accent-red);
     }
 
-    /* قائمة البروتوكولات المنسدلة التفاعلية */
-    .combo-wrap {
-      position: relative;
-      width: 100%;
+    .otp-box {
+      background: #f8fafc;
+      border: 1px dashed var(--primary);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+      color: #0f172a;
     }
 
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .combo-wrap { position: relative; width: 100%; }
     .combo-list {
       position: absolute;
       top: calc(100% + 4px);
-      right: 0;
-      left: 0;
+      right: 0; left: 0;
       max-height: 260px;
       overflow-y: auto;
       background: #fff;
@@ -281,8 +310,7 @@
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
       z-index: 50;
       list-style: none;
-      margin: 0;
-      padding: 4px;
+      margin: 0; padding: 4px;
     }
 
     .combo-item {
@@ -296,42 +324,14 @@
     }
 
     .combo-item:last-child { border-bottom: none; }
-    .combo-item:hover, .combo-item.active {
-      background: var(--accent-red-soft);
-    }
+    .combo-item:hover, .combo-item.active { background: var(--accent-red-soft); }
+    .combo-item strong { color: var(--primary); font-size: 14px; }
+    .combo-item span { color: var(--muted); font-size: 12px; }
 
-    .combo-item strong {
-      color: var(--primary);
-      font-size: 14px;
-    }
+    .toggle-row { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; font-size: 13.5px; }
+    .toggle-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 
-    .combo-item span {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .toggle-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 13.5px;
-    }
-
-    .toggle-row label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .kpi-box {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    .kpi-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .kpi {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -340,14 +340,8 @@
       text-align: center;
       min-width: 0;
     }
-
     .kpi .k-label { font-size: 11px; color: var(--muted); }
-    .kpi .k-val {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--accent-red);
-      margin-top: 2px;
-    }
+    .kpi .k-val { font-size: 15.5px; font-weight: 800; color: var(--accent-red); margin-top: 2px; }
 
     .alert {
       border-radius: 10px;
@@ -357,19 +351,11 @@
       border-right: 4px solid;
       word-wrap: break-word;
     }
-
     .alert-err { background: var(--err-bg); border-color: var(--err-bd); color: #7f1d1d; }
     .alert-warn { background: var(--warn-bg); border-color: var(--warn-bd); color: #78350f; }
     .alert-ok { background: var(--ok-bg); border-color: var(--ok-bd); color: #064e3b; }
 
-    /* بطاقات الأدوية للموبايل بدلاً من جدول عريض */
-    .dose-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
+    .dose-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
     .dose-card {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -379,147 +365,192 @@
       flex-direction: column;
       gap: 6px;
     }
-
-    .dose-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .drug-name {
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 15px;
-    }
-
+    .dose-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .drug-name { font-weight: 800; color: var(--primary); font-size: 15px; }
     .dose-result {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--accent-red);
-      background: #fff;
-      border: 1px solid #fecaca;
-      border-radius: 8px;
-      padding: 6px 10px;
-      text-align: center;
+      font-size: 16.5px; font-weight: 800; color: var(--accent-red);
+      background: #fff; border: 1px solid #fecaca; border-radius: 8px;
+      padding: 6px 10px; text-align: center;
     }
-
-    .dose-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-    }
-
-    .dose-note {
-      font-size: 12.5px;
-      color: #334155;
-      background: #fff;
-      border-radius: 8px;
-      padding: 6px 9px;
-      border: 1px dashed #cbd5e1;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
+    .dose-meta { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 12px; }
+    .dose-note { font-size: 12.5px; color: #334155; background: #fff; border-radius: 8px; padding: 6px 9px; border: 1px dashed #cbd5e1; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #e0f2fe; color: #0369a1; }
     .pill-warn { background: #fef3c7; color: #92400e; }
 
     .hidden { display: none !important; }
-
     .print-header, .print-sign { display: none; }
 
     @media print {
       body { background: #fff; }
-      header.app-header, .no-print { display: none !important; }
+      .welcome-banner, header.app-header, .no-print { display: none !important; }
       main { margin: 0; max-width: 100%; padding: 0; gap: 10px; }
       .card { border: 1px solid #94a3b8; box-shadow: none; break-inside: avoid; }
       .dose-card { background: #fff; break-inside: avoid; }
-      .print-header {
-        display: block;
-        border-bottom: 2px solid #b91c1c;
-        padding-bottom: 10px;
-        margin-bottom: 10px;
-      }
-      .print-sign {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        margin-top: 20px;
-        padding-top: 12px;
-        border-top: 1px dashed #64748b;
-        font-size: 13px;
-      }
+      .print-header { display: block; border-bottom: 2px solid #b91c1c; padding-bottom: 10px; margin-bottom: 10px; }
+      .print-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; padding-top: 12px; border-top: 1px dashed #64748b; font-size: 13px; }
     }
   </style>
 </head>
 <body>
+  <!-- شريط الترحيب العلوي عند تحديث ملف الطبيب أو تسجيل الدخول -->
+  <div class="welcome-banner hidden" id="welcome-banner">
+    <div class="welcome-inner">
+      <span id="welcome-text"></span>
+      <span class="badge-session" id="session-badge"></span>
+    </div>
+  </div>
+
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand">
-        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-label="HemaDose Logo">
-          <rect width="128" height="128" rx="28" fill="#b91c1c"/>
-          <path d="M64 20 C44 48 30 66 30 82 C30 100.8 45.2 114 64 114 C82.8 114 98 100.8 98 82 C98 66 84 48 64 20 Z" fill="#ffffff"/>
-          <rect x="57" y="59" width="14" height="36" rx="4" fill="#b91c1c"/>
-          <rect x="46" y="70" width="36" height="14" rx="4" fill="#b91c1c"/>
-        </svg>
-        <div>
-          <h1>HemaDose</h1>
-          <div class="creator">Created By Dr.Sardam Abdou</div>
-          <p class="subtitle">حاسبة جرعات بروتوكولات أورام الدم (<span class="ltr-num">Du Bois BSA</span>)</p>
+      <div class="header-top">
+        <div class="brand">
+          <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-label="HemaDose Logo">
+            <rect width="128" height="128" rx="28" fill="#b91c1c"/>
+            <path d="M64 20 C44 48 30 66 30 82 C30 100.8 45.2 114 64 114 C82.8 114 98 100.8 98 82 C98 66 84 48 64 20 Z" fill="#ffffff"/>
+            <rect x="57" y="59" width="14" height="36" rx="4" fill="#b91c1c"/>
+            <rect x="46" y="70" width="36" height="14" rx="4" fill="#b91c1c"/>
+          </svg>
+          <div>
+            <h1>HemaDose</h1>
+            <div class="creator">Created By Dr.Sardam Abdou</div>
+            <p class="subtitle" id="app-subtitle"></p>
+          </div>
         </div>
+
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="ku">Kurdî (Kurmanji)</option>
+          <option value="fr">Français</option>
+          <option value="tr">Türkçe</option>
+          <option value="de">Deutsch</option>
+        </select>
       </div>
+
       <div class="header-actions no-print">
-        <button type="button" class="btn btn-ghost" id="btn-install" hidden>تثبيت</button>
-        <button type="button" class="btn btn-light" id="btn-print">طباعة / PDF</button>
-        <button type="button" class="btn btn-ghost" id="btn-export">حفظ .txt</button>
-        <button type="button" class="btn btn-ghost" id="btn-reset">مسح</button>
+        <button type="button" class="btn btn-ghost" id="btn-auth-toggle"></button>
+        <button type="button" class="btn btn-ghost" id="btn-install" hidden></button>
+        <button type="button" class="btn btn-light" id="btn-print"></button>
+        <button type="button" class="btn btn-ghost" id="btn-export"></button>
+        <button type="button" class="btn btn-ghost" id="btn-reset"></button>
       </div>
     </div>
   </header>
 
   <main>
     <div class="print-header">
-      <h2 style="margin:0;color:#b91c1c;">HemaDose — ورقة حساب جرعات العلاج الكيماوي</h2>
-      <div style="font-size:11px;color:#475569;direction:ltr;text-align:right;margin-top:2px;">Created By Dr.Sardam Abdou</div>
+      <h2 style="margin:0;color:#b91c1c;">HemaDose — Chemotherapy Dose Sheet</h2>
+      <div style="font-size:11px;color:#475569;direction:ltr;text-align:left;margin-top:2px;">Created By Dr.Sardam Abdou</div>
       <div id="print-meta" style="font-size:12.5px;color:#334155;margin-top:4px;line-height:1.7;"></div>
     </div>
 
-    <!-- الخطوة 1: اختيار البروتوكول وبيانات المريض الاختيارية -->
+    <!-- قسم الحساب (البريد الإلكتروني فقط + رمز تحقق + الحفاظ على تسجيل الدخول) -->
+    <section class="card no-print" id="auth-card">
+      <h2 class="step-title"><span class="step-num">A</span> <span id="auth-title"></span></h2>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-login"></button>
+        <button type="button" class="tab-btn" id="tab-register"></button>
+      </div>
+
+      <div id="auth-form-panel" class="stack">
+        <label class="field">
+          <span class="field-label" id="lbl-email"></span>
+          <input type="email" id="auth-email" placeholder="doctor@example.com" dir="ltr" />
+        </label>
+        <label class="field">
+          <span class="field-label" id="lbl-password"></span>
+          <input type="password" id="auth-password" placeholder="••••••••" dir="ltr" />
+        </label>
+
+        <div id="otp-section" class="otp-box hidden stack">
+          <div id="otp-hint"></div>
+          <label class="field">
+            <span class="field-label" id="lbl-otp"></span>
+            <input type="text" id="auth-otp" maxlength="6" placeholder="123456" dir="ltr" inputmode="numeric" />
+          </label>
+          <button type="button" class="btn btn-red" id="btn-verify-otp"></button>
+        </div>
+
+        <label class="check-inline">
+          <input type="checkbox" id="keep-logged-in" checked />
+          <span id="lbl-keep-login"></span>
+        </label>
+
+        <div class="input-row">
+          <button type="button" class="btn btn-primary" id="btn-auth-submit"></button>
+          <button type="button" class="btn btn-outline" id="btn-skip-auth"></button>
+        </div>
+      </div>
+
+      <!-- ملف الطبيب بعد تسجيل الدخول -->
+      <div id="profile-panel" class="stack hidden">
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label" id="lbl-first-name"></span>
+            <input type="text" id="prof-first-name" />
+          </label>
+          <label class="field">
+            <span class="field-label" id="lbl-father-name"></span>
+            <input type="text" id="prof-father-name" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label" id="lbl-last-name"></span>
+            <input type="text" id="prof-last-name" />
+          </label>
+          <label class="field">
+            <span class="field-label" id="lbl-specialty"></span>
+            <input type="text" id="prof-specialty" placeholder="Hematology / Oncology" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label" id="lbl-academic-rank"></span>
+          <select id="prof-rank">
+            <option value="resident" id="opt-resident"></option>
+            <option value="specialist" id="opt-specialist"></option>
+          </select>
+        </label>
+
+        <label class="check-inline">
+          <input type="checkbox" id="prof-keep-login" checked />
+          <span id="lbl-prof-keep-login"></span>
+        </label>
+
+        <div class="input-row">
+          <button type="button" class="btn btn-primary" id="btn-save-profile"></button>
+          <button type="button" class="btn btn-outline" id="btn-logout"></button>
+        </div>
+      </div>
+
+      <div id="auth-msg"></div>
+    </section>
+
+    <!-- الخطوة 1: البروتوكول وبيانات المريض الاختيارية -->
     <section class="card">
-      <h2 class="step-title"><span class="step-num">1</span> اختيار البروتوكول وبيانات المريض</h2>
+      <h2 class="step-title"><span class="step-num">1</span> <span id="step1-title"></span></h2>
       <div class="stack">
         <label class="field">
-          <span class="field-label">اسم البروتوكول (اضغط للاختيار أو اكتب للبحث)</span>
+          <span class="field-label" id="lbl-protocol"></span>
           <div class="combo-wrap">
-            <input type="text" id="protocol-search" placeholder="اضغط لعرض القائمة أو اكتب مثل R-CHOP..." autocomplete="off" />
+            <input type="text" id="protocol-search" autocomplete="off" />
             <ul id="protocol-dropdown" class="combo-list hidden"></ul>
           </div>
         </label>
 
-        <!-- قائمة اختيار المرحلة للبروتوكولات متعددة المراحل مثل CALGB -->
         <label class="field hidden" id="phase-wrap">
-          <span class="field-label">المرحلة العلاجية (<span class="ltr-num">Phase / Course</span>)</span>
+          <span class="field-label" id="lbl-phase"></span>
           <select id="phase-select"></select>
         </label>
 
         <div class="grid-2">
           <label class="field">
-            <span class="field-label">اسم المريض الثلاثي <span class="opt-tag">(اختياري)</span></span>
-            <input type="text" id="patient-name" placeholder="مثال: أحمد محمد علي" />
+            <span class="field-label"><span id="lbl-patient-name"></span> <span class="opt-tag" id="opt-tag-1"></span></span>
+            <input type="text" id="patient-name" />
           </label>
           <label class="field">
-            <span class="field-label">المعرّف الرقمي / MRN <span class="opt-tag">(اختياري)</span></span>
-            <input type="text" id="patient-id" placeholder="مثال: MRN-2026-041" />
+            <span class="field-label"><span id="lbl-patient-id"></span> <span class="opt-tag" id="opt-tag-2"></span></span>
+            <input type="text" id="patient-id" />
           </label>
         </div>
       </div>
@@ -528,10 +559,10 @@
 
     <!-- الخطوة 2: الطول والوزن -->
     <section class="card hidden" id="step-anthropometrics">
-      <h2 class="step-title"><span class="step-num">2</span> الطول والوزن وحساب <span class="ltr-num">BSA (Du Bois)</span></h2>
+      <h2 class="step-title"><span class="step-num">2</span> <span id="step2-title"></span></h2>
       <div class="grid-2">
         <label class="field">
-          <span class="field-label">الوزن</span>
+          <span class="field-label" id="lbl-weight"></span>
           <div class="input-row">
             <input type="number" id="weight-val" step="0.1" min="0" placeholder="75" inputmode="decimal" />
             <select id="weight-unit" style="max-width:80px;direction:ltr;">
@@ -541,7 +572,7 @@
           </div>
         </label>
         <label class="field">
-          <span class="field-label">الطول</span>
+          <span class="field-label" id="lbl-height"></span>
           <div class="input-row">
             <input type="number" id="height-val" step="0.1" min="0" placeholder="172" inputmode="decimal" />
             <select id="height-unit" style="max-width:80px;direction:ltr;">
@@ -553,43 +584,34 @@
       </div>
 
       <div class="toggle-row">
-        <label><input type="checkbox" id="cap-bsa" /> تحديد سقف <span class="ltr-num">BSA</span> عند <span class="ltr-num">2.0 m²</span></label>
-        <label><input type="checkbox" id="apply-caps" checked /> تطبيق الحدود القصوى للأدوية (مثل <span class="ltr-num">Vincristine 2.0 mg</span>)</label>
+        <label><input type="checkbox" id="cap-bsa" /> <span id="lbl-cap-bsa"></span></label>
+        <label><input type="checkbox" id="apply-caps" checked /> <span id="lbl-apply-caps"></span></label>
       </div>
 
       <div class="kpi-box">
-        <div class="kpi">
-          <div class="k-label">الوزن الموحّد</div>
-          <div class="k-val"><span class="ltr-num" id="kpi-kg">—</span></div>
-        </div>
-        <div class="kpi">
-          <div class="k-label">الطول الموحّد</div>
-          <div class="k-val"><span class="ltr-num" id="kpi-cm">—</span></div>
-        </div>
-        <div class="kpi">
-          <div class="k-label">مساحة السطح</div>
-          <div class="k-val"><span class="ltr-num" id="kpi-bsa">—</span></div>
-        </div>
+        <div class="kpi"><div class="k-label" id="kpi-w-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-kg">—</span></div></div>
+        <div class="kpi"><div class="k-label" id="kpi-h-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-cm">—</span></div></div>
+        <div class="kpi"><div class="k-label" id="kpi-b-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-bsa">—</span></div></div>
       </div>
 
       <div id="anthro-alerts"></div>
     </section>
 
-    <!-- الخطوة 3: القصور الكلوي والكبدي و Bilirubin المنفرد -->
+    <!-- الخطوة 3: الكلية والكبد و Bilirubin -->
     <section class="card hidden" id="step-organ">
-      <h2 class="step-title"><span class="step-num">3</span> تقييم وظائف الكلية والكبد</h2>
+      <h2 class="step-title"><span class="step-num">3</span> <span id="step3-title"></span></h2>
       <div class="stack">
         <div class="grid-2">
           <label class="field">
-            <span class="field-label">قصور كلوي</span>
+            <span class="field-label" id="lbl-renal"></span>
             <select id="renal-status">
-              <option value="none">لا</option>
-              <option value="aki">نعم — حاد (AKI)</option>
-              <option value="ckd">نعم — مزمن (CKD)</option>
+              <option value="none" id="opt-renal-none"></option>
+              <option value="aki" id="opt-renal-aki"></option>
+              <option value="ckd" id="opt-renal-ckd"></option>
             </select>
           </label>
           <label class="field hidden" id="crcl-wrap">
-            <span class="field-label">تصفية الكرياتينين (<span class="ltr-num">CrCl</span>)</span>
+            <span class="field-label">CrCl</span>
             <div class="input-row">
               <input type="number" id="crcl-val" step="1" min="0" placeholder="45" inputmode="decimal" />
               <span style="align-self:center;font-size:12.5px;color:#475569;" class="ltr-num">mL/min</span>
@@ -599,27 +621,27 @@
 
         <div class="grid-2">
           <label class="field">
-            <span class="field-label">قصور كبدي</span>
+            <span class="field-label" id="lbl-hepatic"></span>
             <select id="hepatic-status">
-              <option value="no">لا</option>
-              <option value="yes">نعم</option>
+              <option value="no" id="opt-hep-no"></option>
+              <option value="yes" id="opt-hep-yes"></option>
             </select>
           </label>
           <label class="field hidden" id="child-wrap">
-            <span class="field-label">درجة <span class="ltr-num">Child-Pugh</span></span>
+            <span class="field-label">Child-Pugh</span>
             <select id="child-pugh">
-              <option value="none">غير محددة</option>
-              <option value="A">Child-Pugh A (خفيف)</option>
-              <option value="B">Child-Pugh B (متوسط)</option>
-              <option value="C">Child-Pugh C (شديد)</option>
+              <option value="none" id="opt-cp-none"></option>
+              <option value="A">Child-Pugh A</option>
+              <option value="B">Child-Pugh B</option>
+              <option value="C">Child-Pugh C</option>
             </select>
           </label>
         </div>
 
         <label class="field">
-          <span class="field-label"><span class="ltr-num">Bilirubin</span> <span class="opt-tag">(اختياري)</span></span>
+          <span class="field-label">Bilirubin <span class="opt-tag" id="opt-tag-3"></span></span>
           <div class="input-row">
-            <input type="number" id="bili-val" step="0.1" min="0" placeholder="مثال: 2.4" inputmode="decimal" />
+            <input type="number" id="bili-val" step="0.1" min="0" placeholder="2.4" inputmode="decimal" />
             <span style="align-self:center;font-size:12.5px;color:#475569;" class="ltr-num">mg/dL</span>
           </div>
         </label>
@@ -627,17 +649,15 @@
       <div id="organ-alerts"></div>
     </section>
 
-    <!-- الخطوة 4: الجرعات المحسوبة -->
+    <!-- الخطوة 4: الجرعات -->
     <section class="card hidden" id="step-doses">
-      <h2 class="step-title"><span class="step-num">4</span> الجرعات المحسوبة والتعديلات الإرشادية</h2>
+      <h2 class="step-title"><span class="step-num">4</span> <span id="step4-title"></span></h2>
       <div id="dose-gate-msg"></div>
       <div class="dose-cards" id="dose-cards"></div>
-      <div class="alert alert-warn" style="margin-top:12px;">
-        تنبيه سريري: هذه القيم إرشادية للمراجعة المزدوجة (الطبيب المختص + الصيدلي السريري) ولا تُغني عن بروتوكول المركز المعتمد.
-      </div>
+      <div class="alert alert-warn" style="margin-top:12px;" id="clinical-disclaimer"></div>
       <div class="print-sign">
-        <div>توقيع الطبيب المختص: ______________________</div>
-        <div>توقيع الصيدلي السريري: ____________________</div>
+        <div id="sign-doc"></div>
+        <div id="sign-pharm"></div>
       </div>
     </section>
   </main>
@@ -645,383 +665,645 @@
   <script>
     const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#b91c1c"/><path d="M64 20 C44 48 30 66 30 82 C30 100.8 45.2 114 64 114 C82.8 114 98 100.8 98 82 C98 66 84 48 64 20 Z" fill="#ffffff"/><rect x="57" y="59" width="14" height="36" rx="4" fill="#b91c1c"/><rect x="46" y="70" width="36" height="14" rx="4" fill="#b91c1c"/></svg>`;
 
-    const PROTOCOLS = {
-      "ABVD": {
-        name: "ABVD — Hodgkin Lymphoma",
-        cycle: "كل 28 يوماً (Days 1 & 15)",
-        drugs: [
-          { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 15", hep: "anthracycline" },
-          { name: "Bleomycin", dose: 10, unit: "IU/m²", days: "Days 1, 15", renal: "bleomycin" },
-          { name: "Vinblastine", dose: 6, unit: "mg/m²", days: "Days 1, 15", hep: "vinca" },
-          { name: "Dacarbazine", dose: 375, unit: "mg/m²", days: "Days 1, 15" }
-        ]
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        subtitle: "حاسبة جرعات بروتوكولات أورام الدم (Du Bois BSA)",
+        welcome: "أهلاً وسهلاً",
+        sessionLocal: "حساب محلي (تجريبي)",
+        sessionPersistent: "الجلسة محفوظة",
+        sessionTemp: "جلسة مؤقتة",
+        authToggle: "الحساب / الملف",
+        install: "تثبيت",
+        print: "طباعة / PDF",
+        exportTxt: "حفظ .txt",
+        reset: "مسح",
+        authTitle: "الحساب عبر البريد الإلكتروني وملف الطبيب",
+        tabLogin: "تسجيل دخول",
+        tabRegister: "إنشاء حساب",
+        email: "البريد الإلكتروني",
+        password: "كلمة المرور",
+        otpLabel: "رمز التحقق (6 أرقام)",
+        otpHint: "تم توليد رمز تحقق تجريبي لإيميلك (لربط الإرسال الفعلي لاحقاً استخدم Supabase/Firebase Auth):",
+        verifyOtp: "تأكيد الحساب",
+        keepLogin: "الحفاظ على تسجيل الدخول",
+        loginBtn: "دخول",
+        registerBtn: "إرسال رمز التحقق",
+        skipAuth: "متابعة كضيف",
+        firstName: "الاسم الأول",
+        fatherName: "اسم الأب",
+        lastName: "الكنية",
+        specialty: "الاختصاص",
+        academicRank: "الدرجة العلمية",
+        resident: "طبيب مقيم",
+        specialist: "أخصائي",
+        saveProfile: "حفظ وتحديث الملف",
+        logout: "تسجيل خروج",
+        step1: "اختيار البروتوكول وبيانات المريض",
+        protocol: "اسم البروتوكول (اضغط للاختيار أو اكتب للبحث)",
+        protocolPh: "اضغط لعرض القائمة أو اكتب مثل R-CHOP...",
+        phase: "المرحلة العلاجية (Phase / Course)",
+        patientName: "اسم المريض الثلاثي",
+        patientId: "المعرّف الرقمي / MRN",
+        optional: "(اختياري)",
+        step2: "الطول والوزن وحساب BSA (Du Bois)",
+        weight: "الوزن",
+        height: "الطول",
+        capBsa: "تحديد سقف BSA عند 2.0 m²",
+        applyCaps: "تطبيق الحدود القصوى للأدوية (مثل Vincristine 2.0 mg)",
+        kpiW: "الوزن الموحّد",
+        kpiH: "الطول الموحّد",
+        kpiB: "مساحة السطح",
+        step3: "تقييم وظائف الكلية والكبد",
+        renal: "قصور كلوي",
+        renalNone: "لا",
+        renalAki: "نعم — حاد (AKI)",
+        renalCkd: "نعم — مزمن (CKD)",
+        hepatic: "قصور كبدي",
+        hepNo: "لا",
+        hepYes: "نعم",
+        cpNone: "غير محددة",
+        step4: "الجرعات المحسوبة والتعديلات الإرشادية",
+        disclaimer: "تنبيه سريري: هذه القيم إرشادية للمراجعة المزدوجة ولا تُغني عن بروتوكول المركز المعتمد.",
+        signDoc: "توقيع الطبيب المختص: ______________________",
+        signPharm: "توقيع الصيدلي السريري: ____________________",
+        msgOtpSent: "تم إرسال رمز التحقق التجريبي: ",
+        msgOtpInvalid: "رمز التحقق غير صحيح.",
+        msgVerified: "تم تأكيد الحساب وتسجيل الدخول بنجاح.",
+        msgProfileSaved: "تم تحديث ملف الطبيب وحفظه.",
+        msgEmailPassReq: "يرجى إدخال البريد الإلكتروني وكلمة المرور.",
+        msgLoginErr: "بيانات الدخول غير صحيحة أو الحساب غير موجود.",
+        msgNeedInput: "أدخل الطول والوزن بصورة صحيحة لعرض الجرعات."
       },
-      "A-AVD": {
-        name: "A-AVD — Hodgkin Lymphoma (Brentuximab + AVD)",
-        cycle: "كل 28 يوماً (Days 1 & 15)",
-        drugs: [
-          { name: "Brentuximab vedotin", dose: 1.2, unit: "mg/kg", days: "Days 1, 15", byWeight: true, capMg: 120, specialNote: "الحد الأقصى عادةً للوزن 100 kg (أي 120 mg/جرعة). يُراقَب الاعتلال العصبي المحيطي." },
-          { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 15", hep: "anthracycline" },
-          { name: "Vinblastine", dose: 6, unit: "mg/m²", days: "Days 1, 15", hep: "vinca" },
-          { name: "Dacarbazine", dose: 375, unit: "mg/m²", days: "Days 1, 15" }
-        ]
+      en: {
+        dir: "ltr",
+        subtitle: "Hematology-Oncology Regimen Dose Calculator (Du Bois BSA)",
+        welcome: "Welcome",
+        sessionLocal: "Local Demo Account",
+        sessionPersistent: "Stay signed in",
+        sessionTemp: "Temporary session",
+        authToggle: "Account / Profile",
+        install: "Install",
+        print: "Print / PDF",
+        exportTxt: "Save .txt",
+        reset: "Reset",
+        authTitle: "Email Account & Physician Profile",
+        tabLogin: "Sign In",
+        tabRegister: "Create Account",
+        email: "Email Address",
+        password: "Password",
+        otpLabel: "Verification Code (6 digits)",
+        otpHint: "Demo verification code generated for your email (connect Supabase/Firebase Auth for production email OTP):",
+        verifyOtp: "Verify Account",
+        keepLogin: "Keep me signed in",
+        loginBtn: "Sign In",
+        registerBtn: "Send Code",
+        skipAuth: "Continue as Guest",
+        firstName: "First Name",
+        fatherName: "Father's Name",
+        lastName: "Surname",
+        specialty: "Specialty",
+        academicRank: "Academic Rank",
+        resident: "Resident",
+        specialist: "Specialist",
+        saveProfile: "Save & Update Profile",
+        logout: "Sign Out",
+        step1: "Protocol Selection & Optional Patient Info",
+        protocol: "Protocol Name (Click to open list or type to search)",
+        protocolPh: "Click to open list or type e.g. R-CHOP...",
+        phase: "Treatment Phase / Course",
+        patientName: "Patient Full Name",
+        patientId: "Digital ID / MRN",
+        optional: "(Optional)",
+        step2: "Anthropometrics & BSA (Du Bois)",
+        weight: "Weight",
+        height: "Height",
+        capBsa: "Cap BSA at 2.0 m²",
+        applyCaps: "Apply drug dose caps (e.g., Vincristine 2.0 mg)",
+        kpiW: "Weight",
+        kpiH: "Height",
+        kpiB: "BSA",
+        step3: "Renal, Hepatic & Bilirubin Assessment",
+        renal: "Renal Impairment",
+        renalNone: "No",
+        renalAki: "Yes — AKI",
+        renalCkd: "Yes — CKD",
+        hepatic: "Hepatic Impairment",
+        hepNo: "No",
+        hepYes: "Yes",
+        cpNone: "Not specified",
+        step4: "Calculated Doses & Guidance",
+        disclaimer: "Clinical notice: Values are for double-check guidance and do not replace institutional protocols.",
+        signDoc: "Attending Physician: ______________________",
+        signPharm: "Clinical Pharmacist: _____________________",
+        msgOtpSent: "Demo verification code: ",
+        msgOtpInvalid: "Invalid verification code.",
+        msgVerified: "Email verified and signed in.",
+        msgProfileSaved: "Physician profile updated.",
+        msgEmailPassReq: "Please enter email and password.",
+        msgLoginErr: "Invalid email/password or account not found.",
+        msgNeedInput: "Enter valid weight and height to calculate doses."
       },
-      "N-AVD": {
-        name: "N-AVD — Hodgkin Lymphoma (Nivolumab + AVD)",
-        cycle: "كل 28 يوماً (Days 1 & 15)",
-        drugs: [
-          { name: "Nivolumab", dose: 240, unit: "mg", days: "Days 1, 15", fixed: true },
-          { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 15", hep: "anthracycline" },
-          { name: "Vinblastine", dose: 6, unit: "mg/m²", days: "Days 1, 15", hep: "vinca" },
-          { name: "Dacarbazine", dose: 375, unit: "mg/m²", days: "Days 1, 15" }
-        ]
+      ku: {
+        dir: "ltr",
+        subtitle: "Hesêbkarê Dozên Onkolojiya Xwînê (Du Bois BSA)",
+        welcome: "Bi xêr hatî",
+        sessionLocal: "Hesabê herêmî",
+        sessionPersistent: "Têketî bimîne",
+        sessionTemp: "Danişîna demkî",
+        authToggle: "Hesab / Profîl",
+        install: "Saz bike",
+        print: "Çap / PDF",
+        exportTxt: "Tomar .txt",
+        reset: "Paqij bike",
+        authTitle: "Hesabê E-nameyê û Profîla Bijîşk",
+        tabLogin: "Têkeve",
+        tabRegister: "Hesab çêke",
+        email: "E-name (Email)",
+        password: "Şîfre",
+        otpLabel: "Koda piştrastkirinê (6 reqem)",
+        otpHint: "Koda ceribandinê ji bo e-nameya te hat çêkirin:",
+        verifyOtp: "Hesab piştrast bike",
+        keepLogin: "Têketî bimîne",
+        loginBtn: "Têkeve",
+        registerBtn: "Kodê bişîne",
+        skipAuth: "Wek mêvan berdewam bike",
+        firstName: "Nav",
+        fatherName: "Navê bav",
+        lastName: "Paşnav",
+        specialty: "Pisporî",
+        academicRank: "Asta akademîk",
+        resident: "Bijîşkê asîstan",
+        specialist: "Pispor",
+        saveProfile: "Profîlê tomar bike",
+        logout: "Derkeve",
+        step1: "Hilbijartina Protokolê",
+        protocol: "Navê Protokolê (Bitikîne an binivîse)",
+        protocolPh: "Bitikîne an binivîse mînak R-CHOP...",
+        phase: "Qonaxa Dermankirinê",
+        patientName: "Navê nexweş",
+        patientId: "Nasname / MRN",
+        optional: "(Bijarte)",
+        step2: "Giraniya û Bilindahiya Nexweş (BSA)",
+        weight: "Giranî",
+        height: "Bilindahî",
+        capBsa: "Sînorê BSA li 2.0 m²",
+        applyCaps: "Sînorên herî zêde yên dermanan bicîh bîne",
+        kpiW: "Giranî",
+        kpiH: "Bilindahî",
+        kpiB: "BSA",
+        step3: "Nirxandina Gurçik, Kezeb û Bilirubin",
+        renal: "Kêmbûna gurçikê",
+        renalNone: "Na",
+        renalAki: "Belê — AKI",
+        renalCkd: "Belê — CKD",
+        hepatic: "Kêmbûna kezebê",
+        hepNo: "Na",
+        hepYes: "Belê",
+        cpNone: "Nehatiye diyarkirin",
+        step4: "Dozên Hesabkirî",
+        disclaimer: "Hişyariya klînîkî: Ev nirx ji bo kontrola ducarî ne.",
+        signDoc: "Îmzeya Bijîşk: ______________________",
+        signPharm: "Îmzeya Dermansaz: ____________________",
+        msgOtpSent: "Koda piştrastkirinê: ",
+        msgOtpInvalid: "Kod ne rast e.",
+        msgVerified: "E-name hat piştrastkirin.",
+        msgProfileSaved: "Profîla bijîşk hat nûkirin.",
+        msgEmailPassReq: "E-name û şîfreyê binivîse.",
+        msgLoginErr: "Agahiyên têketinê ne rast in.",
+        msgNeedInput: "Giranî û bilindahiyê binivîse."
       },
-      "BEACOPP": {
-        name: "BEACOPP (Baseline) — Hodgkin Lymphoma",
-        cycle: "كل 21 يوماً",
-        drugs: [
-          { name: "Bleomycin", dose: 10, unit: "IU/m²", days: "Day 8", renal: "bleomycin" },
-          { name: "Etoposide", dose: 100, unit: "mg/m²", days: "Days 1–3", hep: "etoposide", renal: "etoposide" },
-          { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
-          { name: "Cyclophosphamide", dose: 650, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
-          { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 8", capMg: 2.0, hep: "vinca" },
-          { name: "Procarbazine", dose: 100, unit: "mg/m²", days: "Days 1–7" },
-          { name: "Prednisone", dose: 40, unit: "mg/m²", days: "Days 1–14" }
-        ]
+      fr: {
+        dir: "ltr",
+        subtitle: "Calculateur de doses d'hémato-oncologie (Du Bois BSA)",
+        welcome: "Bienvenue",
+        sessionLocal: "Compte local",
+        sessionPersistent: "Rester connecté",
+        sessionTemp: "Session temporaire",
+        authToggle: "Compte / Profil",
+        install: "Installer",
+        print: "Imprimer / PDF",
+        exportTxt: "Enregistrer .txt",
+        reset: "Réinitialiser",
+        authTitle: "Compte E-mail & Profil Médecin",
+        tabLogin: "Connexion",
+        tabRegister: "Créer un compte",
+        email: "Adresse e-mail",
+        password: "Mot de passe",
+        otpLabel: "Code de vérification (6 chiffres)",
+        otpHint: "Code démo généré pour votre e-mail :",
+        verifyOtp: "Vérifier le compte",
+        keepLogin: "Rester connecté",
+        loginBtn: "Se connecter",
+        registerBtn: "Envoyer le code",
+        skipAuth: "Continuer en invité",
+        firstName: "Prénom",
+        fatherName: "Nom du père",
+        lastName: "Nom de famille",
+        specialty: "Spécialité",
+        academicRank: "Grade académique",
+        resident: "Interne / Résident",
+        specialist: "Spécialiste",
+        saveProfile: "Enregistrer le profil",
+        logout: "Déconnexion",
+        step1: "Protocole & Infos Patient",
+        protocol: "Protocole (Cliquer ou saisir)",
+        protocolPh: "Cliquer ou saisir ex. R-CHOP...",
+        phase: "Phase / Cure",
+        patientName: "Nom complet du patient",
+        patientId: "Identifiant / MRN",
+        optional: "(Optionnel)",
+        step2: "Morphométrie & BSA (Du Bois)",
+        weight: "Poids",
+        height: "Taille",
+        capBsa: "Plafonner la BSA à 2.0 m²",
+        applyCaps: "Appliquer les doses maximales",
+        kpiW: "Poids",
+        kpiH: "Taille",
+        kpiB: "BSA",
+        step3: "Fonction Rénale, Hépatique & Bilirubine",
+        renal: "Insuffisance rénale",
+        renalNone: "Non",
+        renalAki: "Oui — IRA",
+        renalCkd: "Oui — IRC",
+        hepatic: "Insuffisance hépatique",
+        hepNo: "Non",
+        hepYes: "Oui",
+        cpNone: "Non précisé",
+        step4: "Doses Calculées",
+        disclaimer: "Avis clinique : valeurs indicatives nécessitant une double vérification.",
+        signDoc: "Médecin : ______________________",
+        signPharm: "Pharmacien : ___________________",
+        msgOtpSent: "Code de vérification démo : ",
+        msgOtpInvalid: "Code invalide.",
+        msgVerified: "Compte vérifié et connecté.",
+        msgProfileSaved: "Profil médecin mis à jour.",
+        msgEmailPassReq: "Veuillez saisir l'e-mail et le mot de passe.",
+        msgLoginErr: "Identifiants invalides.",
+        msgNeedInput: "Saisissez poids et taille valides."
       },
-      "Escalated BEACOPP": {
-        name: "Escalated BEACOPP — Hodgkin Lymphoma",
-        cycle: "كل 21 يوماً",
-        drugs: [
-          { name: "Bleomycin", dose: 10, unit: "IU/m²", days: "Day 8", renal: "bleomycin" },
-          { name: "Etoposide", dose: 200, unit: "mg/m²", days: "Days 1–3", hep: "etoposide", renal: "etoposide" },
-          { name: "Doxorubicin", dose: 35, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
-          { name: "Cyclophosphamide", dose: 1250, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
-          { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 8", capMg: 2.0, hep: "vinca" },
-          { name: "Procarbazine", dose: 100, unit: "mg/m²", days: "Days 1–7" },
-          { name: "Prednisone", dose: 40, unit: "mg/m²", days: "Days 1–14" }
-        ]
+      tr: {
+        dir: "ltr",
+        subtitle: "Hematoloji-Onkoloji Doz Hesaplayıcı (Du Bois BSA)",
+        welcome: "Hoş geldiniz",
+        sessionLocal: "Yerel hesap",
+        sessionPersistent: "Oturumu açık tut",
+        sessionTemp: "Geçici oturum",
+        authToggle: "Hesap / Profil",
+        install: "Yükle",
+        print: "Yazdır / PDF",
+        exportTxt: "Kaydet .txt",
+        reset: "Temizle",
+        authTitle: "E-posta Hesabı ve Hekim Profili",
+        tabLogin: "Giriş Yap",
+        tabRegister: "Hesap Oluştur",
+        email: "E-posta",
+        password: "Şifre",
+        otpLabel: "Doğrulama Kodu (6 hane)",
+        otpHint: "E-postanız için oluşturulan demo doğrulama kodu:",
+        verifyOtp: "Hesabı Doğrula",
+        keepLogin: "Oturumu açık tut",
+        loginBtn: "Giriş",
+        registerBtn: "Kod Gönder",
+        skipAuth: "Misafir devam et",
+        firstName: "Ad",
+        fatherName: "Baba adı",
+        lastName: "Soyad",
+        specialty: "Uzmanlık",
+        academicRank: "Akademik unvan",
+        resident: "Asistan hekim",
+        specialist: "Uzman hekim",
+        saveProfile: "Profili Kaydet",
+        logout: "Çıkış Yap",
+        step1: "Protokol ve Hasta Bilgisi",
+        protocol: "Protokol Adı (Tıklayın veya yazın)",
+        protocolPh: "Listeyi açın veya R-CHOP yazın...",
+        phase: "Tedavi Fazı / Kürü",
+        patientName: "Hasta Adı Soyadı",
+        patientId: "Kimlik / MRN",
+        optional: "(İsteğe bağlı)",
+        step2: "Boy, Kilo ve BSA (Du Bois)",
+        weight: "Kilo",
+        height: "Boy",
+        capBsa: "BSA sınırını 2.0 m² yap",
+        applyCaps: "Maksimum ilaç dozlarını uygula",
+        kpiW: "Kilo",
+        kpiH: "Boy",
+        kpiB: "BSA",
+        step3: "Böbrek, Karaciğer ve Bilirubin",
+        renal: "Böbrek yetmezliği",
+        renalNone: "Hayır",
+        renalAki: "Evet — ABH",
+        renalCkd: "Evet — KBH",
+        hepatic: "Karaciğer yetmezliği",
+        hepNo: "Hayır",
+        hepYes: "Evet",
+        cpNone: "Belirtilmedi",
+        step4: "Hesaplanan Dozlar",
+        disclaimer: "Klinik uyarı: Değerler çifte kontrol amaçlıdır.",
+        signDoc: "Uzman Hekim: ______________________",
+        signPharm: "Klinik Eczacı: ____________________",
+        msgOtpSent: "Demo doğrulama kodu: ",
+        msgOtpInvalid: "Kod hatalı.",
+        msgVerified: "Hesap doğrulandı.",
+        msgProfileSaved: "Profil güncellendi.",
+        msgEmailPassReq: "E-posta ve şifre girin.",
+        msgLoginErr: "Hatalı giriş bilgileri.",
+        msgNeedInput: "Geçerli boy ve kilo girin."
       },
-      "R-CHOP": {
-        name: "R-CHOP — DLBCL",
-        cycle: "كل 21 يوماً",
-        drugs: [
-          { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
-          { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
-          { name: "Doxorubicin", dose: 50, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
-          { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 1", capMg: 2.0, hep: "vinca" },
-          { name: "Prednisone", dose: 100, unit: "mg", days: "Days 1–5", fixed: true }
-        ]
-      },
-      "R-CVP": {
-        name: "R-CVP — Follicular / Indolent Lymphoma",
-        cycle: "كل 21 يوماً",
-        drugs: [
-          { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
-          { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
-          { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 1", capMg: 2.0, hep: "vinca" },
-          { name: "Prednisolone", dose: 40, unit: "mg/m²", days: "Days 1–5" }
-        ]
-      },
-      "BR": {
-        name: "BR (Bendamustine + Rituximab)",
-        cycle: "كل 28 يوماً",
-        drugs: [
-          { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
-          { name: "Bendamustine", dose: 90, unit: "mg/m²", days: "Days 1–2", hep: "bendamustine" }
-        ]
-      },
-      "R-Gem-Ox": {
-        name: "R-Gem-Ox — Relapsed/Refractory DLBCL",
-        cycle: "كل 14 يوماً",
-        drugs: [
-          { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
-          { name: "Gemcitabine", dose: 1000, unit: "mg/m²", days: "Day 1 أو 2" },
-          { name: "Oxaliplatin", dose: 100, unit: "mg/m²", days: "Day 2" }
-        ]
-      },
-      "R-ICE": {
-        name: "R-ICE — Salvage Lymphoma",
-        cycle: "كل 14–21 يوماً",
-        drugs: [
-          { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
-          { name: "Ifosfamide", dose: 5000, unit: "mg/m²", days: "Day 2 (مع Mesna)", renal: "ifosfamide" },
-          { name: "Carboplatin", dose: 5, unit: "AUC", days: "Day 2", specialNote: "تُحسب بمعادلة Calvert حسب GFR/CrCl (بحد أقصى 800 mg غالباً)." },
-          { name: "Etoposide", dose: 100, unit: "mg/m²", days: "Days 1–3", hep: "etoposide", renal: "etoposide" }
-        ]
-      },
-      "R-DHAP": {
-        name: "R-DHAP — Salvage Lymphoma",
-        cycle: "كل 21 يوماً",
-        drugs: [
-          { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
-          { name: "Cisplatin", dose: 100, unit: "mg/m²", days: "Day 1", renal: "cisplatin" },
-          { name: "Cytarabine (High-dose)", dose: 2000, unit: "mg/m²", days: "Day 2 (كل 12 ساعة × 2)", renal: "cytarabine" },
-          { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4", fixed: true }
-        ]
-      },
-      "R-HyperCVAD": {
-        name: "R-HyperCVAD — Course A (مرجعي)",
-        cycle: "بالتناوب مع Course B كل 21 يوماً",
-        drugs: [
-          { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
-          { name: "Cyclophosphamide", dose: 300, unit: "mg/m²", days: "Days 1–3 (كل 12 ساعة)", renal: "cyclophosphamide" },
-          { name: "Vincristine", dose: 2, unit: "mg", days: "Days 4, 11", fixed: true },
-          { name: "Doxorubicin", dose: 50, unit: "mg/m²", days: "Day 4", hep: "anthracycline" },
-          { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4, 11–14", fixed: true }
-        ]
-      },
-      "7+3": {
-        name: "7+3 — AML Induction",
-        cycle: "تحريض (Induction)",
-        drugs: [
-          { name: "Cytarabine", dose: 100, unit: "mg/m²", days: "Days 1–7 (تسريب مستمر 24 ساعة)", renal: "cytarabine" },
-          { name: "Daunorubicin", dose: 60, unit: "mg/m²", days: "Days 1–3 (أو Idarubicin 12 mg/m²)", hep: "anthracycline" }
-        ]
-      },
-      "High-Dose cytarabine": {
-        name: "High-Dose Cytarabine (HiDAC) — AML Consolidation",
-        cycle: "توطيد (كل 28 يوماً غالباً)",
-        drugs: [
-          { name: "Cytarabine (HiDAC)", dose: 3000, unit: "mg/m²", days: "Days 1, 3, 5 (كل 12 ساعة؛ أو 1500 mg/m² حسب العمر)", renal: "cytarabine" }
-        ]
-      },
-      "FLAG-IDA": {
-        name: "FLAG-IDA — AML / ALL Salvage",
-        cycle: "تحريض إنقاذي",
-        drugs: [
-          { name: "Fludarabine", dose: 30, unit: "mg/m²", days: "Days 1–5", renal: "fludarabine" },
-          { name: "Cytarabine", dose: 2000, unit: "mg/m²", days: "Days 1–5", renal: "cytarabine" },
-          { name: "Idarubicin", dose: 8, unit: "mg/m²", days: "Days 1–3 (أو 10 mg/m² حسب البروتوكول)", hep: "anthracycline" },
-          { name: "G-CSF", dose: 5, unit: "mcg/kg", days: "يومياً حتى التعافي", byWeight: true }
-        ]
-      },
-      "Venetoclax + Azacitidine": {
-        name: "Venetoclax + Azacitidine — AML",
-        cycle: "كل 28 يوماً",
-        drugs: [
-          { name: "Azacitidine", dose: 75, unit: "mg/m²", days: "Days 1–7 (SC أو IV)" },
-          { name: "Venetoclax", dose: 400, unit: "mg", days: "يومياً (مع Ramp-up C1D1: 100، D2: 200، D3+: 400)", fixed: true, specialNote: "يُخفض بقوة مع مثبطات CYP3A4 (مثل Posaconazole/Voriconazole)." }
-        ]
-      },
-      "ATRA": {
-        name: "ATRA — APL (مع ATO أو كيماوي)",
-        cycle: "يومي حتى الهجوع ثم دورات توطيد",
-        drugs: [
-          { name: "ATRA (Tretinoin)", dose: 45, unit: "mg/m²", days: "يومياً مقسّمة على جرعتين (BID)" }
-        ]
-      },
-      "CALGB (10403)": {
-        name: "CALGB 10403 — AYA ALL (Multi-phase)",
-        cycle: "متعدد المراحل (اختر المرحلة أعلاه)",
-        phases: {
-          "Course I — Induction": {
-            cycle: "التحريض (Induction)",
-            drugs: [
-              { name: "IT Cytarabine", dose: 70, unit: "mg", days: "Day 1", fixed: true },
-              { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Days 8, 29", fixed: true },
-              { name: "Daunorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 8, 15, 22", hep: "anthracycline" },
-              { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 1, 8, 15, 22", capMg: 2.0, hep: "vinca" },
-              { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–28" },
-              { name: "Pegaspargase", dose: 2500, unit: "IU/m²", days: "Day 4", specialNote: "مراقبة الكبد، البنكرياس، والخثار." }
-            ]
-          },
-          "Course II — Consolidation": {
-            cycle: "التوطيد (Consolidation)",
-            drugs: [
-              { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Days 1, 29", renal: "cyclophosphamide" },
-              { name: "Cytarabine", dose: 75, unit: "mg/m²", days: "Days 1–4, 8–11, 29–32, 36–39", renal: "cytarabine" },
-              { name: "6-Mercaptopurine (6-MP)", dose: 60, unit: "mg/m²", days: "Days 1–14, 29–42" },
-              { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 15, 22, 43, 50", capMg: 2.0, hep: "vinca" },
-              { name: "Pegaspargase", dose: 2500, unit: "IU/m²", days: "Days 15, 43" },
-              { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Days 1, 8, 15, 22", fixed: true }
-            ]
-          },
-          "Course III — Interim Maintenance": {
-            cycle: "الصيانة المرحلية (Capizzi-style)",
-            drugs: [
-              { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 1, 11, 21, 31, 41", capMg: 2.0, hep: "vinca" },
-              { name: "Methotrexate (Escalating)", dose: 100, unit: "mg/m²", days: "يبدأ 100 mg/m² ويزداد +50 كل 10 أيام" },
-              { name: "Pegaspargase", dose: 2500, unit: "IU/m²", days: "Days 2, 22" },
-              { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Days 1, 31", fixed: true }
-            ]
-          },
-          "Course IV — Delayed Intensification": {
-            cycle: "التكثيف المتأخر (Delayed Intensification)",
-            drugs: [
-              { name: "Dexamethasone", dose: 10, unit: "mg/m²", days: "Days 1–7, 15–21" },
-              { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 1, 8, 15, 43, 50", capMg: 2.0, hep: "vinca" },
-              { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 8, 15", hep: "anthracycline" },
-              { name: "Pegaspargase", dose: 2500, unit: "IU/m²", days: "Days 4, 43" },
-              { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Day 29", renal: "cyclophosphamide" },
-              { name: "Cytarabine", dose: 75, unit: "mg/m²", days: "Days 29–32, 36–39", renal: "cytarabine" },
-              { name: "6-Thioguanine (6-TG)", dose: 60, unit: "mg/m²", days: "Days 29–42" },
-              { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Days 1, 29, 36", fixed: true }
-            ]
-          },
-          "Course V — Maintenance": {
-            cycle: "الصيانة الطويلة (دورات 12 أسبوعاً)",
-            drugs: [
-              { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 1, 29, 57", capMg: 2.0, hep: "vinca" },
-              { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–5, 29–33, 57–61" },
-              { name: "6-Mercaptopurine (6-MP)", dose: 75, unit: "mg/m²", days: "يومياً" },
-              { name: "Methotrexate (PO)", dose: 20, unit: "mg/m²", days: "أسبوعياً" },
-              { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Day 1 كل دورة (أول 4 دورات)", fixed: true }
-            ]
-          }
-        }
-      },
-      "CALGB (8811 / Larson)": {
-        name: "CALGB 8811 (Larson) — Adult ALL (Multi-phase)",
-        cycle: "متعدد المراحل (اختر المرحلة أعلاه)",
-        phases: {
-          "Course I — Induction": {
-            cycle: "التحريض (Induction)",
-            drugs: [
-              { name: "Cyclophosphamide", dose: 1200, unit: "mg/m²", days: "Day 1 (عمر ≥60 سنة: 800 mg/m²)", renal: "cyclophosphamide" },
-              { name: "Daunorubicin", dose: 45, unit: "mg/m²", days: "Days 1–3 (عمر ≥60 سنة: 30 mg/m²)", hep: "anthracycline" },
-              { name: "Vincristine", dose: 2, unit: "mg", days: "Days 1, 8, 15, 22", fixed: true },
-              { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–21 (≥60 سنة: Days 1–7)" },
-              { name: "L-Asparaginase", dose: 6000, unit: "IU/m²", days: "Days 5, 8, 11, 15, 18, 22" }
-            ]
-          },
-          "Course II — Early Intensification": {
-            cycle: "التكثيف المبكر",
-            drugs: [
-              { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Day 1", fixed: true },
-              { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
-              { name: "6-Mercaptopurine (6-MP)", dose: 60, unit: "mg/m²", days: "Days 1–14" },
-              { name: "Cytarabine", dose: 75, unit: "mg/m²", days: "Days 1–4, 8–11", renal: "cytarabine" },
-              { name: "Vincristine", dose: 2, unit: "mg", days: "Days 15, 22", fixed: true },
-              { name: "L-Asparaginase", dose: 6000, unit: "IU/m²", days: "Days 15, 18, 22, 25" }
-            ]
-          },
-          "Course III — CNS Prophylaxis & Interim Maintenance": {
-            cycle: "وقاية CNS والصيانة المرحلية",
-            drugs: [
-              { name: "IT Methotrexate", dose: 15, unit: "mg", days: "أسبوعياً × 5", fixed: true },
-              { name: "6-Mercaptopurine (6-MP)", dose: 60, unit: "mg/m²", days: "Days 1–70" },
-              { name: "Methotrexate (PO)", dose: 20, unit: "mg/m²", days: "Days 36, 43, 50, 57, 64" }
-            ]
-          },
-          "Course IV — Late Intensification": {
-            cycle: "التكثيف المتأخر",
-            drugs: [
-              { name: "Doxorubicin", dose: 30, unit: "mg/m²", days: "Days 1, 8, 15", hep: "anthracycline" },
-              { name: "Vincristine", dose: 2, unit: "mg", days: "Days 1, 8, 15", fixed: true },
-              { name: "Dexamethasone", dose: 10, unit: "mg/m²", days: "Days 1–14" },
-              { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Day 29", renal: "cyclophosphamide" },
-              { name: "6-Thioguanine (6-TG)", dose: 60, unit: "mg/m²", days: "Days 29–42" },
-              { name: "Cytarabine", dose: 75, unit: "mg/m²", days: "Days 29–32, 36–39", renal: "cytarabine" }
-            ]
-          },
-          "Course V — Prolonged Maintenance": {
-            cycle: "الصيانة المديدة",
-            drugs: [
-              { name: "Vincristine", dose: 2, unit: "mg", days: "Day 1 كل 4 أسابيع", fixed: true },
-              { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–5 كل 4 أسابيع" },
-              { name: "6-Mercaptopurine (6-MP)", dose: 60, unit: "mg/m²", days: "يومياً" },
-              { name: "Methotrexate (PO)", dose: 20, unit: "mg/m²", days: "أسبوعياً" }
-            ]
-          }
-        }
-      },
-      "BFM": {
-        name: "BFM — ALL Induction (Protocol Ia — مرجعي)",
-        cycle: "Phase Ia Induction",
-        drugs: [
-          { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–28" },
-          { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 8, 15, 22, 29", capMg: 2.0, hep: "vinca" },
-          { name: "Daunorubicin", dose: 30, unit: "mg/m²", days: "Days 8, 15, 22, 29", hep: "anthracycline" },
-          { name: "Pegaspargase / L-Asp", dose: 2500, unit: "IU/m²", days: "راجع بروتوكول المركز" }
-        ]
-      },
-      "VTD": {
-        name: "VTD — Multiple Myeloma",
-        cycle: "كل 21 يوماً",
-        drugs: [
-          { name: "Bortezomib", dose: 1.3, unit: "mg/m²", days: "Days 1, 4, 8, 11", hep: "bortezomib" },
-          { name: "Thalidomide", dose: 100, unit: "mg", days: "Days 1–21", fixed: true },
-          { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4, 8–11", fixed: true }
-        ]
-      },
-      "RVD": {
-        name: "RVD (VRd) — Multiple Myeloma",
-        cycle: "كل 21 يوماً",
-        drugs: [
-          { name: "Lenalidomide", dose: 25, unit: "mg", days: "Days 1–14", fixed: true, renal: "lenalidomide" },
-          { name: "Bortezomib", dose: 1.3, unit: "mg/m²", days: "Days 1, 4, 8, 11", hep: "bortezomib" },
-          { name: "Dexamethasone", dose: 20, unit: "mg", days: "Days 1, 2, 4, 5, 8, 9, 11, 12", fixed: true }
-        ]
-      },
-      "Dara-RVD": {
-        name: "Dara-RVD — Multiple Myeloma",
-        cycle: "كل 28 يوماً",
-        drugs: [
-          { name: "Daratumumab (SC)", dose: 1800, unit: "mg", days: "حسب رقم الدورة", fixed: true },
-          { name: "Lenalidomide", dose: 25, unit: "mg", days: "Days 1–21", fixed: true, renal: "lenalidomide" },
-          { name: "Bortezomib", dose: 1.3, unit: "mg/m²", days: "Days 1, 4, 8, 11", hep: "bortezomib" },
-          { name: "Dexamethasone", dose: 40, unit: "mg", days: "أسبوعياً (Days 1, 8, 15, 22)", fixed: true }
-        ]
-      },
-      "KRD": {
-        name: "KRD — Multiple Myeloma",
-        cycle: "كل 28 يوماً",
-        drugs: [
-          { name: "Carfilzomib", dose: 27, unit: "mg/m²", days: "Days 1, 2, 8, 9, 15, 16 (C1D1–2: 20 mg/m²)" },
-          { name: "Lenalidomide", dose: 25, unit: "mg", days: "Days 1–21", fixed: true, renal: "lenalidomide" },
-          { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1, 8, 15, 22", fixed: true }
-        ]
-      },
-      "MPT": {
-        name: "MPT — Multiple Myeloma",
-        cycle: "كل 28–42 يوماً",
-        drugs: [
-          { name: "Melphalan", dose: 0.25, unit: "mg/kg", days: "Days 1–4", byWeight: true, renal: "melphalan" },
-          { name: "Prednisone", dose: 2, unit: "mg/kg", days: "Days 1–4", byWeight: true },
-          { name: "Thalidomide", dose: 100, unit: "mg", days: "يومياً", fixed: true }
-        ]
-      },
-      "Imatinib": {
-        name: "Imatinib — CML / Ph+ ALL",
-        cycle: "يومي (فموي)",
-        drugs: [
-          { name: "Imatinib", dose: 400, unit: "mg", days: "يومياً (CML CP؛ أو 600 mg في Ph+ ALL / AP)", fixed: true }
-        ]
-      },
-      "Dasatinib": {
-        name: "Dasatinib — CML / Ph+ ALL",
-        cycle: "يومي (فموي)",
-        drugs: [
-          { name: "Dasatinib", dose: 100, unit: "mg", days: "يومياً (CML CP؛ أو 140 mg في AP/BP/Ph+ ALL)", fixed: true }
-        ]
-      },
-      "Nilotinib": {
-        name: "Nilotinib — CML",
-        cycle: "يومي (فموي على معدة فارغة)",
-        drugs: [
-          { name: "Nilotinib", dose: 300, unit: "mg", days: "مرتين يومياً (خط أول؛ 400 mg BID خط ثانٍ)", fixed: true }
-        ]
-      },
-      "Ponatinib": {
-        name: "Ponatinib — CML / Ph+ ALL",
-        cycle: "يومي (فموي)",
-        drugs: [
-          { name: "Ponatinib", dose: 45, unit: "mg", days: "يومياً (يُخفض لاحقاً إلى 15–30 mg عند الاستجابة)", fixed: true }
-        ]
-      },
-      "Ibrutinib": {
-        name: "Ibrutinib — CLL / MCL / WM",
-        cycle: "يومي (فموي)",
-        drugs: [
-          { name: "Ibrutinib", dose: 420, unit: "mg", days: "يومياً (CLL/WM؛ أو 560 mg يومياً في MCL)", fixed: true }
-        ]
+      de: {
+        dir: "ltr",
+        subtitle: "Hämato-Onkologie Dosisrechner (Du Bois BSA)",
+        welcome: "Willkommen",
+        sessionLocal: "Lokales Konto",
+        sessionPersistent: "Angemeldet bleiben",
+        sessionTemp: "Temporäre Sitzung",
+        authToggle: "Konto / Profil",
+        install: "Installieren",
+        print: "Drucken / PDF",
+        exportTxt: "Speichern .txt",
+        reset: "Zurücksetzen",
+        authTitle: "E-Mail-Konto & Arztprofil",
+        tabLogin: "Anmelden",
+        tabRegister: "Konto erstellen",
+        email: "E-Mail-Adresse",
+        password: "Passwort",
+        otpLabel: "Bestätigungscode (6 Ziffern)",
+        otpHint: "Demo-Code für Ihre E-Mail:",
+        verifyOtp: "Konto bestätigen",
+        keepLogin: "Angemeldet bleiben",
+        loginBtn: "Anmelden",
+        registerBtn: "Code senden",
+        skipAuth: "Als Gast fortfahren",
+        firstName: "Vorname",
+        fatherName: "Vatersname",
+        lastName: "Nachname",
+        specialty: "Fachrichtung",
+        academicRank: "Akademischer Grad",
+        resident: "Assistenzarzt",
+        specialist: "Facharzt",
+        saveProfile: "Profil speichern",
+        logout: "Abmelden",
+        step1: "Protokoll & Patientenangaben",
+        protocol: "Protokoll (Klicken oder suchen)",
+        protocolPh: "Liste öffnen oder z. B. R-CHOP eingeben...",
+        phase: "Therapiephase / Zyklus",
+        patientName: "Vollständiger Patientenname",
+        patientId: "ID / MRN",
+        optional: "(Optional)",
+        step2: "Körpermaße & BSA (Du Bois)",
+        weight: "Gewicht",
+        height: "Größe",
+        capBsa: "BSA auf 2.0 m² begrenzen",
+        applyCaps: "Maximaldosen anwenden",
+        kpiW: "Gewicht",
+        kpiH: "Größe",
+        kpiB: "BSA",
+        step3: "Nieren-, Leber- & Bilirubinwerte",
+        renal: "Niereninsuffizienz",
+        renalNone: "Nein",
+        renalAki: "Ja — AKI",
+        renalCkd: "Ja — CKD",
+        hepatic: "Leberinsuffizienz",
+        hepNo: "Nein",
+        hepYes: "Ja",
+        cpNone: "Nicht angegeben",
+        step4: "Berechnete Dosen",
+        disclaimer: "Klinischer Hinweis: Richtwerte zur Doppelkontrolle.",
+        signDoc: "Facharzt: _________________________",
+        signPharm: "Klinischer Apotheker: ______________",
+        msgOtpSent: "Demo-Bestätigungscode: ",
+        msgOtpInvalid: "Ungültiger Code.",
+        msgVerified: "E-Mail bestätigt.",
+        msgProfileSaved: "Arztprofil gespeichert.",
+        msgEmailPassReq: "Bitte E-Mail und Passwort eingeben.",
+        msgLoginErr: "Ungültige Anmeldedaten.",
+        msgNeedInput: "Gültige Werte für Gewicht und Größe eingeben."
       }
     };
 
+    const PROTOCOLS = {
+      "ABVD": { name: "ABVD — Hodgkin Lymphoma", cycle: "q28d (Days 1 & 15)", drugs: [
+        { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 15", hep: "anthracycline" },
+        { name: "Bleomycin", dose: 10, unit: "IU/m²", days: "Days 1, 15", renal: "bleomycin" },
+        { name: "Vinblastine", dose: 6, unit: "mg/m²", days: "Days 1, 15", hep: "vinca" },
+        { name: "Dacarbazine", dose: 375, unit: "mg/m²", days: "Days 1, 15" }
+      ]},
+      "A-AVD": { name: "A-AVD — Hodgkin Lymphoma", cycle: "q28d (Days 1 & 15)", drugs: [
+        { name: "Brentuximab vedotin", dose: 1.2, unit: "mg/kg", days: "Days 1, 15", byWeight: true, capMg: 120 },
+        { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 15", hep: "anthracycline" },
+        { name: "Vinblastine", dose: 6, unit: "mg/m²", days: "Days 1, 15", hep: "vinca" },
+        { name: "Dacarbazine", dose: 375, unit: "mg/m²", days: "Days 1, 15" }
+      ]},
+      "N-AVD": { name: "N-AVD — Hodgkin Lymphoma", cycle: "q28d (Days 1 & 15)", drugs: [
+        { name: "Nivolumab", dose: 240, unit: "mg", days: "Days 1, 15", fixed: true },
+        { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 15", hep: "anthracycline" },
+        { name: "Vinblastine", dose: 6, unit: "mg/m²", days: "Days 1, 15", hep: "vinca" },
+        { name: "Dacarbazine", dose: 375, unit: "mg/m²", days: "Days 1, 15" }
+      ]},
+      "BEACOPP": { name: "BEACOPP (Baseline)", cycle: "q21d", drugs: [
+        { name: "Bleomycin", dose: 10, unit: "IU/m²", days: "Day 8", renal: "bleomycin" },
+        { name: "Etoposide", dose: 100, unit: "mg/m²", days: "Days 1–3", hep: "etoposide", renal: "etoposide" },
+        { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
+        { name: "Cyclophosphamide", dose: 650, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+        { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 8", capMg: 2.0, hep: "vinca" },
+        { name: "Procarbazine", dose: 100, unit: "mg/m²", days: "Days 1–7" },
+        { name: "Prednisone", dose: 40, unit: "mg/m²", days: "Days 1–14" }
+      ]},
+      "Escalated BEACOPP": { name: "Escalated BEACOPP", cycle: "q21d", drugs: [
+        { name: "Bleomycin", dose: 10, unit: "IU/m²", days: "Day 8", renal: "bleomycin" },
+        { name: "Etoposide", dose: 200, unit: "mg/m²", days: "Days 1–3", hep: "etoposide", renal: "etoposide" },
+        { name: "Doxorubicin", dose: 35, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
+        { name: "Cyclophosphamide", dose: 1250, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+        { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 8", capMg: 2.0, hep: "vinca" },
+        { name: "Procarbazine", dose: 100, unit: "mg/m²", days: "Days 1–7" },
+        { name: "Prednisone", dose: 40, unit: "mg/m²", days: "Days 1–14" }
+      ]},
+      "R-CHOP": { name: "R-CHOP — DLBCL", cycle: "q21d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+        { name: "Doxorubicin", dose: 50, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
+        { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 1", capMg: 2.0, hep: "vinca" },
+        { name: "Prednisone", dose: 100, unit: "mg", days: "Days 1–5", fixed: true }
+      ]},
+      "R-CVP": { name: "R-CVP — Follicular Lymphoma", cycle: "q21d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+        { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 1", capMg: 2.0, hep: "vinca" },
+        { name: "Prednisolone", dose: 40, unit: "mg/m²", days: "Days 1–5" }
+      ]},
+      "BR": { name: "BR — Bendamustine + Rituximab", cycle: "q28d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Bendamustine", dose: 90, unit: "mg/m²", days: "Days 1–2" }
+      ]},
+      "R-Gem-Ox": { name: "R-Gem-Ox — Salvage DLBCL", cycle: "q14d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Gemcitabine", dose: 1000, unit: "mg/m²", days: "Day 1/2" },
+        { name: "Oxaliplatin", dose: 100, unit: "mg/m²", days: "Day 2" }
+      ]},
+      "R-ICE": { name: "R-ICE — Salvage Lymphoma", cycle: "q14–21d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Ifosfamide", dose: 5000, unit: "mg/m²", days: "Day 2", renal: "ifosfamide" },
+        { name: "Carboplatin", dose: 5, unit: "AUC", days: "Day 2" },
+        { name: "Etoposide", dose: 100, unit: "mg/m²", days: "Days 1–3", hep: "etoposide", renal: "etoposide" }
+      ]},
+      "R-DHAP": { name: "R-DHAP — Salvage Lymphoma", cycle: "q21d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Cisplatin", dose: 100, unit: "mg/m²", days: "Day 1", renal: "cisplatin" },
+        { name: "Cytarabine (HiDAC)", dose: 2000, unit: "mg/m²", days: "Day 2", renal: "cytarabine" },
+        { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4", fixed: true }
+      ]},
+      "R-HyperCVAD": { name: "R-HyperCVAD — Course A", cycle: "q21d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Cyclophosphamide", dose: 300, unit: "mg/m²", days: "Days 1–3", renal: "cyclophosphamide" },
+        { name: "Vincristine", dose: 2, unit: "mg", days: "Days 4, 11", fixed: true },
+        { name: "Doxorubicin", dose: 50, unit: "mg/m²", days: "Day 4", hep: "anthracycline" },
+        { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4, 11–14", fixed: true }
+      ]},
+      "7+3": { name: "7+3 — AML Induction", cycle: "Induction", drugs: [
+        { name: "Cytarabine", dose: 100, unit: "mg/m²", days: "Days 1–7", renal: "cytarabine" },
+        { name: "Daunorubicin", dose: 60, unit: "mg/m²", days: "Days 1–3", hep: "anthracycline" }
+      ]},
+      "High-Dose cytarabine": { name: "High-Dose Cytarabine", cycle: "Consolidation", drugs: [
+        { name: "Cytarabine", dose: 3000, unit: "mg/m²", days: "Days 1, 3, 5", renal: "cytarabine" }
+      ]},
+      "FLAG-IDA": { name: "FLAG-IDA — AML/ALL Salvage", cycle: "Salvage", drugs: [
+        { name: "Fludarabine", dose: 30, unit: "mg/m²", days: "Days 1–5", renal: "fludarabine" },
+        { name: "Cytarabine", dose: 2000, unit: "mg/m²", days: "Days 1–5", renal: "cytarabine" },
+        { name: "Idarubicin", dose: 8, unit: "mg/m²", days: "Days 1–3", hep: "anthracycline" },
+        { name: "G-CSF", dose: 5, unit: "mcg/kg", days: "Daily", byWeight: true }
+      ]},
+      "Venetoclax + Azacitidine": { name: "Venetoclax + Azacitidine — AML", cycle: "q28d", drugs: [
+        { name: "Azacitidine", dose: 75, unit: "mg/m²", days: "Days 1–7" },
+        { name: "Venetoclax", dose: 400, unit: "mg", days: "Daily", fixed: true }
+      ]},
+      "ATRA": { name: "ATRA — APL", cycle: "Daily", drugs: [
+        { name: "ATRA", dose: 45, unit: "mg/m²", days: "Daily (BID)" }
+      ]},
+      "CALGB (10403)": { name: "CALGB 10403 — AYA ALL", cycle: "Multi-phase", phases: {
+        "Course I — Induction": { cycle: "Induction", drugs: [
+          { name: "IT Cytarabine", dose: 70, unit: "mg", days: "Day 1", fixed: true },
+          { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Days 8, 29", fixed: true },
+          { name: "Daunorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 8, 15, 22", hep: "anthracycline" },
+          { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 1, 8, 15, 22", capMg: 2.0, hep: "vinca" },
+          { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–28" },
+          { name: "Pegaspargase", dose: 2500, unit: "IU/m²", days: "Day 4" }
+        ]},
+        "Course II — Consolidation": { cycle: "Consolidation", drugs: [
+          { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Days 1, 29", renal: "cyclophosphamide" },
+          { name: "Cytarabine", dose: 75, unit: "mg/m²", days: "Days 1–4, 8–11, 29–32, 36–39", renal: "cytarabine" },
+          { name: "6-MP", dose: 60, unit: "mg/m²", days: "Days 1–14, 29–42" },
+          { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 15, 22, 43, 50", capMg: 2.0, hep: "vinca" },
+          { name: "Pegaspargase", dose: 2500, unit: "IU/m²", days: "Days 15, 43" },
+          { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Days 1, 8, 15, 22", fixed: true }
+        ]},
+        "Course III — Interim Maintenance": { cycle: "Interim Maintenance", drugs: [
+          { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 1, 11, 21, 31, 41", capMg: 2.0, hep: "vinca" },
+          { name: "Methotrexate", dose: 100, unit: "mg/m²", days: "Escalating" },
+          { name: "Pegaspargase", dose: 2500, unit: "IU/m²", days: "Days 2, 22" },
+          { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Days 1, 31", fixed: true }
+        ]},
+        "Course IV — Delayed Intensification": { cycle: "Delayed Intensification", drugs: [
+          { name: "Dexamethasone", dose: 10, unit: "mg/m²", days: "Days 1–7, 15–21" },
+          { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 1, 8, 15, 43, 50", capMg: 2.0, hep: "vinca" },
+          { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Days 1, 8, 15", hep: "anthracycline" },
+          { name: "Pegaspargase", dose: 2500, unit: "IU/m²", days: "Days 4, 43" },
+          { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Day 29", renal: "cyclophosphamide" },
+          { name: "Cytarabine", dose: 75, unit: "mg/m²", days: "Days 29–32, 36–39", renal: "cytarabine" },
+          { name: "6-TG", dose: 60, unit: "mg/m²", days: "Days 29–42" },
+          { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Days 1, 29, 36", fixed: true }
+        ]},
+        "Course V — Maintenance": { cycle: "Maintenance", drugs: [
+          { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 1, 29, 57", capMg: 2.0, hep: "vinca" },
+          { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–5, 29–33, 57–61" },
+          { name: "6-MP", dose: 75, unit: "mg/m²", days: "Daily" },
+          { name: "Methotrexate PO", dose: 20, unit: "mg/m²", days: "Weekly" },
+          { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Day 1", fixed: true }
+        ]}
+      }},
+      "CALGB (8811 / Larson)": { name: "CALGB 8811 — Adult ALL", cycle: "Multi-phase", phases: {
+        "Course I — Induction": { cycle: "Induction", drugs: [
+          { name: "Cyclophosphamide", dose: 1200, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+          { name: "Daunorubicin", dose: 45, unit: "mg/m²", days: "Days 1–3", hep: "anthracycline" },
+          { name: "Vincristine", dose: 2, unit: "mg", days: "Days 1, 8, 15, 22", fixed: true },
+          { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–21" },
+          { name: "L-Asparaginase", dose: 6000, unit: "IU/m²", days: "Days 5–22" }
+        ]},
+        "Course II — Early Intensification": { cycle: "Early Intensification", drugs: [
+          { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Day 1", fixed: true },
+          { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+          { name: "6-MP", dose: 60, unit: "mg/m²", days: "Days 1–14" },
+          { name: "Cytarabine", dose: 75, unit: "mg/m²", days: "Days 1–4, 8–11", renal: "cytarabine" },
+          { name: "Vincristine", dose: 2, unit: "mg", days: "Days 15, 22", fixed: true }
+        ]},
+        "Course III — CNS Prophylaxis & Interim Maintenance": { cycle: "CNS & Interim", drugs: [
+          { name: "IT Methotrexate", dose: 15, unit: "mg", days: "Weekly x5", fixed: true },
+          { name: "6-MP", dose: 60, unit: "mg/m²", days: "Days 1–70" },
+          { name: "Methotrexate PO", dose: 20, unit: "mg/m²", days: "Days 36–64" }
+        ]},
+        "Course IV — Late Intensification": { cycle: "Late Intensification", drugs: [
+          { name: "Doxorubicin", dose: 30, unit: "mg/m²", days: "Days 1, 8, 15", hep: "anthracycline" },
+          { name: "Vincristine", dose: 2, unit: "mg", days: "Days 1, 8, 15", fixed: true },
+          { name: "Dexamethasone", dose: 10, unit: "mg/m²", days: "Days 1–14" },
+          { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Day 29", renal: "cyclophosphamide" },
+          { name: "6-TG", dose: 60, unit: "mg/m²", days: "Days 29–42" }
+        ]},
+        "Course V — Prolonged Maintenance": { cycle: "Maintenance", drugs: [
+          { name: "Vincristine", dose: 2, unit: "mg", days: "q4w", fixed: true },
+          { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–5 q4w" },
+          { name: "6-MP", dose: 60, unit: "mg/m²", days: "Daily" },
+          { name: "Methotrexate PO", dose: 20, unit: "mg/m²", days: "Weekly" }
+        ]}
+      }},
+      "BFM": { name: "BFM — ALL Induction", cycle: "Phase Ia", drugs: [
+        { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–28" },
+        { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 8–29", capMg: 2.0, hep: "vinca" },
+        { name: "Daunorubicin", dose: 30, unit: "mg/m²", days: "Days 8–29", hep: "anthracycline" }
+      ]},
+      "VTD": { name: "VTD — Myeloma", cycle: "q21d", drugs: [
+        { name: "Bortezomib", dose: 1.3, unit: "mg/m²", days: "Days 1, 4, 8, 11", hep: "bortezomib" },
+        { name: "Thalidomide", dose: 100, unit: "mg", days: "Days 1–21", fixed: true },
+        { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4, 8–11", fixed: true }
+      ]},
+      "RVD": { name: "RVD — Myeloma", cycle: "q21d", drugs: [
+        { name: "Lenalidomide", dose: 25, unit: "mg", days: "Days 1–14", fixed: true, renal: "lenalidomide" },
+        { name: "Bortezomib", dose: 1.3, unit: "mg/m²", days: "Days 1, 4, 8, 11", hep: "bortezomib" },
+        { name: "Dexamethasone", dose: 20, unit: "mg", days: "Days 1–12", fixed: true }
+      ]},
+      "Dara-RVD": { name: "Dara-RVD — Myeloma", cycle: "q28d", drugs: [
+        { name: "Daratumumab SC", dose: 1800, unit: "mg", days: "Per cycle", fixed: true },
+        { name: "Lenalidomide", dose: 25, unit: "mg", days: "Days 1–21", fixed: true, renal: "lenalidomide" },
+        { name: "Bortezomib", dose: 1.3, unit: "mg/m²", days: "Days 1, 4, 8, 11", hep: "bortezomib" },
+        { name: "Dexamethasone", dose: 40, unit: "mg", days: "Weekly", fixed: true }
+      ]},
+      "KRD": { name: "KRD — Myeloma", cycle: "q28d", drugs: [
+        { name: "Carfilzomib", dose: 27, unit: "mg/m²", days: "Days 1–16" },
+        { name: "Lenalidomide", dose: 25, unit: "mg", days: "Days 1–21", fixed: true, renal: "lenalidomide" },
+        { name: "Dexamethasone", dose: 40, unit: "mg", days: "Weekly", fixed: true }
+      ]},
+      "MPT": { name: "MPT — Myeloma", cycle: "q28–42d", drugs: [
+        { name: "Melphalan", dose: 0.25, unit: "mg/kg", days: "Days 1–4", byWeight: true, renal: "melphalan" },
+        { name: "Prednisone", dose: 2, unit: "mg/kg", days: "Days 1–4", byWeight: true },
+        { name: "Thalidomide", dose: 100, unit: "mg", days: "Daily", fixed: true }
+      ]},
+      "Imatinib": { name: "Imatinib — CML / Ph+ ALL", cycle: "Daily", drugs: [{ name: "Imatinib", dose: 400, unit: "mg", days: "Daily", fixed: true }] },
+      "Dasatinib": { name: "Dasatinib — CML / Ph+ ALL", cycle: "Daily", drugs: [{ name: "Dasatinib", dose: 100, unit: "mg", days: "Daily", fixed: true }] },
+      "Nilotinib": { name: "Nilotinib — CML", cycle: "BID", drugs: [{ name: "Nilotinib", dose: 300, unit: "mg", days: "BID", fixed: true }] },
+      "Ponatinib": { name: "Ponatinib — CML / Ph+ ALL", cycle: "Daily", drugs: [{ name: "Ponatinib", dose: 45, unit: "mg", days: "Daily", fixed: true }] },
+      "Ibrutinib": { name: "Ibrutinib — CLL / MCL", cycle: "Daily", drugs: [{ name: "Ibrutinib", dose: 420, unit: "mg", days: "Daily", fixed: true }] }
+    };
+
     const $ = (id) => document.getElementById(id);
+    const STORAGE_USERS = "hemadose_users_v1";
+    const STORAGE_PERSIST_SESSION = "hemadose_session_v1";
+    const STORAGE_LANG = "hemadose_lang_v1";
 
     const state = {
+      lang: localStorage.getItem(STORAGE_LANG) || "ar",
+      authMode: "login",
+      pendingOtp: null,
+      session: null,
+      keepLoggedIn: true,
       protocolKey: "",
       phaseKey: "",
       weight: "",
@@ -1037,11 +1319,142 @@
       bili: ""
     };
 
+    function loadUsers() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_USERS) || "{}"); }
+      catch { return {}; }
+    }
+    function saveUsers(u) { localStorage.setItem(STORAGE_USERS, JSON.stringify(u)); }
+
+    function loadSession() {
+      const p = localStorage.getItem(STORAGE_PERSIST_SESSION);
+      if (p) {
+        try { return { ...JSON.parse(p), persistent: true }; } catch {}
+      }
+      const s = sessionStorage.getItem(STORAGE_PERSIST_SESSION);
+      if (s) {
+        try { return { ...JSON.parse(s), persistent: false }; } catch {}
+      }
+      return null;
+    }
+
+    function setSession(sess, persistent) {
+      localStorage.removeItem(STORAGE_PERSIST_SESSION);
+      sessionStorage.removeItem(STORAGE_PERSIST_SESSION);
+      state.session = sess;
+      state.keepLoggedIn = persistent;
+      if (!sess) return;
+      const raw = JSON.stringify(sess);
+      if (persistent) localStorage.setItem(STORAGE_PERSIST_SESSION, raw);
+      else sessionStorage.setItem(STORAGE_PERSIST_SESSION, raw);
+    }
+
+    function t() { return I18N[state.lang] || I18N.ar; }
+
+    function applyLanguage() {
+      const tr = t();
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = tr.dir;
+      localStorage.setItem(STORAGE_LANG, state.lang);
+      $("lang-select").value = state.lang;
+
+      $("app-subtitle").textContent = tr.subtitle;
+      $("btn-auth-toggle").textContent = tr.authToggle;
+      $("btn-install").textContent = tr.install;
+      $("btn-print").textContent = tr.print;
+      $("btn-export").textContent = tr.exportTxt;
+      $("btn-reset").textContent = tr.reset;
+      $("auth-title").textContent = tr.authTitle;
+      $("tab-login").textContent = tr.tabLogin;
+      $("tab-register").textContent = tr.tabRegister;
+      $("lbl-email").textContent = tr.email;
+      $("lbl-password").textContent = tr.password;
+      $("lbl-otp").textContent = tr.otpLabel;
+      $("btn-verify-otp").textContent = tr.verifyOtp;
+      $("lbl-keep-login").textContent = tr.keepLogin;
+      $("lbl-prof-keep-login").textContent = tr.keepLogin;
+      $("btn-auth-submit").textContent = state.authMode === "login" ? tr.loginBtn : tr.registerBtn;
+      $("btn-skip-auth").textContent = tr.skipAuth;
+      $("lbl-first-name").textContent = tr.firstName;
+      $("lbl-father-name").textContent = tr.fatherName;
+      $("lbl-last-name").textContent = tr.lastName;
+      $("lbl-specialty").textContent = tr.specialty;
+      $("lbl-academic-rank").textContent = tr.academicRank;
+      $("opt-resident").textContent = tr.resident;
+      $("opt-specialist").textContent = tr.specialist;
+      $("btn-save-profile").textContent = tr.saveProfile;
+      $("btn-logout").textContent = tr.logout;
+
+      $("step1-title").textContent = tr.step1;
+      $("lbl-protocol").textContent = tr.protocol;
+      $("protocol-search").placeholder = tr.protocolPh;
+      $("lbl-phase").textContent = tr.phase;
+      $("lbl-patient-name").textContent = tr.patientName;
+      $("lbl-patient-id").textContent = tr.patientId;
+      $("opt-tag-1").textContent = tr.optional;
+      $("opt-tag-2").textContent = tr.optional;
+      $("opt-tag-3").textContent = tr.optional;
+      $("step2-title").textContent = tr.step2;
+      $("lbl-weight").textContent = tr.weight;
+      $("lbl-height").textContent = tr.height;
+      $("lbl-cap-bsa").textContent = tr.capBsa;
+      $("lbl-apply-caps").textContent = tr.applyCaps;
+      $("kpi-w-lbl").textContent = tr.kpiW;
+      $("kpi-h-lbl").textContent = tr.kpiH;
+      $("kpi-b-lbl").textContent = tr.kpiB;
+      $("step3-title").textContent = tr.step3;
+      $("lbl-renal").textContent = tr.renal;
+      $("opt-renal-none").textContent = tr.renalNone;
+      $("opt-renal-aki").textContent = tr.renalAki;
+      $("opt-renal-ckd").textContent = tr.renalCkd;
+      $("lbl-hepatic").textContent = tr.hepatic;
+      $("opt-hep-no").textContent = tr.hepNo;
+      $("opt-hep-yes").textContent = tr.hepYes;
+      $("opt-cp-none").textContent = tr.cpNone;
+      $("step4-title").textContent = tr.step4;
+      $("clinical-disclaimer").textContent = tr.disclaimer;
+      $("sign-doc").textContent = tr.signDoc;
+      $("sign-pharm").textContent = tr.signPharm;
+
+      renderAuthUI();
+      render();
+    }
+
+    function renderAuthUI() {
+      const tr = t();
+      const banner = $("welcome-banner");
+      const users = loadUsers();
+
+      if (state.session && users[state.session.email]) {
+        const u = users[state.session.email];
+        const fullName = [u.firstName, u.fatherName, u.lastName].filter(Boolean).join(" ").trim() || u.email;
+        const rankLabel = u.rank === "specialist" ? tr.specialist : tr.resident;
+        banner.classList.remove("hidden");
+        $("welcome-text").textContent = `${tr.welcome} ${fullName}${u.specialty ? " • " + u.specialty : ""} (${rankLabel})`;
+        $("session-badge").textContent = state.keepLoggedIn ? tr.sessionPersistent : tr.sessionTemp;
+
+        $("auth-form-panel").classList.add("hidden");
+        $("profile-panel").classList.remove("hidden");
+        $("prof-first-name").value = u.firstName || "";
+        $("prof-father-name").value = u.fatherName || "";
+        $("prof-last-name").value = u.lastName || "";
+        $("prof-specialty").value = u.specialty || "";
+        $("prof-rank").value = u.rank || "resident";
+        $("prof-keep-login").checked = Boolean(state.keepLoggedIn);
+      } else {
+        banner.classList.add("hidden");
+        $("auth-form-panel").classList.remove("hidden");
+        $("profile-panel").classList.add("hidden");
+      }
+    }
+
+    function showAuthMsg(msg, type = "ok") {
+      $("auth-msg").innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+    }
+
     function initIconsAndManifest() {
       const logoUri = "data:image/svg+xml," + encodeURIComponent(LOGO_SVG);
       $("app-icon").href = logoUri;
       $("apple-icon").href = logoUri;
-
       const manifest = {
         name: "HemaDose",
         short_name: "HemaDose",
@@ -1055,37 +1468,25 @@
           { src: logoUri, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
         ]
       };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      $("pwa-manifest").href = URL.createObjectURL(blob);
+      $("pwa-manifest").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
     }
 
     function renderDropdown(filterText = "") {
       const ul = $("protocol-dropdown");
       ul.innerHTML = "";
       const q = filterText.trim().toLowerCase();
-      const keys = Object.keys(PROTOCOLS).filter((k) => {
-        if (!q) return true;
-        return k.toLowerCase().includes(q) || PROTOCOLS[k].name.toLowerCase().includes(q);
-      });
-
-      if (!keys.length) {
+      const keys = Object.keys(PROTOCOLS).filter((k) => !q || k.toLowerCase().includes(q) || PROTOCOLS[k].name.toLowerCase().includes(q));
+      keys.forEach((k) => {
         const li = document.createElement("li");
-        li.className = "combo-item";
-        li.innerHTML = `<span>لا توجد نتائج مطابقة</span>`;
-        ul.appendChild(li);
-      } else {
-        keys.forEach((k) => {
-          const li = document.createElement("li");
-          li.className = "combo-item" + (k === state.protocolKey ? " active" : "");
-          li.innerHTML = `<strong>${k}</strong><span>${PROTOCOLS[k].name}</span>`;
-          li.addEventListener("mousedown", (e) => {
-            e.preventDefault();
-            selectProtocol(k);
-            ul.classList.add("hidden");
-          });
-          ul.appendChild(li);
+        li.className = "combo-item" + (k === state.protocolKey ? " active" : "");
+        li.innerHTML = `<strong>${k}</strong><span>${PROTOCOLS[k].name}</span>`;
+        li.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          selectProtocol(k);
+          ul.classList.add("hidden");
         });
-      }
+        ul.appendChild(li);
+      });
       ul.classList.remove("hidden");
     }
 
@@ -1106,7 +1507,6 @@
 
       const phaseWrap = $("phase-wrap");
       const phaseSel = $("phase-select");
-
       if (state.protocolKey && PROTOCOLS[state.protocolKey].phases) {
         const pKeys = Object.keys(PROTOCOLS[state.protocolKey].phases);
         phaseSel.innerHTML = "";
@@ -1124,296 +1524,222 @@
         phaseWrap.classList.add("hidden");
       }
 
-      const summary = $("protocol-summary");
-      if (state.protocolKey) {
-        const active = getActiveProtocolData();
-        summary.textContent = `البروتوكول المختار: ${active.name}${active.phaseName ? " — " + active.phaseName : ""} — ${active.cycle}`;
-        summary.classList.remove("hidden");
-        $("step-anthropometrics").classList.remove("hidden");
-        $("step-organ").classList.remove("hidden");
-        $("step-doses").classList.remove("hidden");
-      } else {
-        summary.classList.add("hidden");
-        $("step-anthropometrics").classList.add("hidden");
-        $("step-organ").classList.add("hidden");
-        $("step-doses").classList.add("hidden");
-      }
+      const show = Boolean(state.protocolKey);
+      $("protocol-summary").classList.toggle("hidden", !show);
+      $("step-anthropometrics").classList.toggle("hidden", !show);
+      $("step-organ").classList.toggle("hidden", !show);
+      $("step-doses").classList.toggle("hidden", !show);
       render();
     }
 
     function getValidation() {
-      const anthroErr = [];
-      const anthroWarn = [];
-      const organErr = [];
-
+      const anthroErr = [], anthroWarn = [], organErr = [];
       const wRaw = parseFloat(state.weight);
       const hRaw = parseFloat(state.height);
-
-      let kg = NaN;
-      let cm = NaN;
+      let kg = NaN, cm = NaN;
 
       if (state.weight !== "") {
-        if (!Number.isFinite(wRaw) || wRaw <= 0) {
-          anthroErr.push("الوزن يجب أن يكون رقماً موجباً.");
-        } else {
+        if (!Number.isFinite(wRaw) || wRaw <= 0) anthroErr.push("Weight > 0");
+        else {
           kg = state.weightUnit === "lb" ? wRaw * 0.45359237 : wRaw;
-          if (kg < 20 || kg > 260) anthroErr.push("الوزن خارج النطاق المنطقي للبالغين (20–260 kg).");
-          else if (kg < 40 || kg > 160) anthroWarn.push("الوزن متطرف نسبياً؛ تأكد من وحدة القياس.");
+          if (kg < 20 || kg > 260) anthroErr.push("Weight 20–260 kg");
+          else if (kg < 40 || kg > 160) anthroWarn.push("Extreme weight");
         }
       }
-
       if (state.height !== "") {
-        if (!Number.isFinite(hRaw) || hRaw <= 0) {
-          anthroErr.push("الطول يجب أن يكون رقماً موجباً.");
-        } else {
+        if (!Number.isFinite(hRaw) || hRaw <= 0) anthroErr.push("Height > 0");
+        else {
           cm = state.heightUnit === "m" ? hRaw * 100 : hRaw;
-          if (state.heightUnit === "cm" && hRaw < 3) anthroErr.push("يبدو أنك أدخلت الطول بالمتر مع اختيار cm.");
-          if (state.heightUnit === "m" && hRaw > 3) anthroErr.push("يبدو أنك أدخلت الطول بالسنتيمتر مع اختيار m.");
-          if (!anthroErr.length && (cm < 120 || cm > 230)) {
-            anthroErr.push("الطول خارج النطاق المنطقي للبالغين (120–230 cm).");
-          }
+          if (cm < 120 || cm > 230) anthroErr.push("Height 120–230 cm");
         }
       }
 
       let crcl = NaN;
       if (state.renalStatus !== "none") {
         crcl = parseFloat(state.crcl);
-        if (state.crcl === "" || !Number.isFinite(crcl) || crcl < 0 || crcl > 200) {
-          organErr.push("أدخل قيمة CrCl صحيحة بين 0 و 200 mL/min.");
-        }
+        if (state.crcl === "" || !Number.isFinite(crcl) || crcl < 0 || crcl > 200) organErr.push("CrCl 0–200 mL/min");
       }
 
       let bili = NaN;
       if (state.bili !== "") {
         bili = parseFloat(state.bili);
-        if (!Number.isFinite(bili) || bili < 0 || bili > 60) {
-          organErr.push("أدخل قيمة Bilirubin صحيحة بين 0 و 60 mg/dL.");
-        }
+        if (!Number.isFinite(bili) || bili < 0 || bili > 60) organErr.push("Bilirubin 0–60 mg/dL");
       }
 
-      const canCalculate =
-        Boolean(state.protocolKey) &&
-        Number.isFinite(kg) &&
-        Number.isFinite(cm) &&
-        anthroErr.length === 0 &&
-        organErr.length === 0;
-
+      const canCalculate = Boolean(state.protocolKey) && Number.isFinite(kg) && Number.isFinite(cm) && !anthroErr.length && !organErr.length;
       const rawBsa = canCalculate ? 0.007184 * Math.pow(kg, 0.425) * Math.pow(cm, 0.725) : NaN;
       const bsa = canCalculate ? (state.capBsa ? Math.min(rawBsa, 2.0) : rawBsa) : NaN;
-
-      if (canCalculate && rawBsa > 2.0 && !state.capBsa) {
-        anthroWarn.push(`BSA المحسوبة (${rawBsa.toFixed(2)} m²) تتجاوز 2.0 m².`);
-      }
-
       return { kg, cm, bsa, canCalculate, anthroErr, anthroWarn, organErr, crcl, bili };
     }
 
     function computeDrug(drug, v) {
       let factor = 1;
-      const notes = drug.specialNote ? [drug.specialNote] : [];
-      let modLabel = "قياسي";
-
-      if (drug.unit === "AUC") {
-        return {
-          baseHtml: `<span class="ltr-num">${drug.dose} ${drug.unit}</span>`,
-          modLabel: "مراجعة خاصة",
-          doseHtml: `<span class="ltr-num">Calvert AUC</span>`,
-          notes: notes.join(" • ")
-        };
-      }
-
+      const notes = [];
+      let modLabel = "Standard";
+      if (drug.unit === "AUC") return { base: `${drug.dose} AUC`, dose: "Calvert AUC", modLabel: "Review", notes: "" };
       if (drug.fixed) {
-        let fixedDose = drug.dose;
-        if (drug.renal === "lenalidomide" && state.renalStatus !== "none" && Number.isFinite(v.crcl)) {
-          if (v.crcl < 30) { fixedDose = 10; modLabel = "تعديل كلوي"; notes.push("CrCl < 30 mL/min: 10 mg أو 15 mg كل 48 ساعة حسب التحمل."); }
-          else if (v.crcl < 60) { fixedDose = 10; modLabel = "خفض كلوي"; notes.push("CrCl 30–60 mL/min: 10 mg يومياً."); }
+        let fd = drug.dose;
+        if (drug.renal === "lenalidomide" && state.renalStatus !== "none" && Number.isFinite(v.crcl) && v.crcl < 60) {
+          fd = 10; modLabel = "Renal Adj."; notes.push("CrCl < 60 mL/min");
         }
-        return {
-          baseHtml: `<span class="ltr-num">${drug.dose} ${drug.unit}</span>`,
-          modLabel: modLabel === "قياسي" ? "ثابت" : modLabel,
-          doseHtml: `<span class="ltr-num">${fixedDose} ${drug.unit}</span>`,
-          notes: notes.length ? notes.join(" • ") : "جرعة ثابتة غير معتمدة على BSA."
-        };
+        return { base: `${drug.dose} ${drug.unit}`, dose: `${fd} ${drug.unit}`, modLabel, notes: notes.join(" • ") };
       }
-
-      let rawDose = drug.byWeight ? drug.dose * v.kg : drug.dose * v.bsa;
-
-      if (state.hepaticStatus === "yes" && state.childPugh !== "none") {
-        if (drug.hep === "bortezomib" && (state.childPugh === "B" || state.childPugh === "C")) {
-          factor = Math.min(factor, 0.54);
-          modLabel = `Child-Pugh ${state.childPugh}`;
-          notes.push("خفض الجرعة الابتدائية إلى ~0.7 mg/m² في القصور المتوسط/الشديد.");
-        }
-        if (drug.hep === "anthracycline" && state.childPugh === "C") {
-          notes.push("Child-Pugh C: يُنصح بتقييم البيليروبين الدقيق وغالباً خفض ≥50% أو التجنب.");
-        }
+      let raw = drug.byWeight ? drug.dose * v.kg : drug.dose * v.bsa;
+      if (state.hepaticStatus === "yes" && state.childPugh !== "none" && drug.hep === "bortezomib" && (state.childPugh === "B" || state.childPugh === "C")) {
+        factor = Math.min(factor, 0.54); modLabel = `CP ${state.childPugh}`;
       }
-
       if (Number.isFinite(v.bili)) {
         if (drug.hep === "anthracycline") {
-          if (v.bili > 5) { factor = 0; modLabel = "إيقاف مقترح"; notes.push("Bilirubin > 5 mg/dL"); }
-          else if (v.bili >= 3) { factor = Math.min(factor, 0.5); modLabel = "خفض 50%"; notes.push("Bilirubin 3–5 mg/dL"); }
-          else if (v.bili >= 1.2) { factor = Math.min(factor, 0.75); modLabel = "خفض 25%"; notes.push("Bilirubin 1.2–3 mg/dL"); }
-        } else if (drug.hep === "vinca") {
-          if (v.bili > 3) { factor = Math.min(factor, 0.5); modLabel = "خفض 50%"; notes.push("Bilirubin > 3 mg/dL"); }
+          if (v.bili > 5) { factor = 0; modLabel = "Hold"; }
+          else if (v.bili >= 3) { factor = Math.min(factor, 0.5); modLabel = "-50%"; }
+          else if (v.bili >= 1.2) { factor = Math.min(factor, 0.75); modLabel = "-25%"; }
+        } else if (drug.hep === "vinca" && v.bili > 3) {
+          factor = Math.min(factor, 0.5); modLabel = "-50%";
         } else if (drug.hep === "etoposide") {
-          if (v.bili > 5) { factor = 0; modLabel = "إيقاف مقترح"; notes.push("Bilirubin > 5 mg/dL"); }
-          else if (v.bili >= 1.5) { factor = Math.min(factor, 0.5); modLabel = "خفض 50%"; notes.push("Bilirubin 1.5–5 mg/dL"); }
-        } else if (drug.hep === "bortezomib" && v.bili > 1.5) {
-          factor = Math.min(factor, 0.54);
-          modLabel = "خفض كبدي";
-          notes.push("Bilirubin > 1.5 mg/dL (0.7 mg/m²)");
+          if (v.bili > 5) { factor = 0; modLabel = "Hold"; }
+          else if (v.bili >= 1.5) { factor = Math.min(factor, 0.5); modLabel = "-50%"; }
         }
       }
-
       if (state.renalStatus !== "none" && Number.isFinite(v.crcl)) {
-        if (drug.renal === "bleomycin" && v.crcl < 50) {
-          modLabel = "تنبيه كلوي";
-          notes.push("خطر سمية رئوية مع CrCl < 50 mL/min.");
-        }
-        if (drug.renal === "ifosfamide" && v.crcl < 50) {
-          modLabel = "تنبيه كلوي";
-          notes.push("راجع تعديل الجرعة مع Mesna والإماهة.");
-        }
-        if (drug.renal === "cyclophosphamide" && v.crcl < 10) {
-          factor = Math.min(factor, 0.75);
-          modLabel = "خفض 25%";
-          notes.push("CrCl < 10 mL/min");
-        }
-        if (drug.renal === "cisplatin" && v.crcl < 60) {
-          modLabel = "تنبيه كلوي";
-          notes.push("Cisplatin: فكّر بالاستبدال أو خفض الجرعة حسب CrCl.");
-        }
-        if (drug.renal === "cytarabine" && v.crcl < 60) {
-          modLabel = "تنبيه كلوي";
-          notes.push("خطر سمية عصبية (مخيخية) مع الجرعات العالية.");
-        }
-        if (drug.renal === "fludarabine" && v.crcl < 70) {
-          factor = Math.min(factor, v.crcl < 30 ? 0.5 : 0.75);
-          modLabel = "تعديل كلوي";
-          notes.push("Fludarabine: يُعدل حسب CrCl.");
-        }
-        if (drug.renal === "melphalan" && v.crcl < 50) {
-          factor = Math.min(factor, 0.75);
-          modLabel = "خفض 25%";
-          notes.push("CrCl < 50 mL/min");
-        }
+        if (drug.renal === "cyclophosphamide" && v.crcl < 10) { factor = Math.min(factor, 0.75); modLabel = "-25%"; }
+        if (drug.renal === "melphalan" && v.crcl < 50) { factor = Math.min(factor, 0.75); modLabel = "-25%"; }
+        if (drug.renal === "fludarabine" && v.crcl < 70) { factor = Math.min(factor, v.crcl < 30 ? 0.5 : 0.75); modLabel = "Renal Adj."; }
       }
-
-      rawDose *= factor;
-
-      if (state.applyCaps && drug.capMg && rawDose > drug.capMg) {
-        rawDose = drug.capMg;
-        notes.push(`حد أقصى مطبّق ${drug.capMg} mg`);
-      }
-
+      raw *= factor;
+      if (state.applyCaps && drug.capMg && raw > drug.capMg) { raw = drug.capMg; notes.push(`Cap ${drug.capMg} mg`); }
       const unitOut = drug.unit.replace("/m²", "").replace("/kg", "");
-      return {
-        baseHtml: `<span class="ltr-num">${drug.dose} ${drug.unit}</span>`,
-        modLabel,
-        doseHtml: `<span class="ltr-num">${rawDose.toFixed(1)} ${unitOut}</span>`,
-        notes: notes.length ? notes.join(" • ") : ""
-      };
-    }
-
-    function renderAlerts(id, errors, warnings) {
-      const el = $(id);
-      el.innerHTML = "";
-      errors.forEach((m) => {
-        const d = document.createElement("div");
-        d.className = "alert alert-err";
-        d.textContent = "خطأ إدخالي: " + m;
-        el.appendChild(d);
-      });
-      warnings.forEach((m) => {
-        const d = document.createElement("div");
-        d.className = "alert alert-warn";
-        d.textContent = "تنبيه: " + m;
-        el.appendChild(d);
-      });
+      return { base: `${drug.dose} ${drug.unit}`, dose: `${raw.toFixed(1)} ${unitOut}`, modLabel, notes: notes.join(" • ") };
     }
 
     function render() {
+      const tr = t();
       const v = getValidation();
-
       $("kpi-kg").textContent = Number.isFinite(v.kg) ? `${v.kg.toFixed(1)} kg` : "—";
       $("kpi-cm").textContent = Number.isFinite(v.cm) ? `${v.cm.toFixed(1)} cm` : "—";
       $("kpi-bsa").textContent = Number.isFinite(v.bsa) ? `${v.bsa.toFixed(2)} m²` : "—";
-
       $("crcl-wrap").classList.toggle("hidden", state.renalStatus === "none");
       $("child-wrap").classList.toggle("hidden", state.hepaticStatus !== "yes");
 
-      renderAlerts("anthro-alerts", v.anthroErr, v.anthroWarn);
-      renderAlerts("organ-alerts", v.organErr, []);
+      $("anthro-alerts").innerHTML = [...v.anthroErr.map(e => `<div class="alert alert-err">${e}</div>`), ...v.anthroWarn.map(w => `<div class="alert alert-warn">${w}</div>`)].join("");
+      $("organ-alerts").innerHTML = v.organErr.map(e => `<div class="alert alert-err">${e}</div>`).join("");
 
-      const gate = $("dose-gate-msg");
       const cards = $("dose-cards");
       cards.innerHTML = "";
-
       if (!state.protocolKey) return;
       const active = getActiveProtocolData();
-      $("protocol-summary").textContent = `البروتوكول المختار: ${active.name}${active.phaseName ? " — " + active.phaseName : ""} — ${active.cycle}`;
+      $("protocol-summary").textContent = `${active.name}${active.phaseName ? " — " + active.phaseName : ""} — ${active.cycle}`;
 
       if (!v.canCalculate) {
-        gate.innerHTML = `<div class="alert alert-warn">أدخل الطول والوزن (وأي تحاليل مفعّلة) بصورة صحيحة لعرض الجرعات.</div>`;
+        $("dose-gate-msg").innerHTML = `<div class="alert alert-warn">${tr.msgNeedInput}</div>`;
         return;
       }
-
-      gate.innerHTML = "";
-      active.drugs.forEach((drug) => {
-        const r = computeDrug(drug, v);
-        const pillClass = (r.modLabel === "قياسي" || r.modLabel === "ثابت") ? "pill" : "pill pill-warn";
-        const card = document.createElement("div");
-        card.className = "dose-card";
-        card.innerHTML = `
-          <div class="dose-card-head">
-            <span class="drug-name">${drug.name}</span>
-            <span class="${pillClass}">${r.modLabel}</span>
-          </div>
-          <div class="dose-result">${r.doseHtml}</div>
-          <div class="dose-meta">
-            <span>القياسي: ${r.baseHtml}</span>
-            <span>الأيام: ${drug.days}</span>
-          </div>
-          ${r.notes ? `<div class="dose-note">${r.notes}</div>` : ""}
-        `;
-        cards.appendChild(card);
+      $("dose-gate-msg").innerHTML = "";
+      active.drugs.forEach((d) => {
+        const r = computeDrug(d, v);
+        const pillClass = r.modLabel === "Standard" ? "pill" : "pill pill-warn";
+        cards.innerHTML += `
+          <div class="dose-card">
+            <div class="dose-card-head"><span class="drug-name">${d.name}</span><span class="${pillClass}">${r.modLabel}</span></div>
+            <div class="dose-result"><span class="ltr-num">${r.dose}</span></div>
+            <div class="dose-meta"><span>Base: <span class="ltr-num">${r.base}</span></span><span>${d.days}</span></div>
+            ${r.notes ? `<div class="dose-note">${r.notes}</div>` : ""}
+          </div>`;
       });
 
-      const pName = $("patient-name").value.trim() || "غير محدد";
-      const pId = $("patient-id").value.trim() || "غير محدد";
-      const renalText = state.renalStatus === "none" ? "لا" : `${state.renalStatus} (CrCl ${v.crcl} mL/min)`;
-      const hepText = state.hepaticStatus === "yes" ? `نعم (Child-Pugh ${state.childPugh})` : "لا";
-      const biliText = Number.isFinite(v.bili) ? `${v.bili} mg/dL` : "غير مدخل";
-
-      $("print-meta").textContent =
-        `المريض: ${pName} | MRN: ${pId} | البروتوكول: ${state.protocolKey}${active.phaseName ? " (" + active.phaseName + ")" : ""} | ` +
-        `الوزن: ${v.kg.toFixed(1)} kg | الطول: ${v.cm.toFixed(1)} cm | BSA: ${v.bsa.toFixed(2)} m² | ` +
-        `الكلية: ${renalText} | الكبد: ${hepText} | Bilirubin: ${biliText} | ` +
-        `التاريخ: ${new Date().toLocaleString("ar")}`;
+      const pName = $("patient-name").value.trim() || "-";
+      const pId = $("patient-id").value.trim() || "-";
+      $("print-meta").textContent = `Patient: ${pName} | MRN: ${pId} | Protocol: ${state.protocolKey}${active.phaseName ? " (" + active.phaseName + ")" : ""} | BSA: ${v.bsa.toFixed(2)} m²`;
     }
 
     function bindEvents() {
-      const search = $("protocol-search");
-      const dropdown = $("protocol-dropdown");
+      $("lang-select").addEventListener("change", (e) => { state.lang = e.target.value; applyLanguage(); });
+      $("btn-auth-toggle").addEventListener("click", () => $("auth-card").classList.toggle("hidden"));
+      $("btn-skip-auth").addEventListener("click", () => $("auth-card").classList.add("hidden"));
 
+      $("tab-login").addEventListener("click", () => {
+        state.authMode = "login";
+        $("tab-login").classList.add("active");
+        $("tab-register").classList.remove("active");
+        $("otp-section").classList.add("hidden");
+        applyLanguage();
+      });
+      $("tab-register").addEventListener("click", () => {
+        state.authMode = "register";
+        $("tab-register").classList.add("active");
+        $("tab-login").classList.remove("active");
+        applyLanguage();
+      });
+
+      $("btn-auth-submit").addEventListener("click", () => {
+        const tr = t();
+        const email = $("auth-email").value.trim().toLowerCase();
+        const pass = $("auth-password").value;
+        const keep = $("keep-logged-in").checked;
+        if (!email || !pass) return showAuthMsg(tr.msgEmailPassReq, "err");
+
+        const users = loadUsers();
+        if (state.authMode === "login") {
+          const u = users[email];
+          if (!u || u.pass !== pass) return showAuthMsg(tr.msgLoginErr, "err");
+          setSession({ email }, keep);
+          renderAuthUI();
+        } else {
+          const code = String(Math.floor(100000 + Math.random() * 900000));
+          state.pendingOtp = { email, pass, code, keep };
+          $("otp-section").classList.remove("hidden");
+          $("otp-hint").textContent = `${tr.otpHint} ${code}`;
+          showAuthMsg(`${tr.msgOtpSent}${code}`, "ok");
+        }
+      });
+
+      $("btn-verify-otp").addEventListener("click", () => {
+        const tr = t();
+        if (!state.pendingOtp || $("auth-otp").value.trim() !== state.pendingOtp.code) {
+          return showAuthMsg(tr.msgOtpInvalid, "err");
+        }
+        const users = loadUsers();
+        users[state.pendingOtp.email] = {
+          email: state.pendingOtp.email,
+          pass: state.pendingOtp.pass,
+          firstName: "", fatherName: "", lastName: "", specialty: "", rank: "resident"
+        };
+        saveUsers(users);
+        setSession({ email: state.pendingOtp.email }, state.pendingOtp.keep);
+        state.pendingOtp = null;
+        $("otp-section").classList.add("hidden");
+        showAuthMsg(tr.msgVerified, "ok");
+        renderAuthUI();
+      });
+
+      $("btn-save-profile").addEventListener("click", () => {
+        const tr = t();
+        if (!state.session) return;
+        const users = loadUsers();
+        const u = users[state.session.email];
+        if (!u) return;
+        u.firstName = $("prof-first-name").value.trim();
+        u.fatherName = $("prof-father-name").value.trim();
+        u.lastName = $("prof-last-name").value.trim();
+        u.specialty = $("prof-specialty").value.trim();
+        u.rank = $("prof-rank").value;
+        saveUsers(users);
+        setSession({ email: state.session.email }, $("prof-keep-login").checked);
+        showAuthMsg(tr.msgProfileSaved, "ok");
+        renderAuthUI();
+      });
+
+      $("btn-logout").addEventListener("click", () => {
+        setSession(null, false);
+        renderAuthUI();
+      });
+
+      const search = $("protocol-search");
       search.addEventListener("focus", () => renderDropdown(search.value));
       search.addEventListener("click", () => renderDropdown(search.value));
-      search.addEventListener("input", () => {
-        renderDropdown(search.value);
-        selectProtocol(search.value);
-      });
-      search.addEventListener("blur", () => {
-        setTimeout(() => dropdown.classList.add("hidden"), 150);
-      });
+      search.addEventListener("input", () => { renderDropdown(search.value); selectProtocol(search.value); });
+      search.addEventListener("blur", () => setTimeout(() => $("protocol-dropdown").classList.add("hidden"), 150));
 
-      $("phase-select").addEventListener("change", (e) => {
-        state.phaseKey = e.target.value;
-        render();
-      });
-
-      $("patient-name").addEventListener("input", render);
-      $("patient-id").addEventListener("input", render);
+      $("phase-select").addEventListener("change", (e) => { state.phaseKey = e.target.value; render(); });
       $("weight-val").addEventListener("input", (e) => { state.weight = e.target.value; render(); });
       $("weight-unit").addEventListener("change", (e) => { state.weightUnit = e.target.value; render(); });
       $("height-val").addEventListener("input", (e) => { state.height = e.target.value; render(); });
@@ -1427,73 +1753,36 @@
       $("bili-val").addEventListener("input", (e) => { state.bili = e.target.value; render(); });
 
       $("btn-print").addEventListener("click", () => window.print());
-
       $("btn-export").addEventListener("click", () => {
         const v = getValidation();
-        if (!v.canCalculate) {
-          alert("يرجى إكمال البيانات الصحيحة أولاً قبل الحفظ.");
-          return;
-        }
+        if (!v.canCalculate) return alert(t().msgNeedInput);
         const active = getActiveProtocolData();
         const lines = [
-          "HemaDose — ملخص جرعات العلاج الكيماوي",
-          "Created By Dr.Sardam Abdou",
+          "HemaDose — Created By Dr.Sardam Abdou",
           $("print-meta").textContent,
-          "----------------------------------------",
-          ...active.drugs.map((d) => {
-            const r = computeDrug(d, v);
-            const tmp = document.createElement("div");
-            tmp.innerHTML = r.doseHtml;
-            return `${d.name} (${d.days}): ${tmp.textContent} [${r.modLabel}] ${r.notes ? "— " + r.notes : ""}`;
-          })
+          ...active.drugs.map((d) => `${d.name} (${d.days}): ${computeDrug(d, v).dose}`)
         ];
-        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
+        a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" }));
         a.download = `HemaDose_${state.protocolKey}.txt`;
         a.click();
       });
 
       $("btn-reset").addEventListener("click", () => {
-        state.protocolKey = "";
-        state.phaseKey = "";
-        state.weight = "";
-        state.height = "";
-        state.crcl = "";
-        state.bili = "";
-        state.renalStatus = "none";
-        state.hepaticStatus = "no";
-        state.childPugh = "none";
-        $("protocol-search").value = "";
-        $("patient-name").value = "";
-        $("patient-id").value = "";
-        $("weight-val").value = "";
-        $("height-val").value = "";
-        $("renal-status").value = "none";
-        $("crcl-val").value = "";
-        $("hepatic-status").value = "no";
-        $("child-pugh").value = "none";
-        $("bili-val").value = "";
+        state.protocolKey = ""; state.phaseKey = ""; state.weight = ""; state.height = "";
+        state.crcl = ""; state.bili = ""; state.renalStatus = "none"; state.hepaticStatus = "no"; state.childPugh = "none";
+        $("protocol-search").value = ""; $("weight-val").value = ""; $("height-val").value = "";
+        $("renal-status").value = "none"; $("crcl-val").value = ""; $("hepatic-status").value = "no";
+        $("child-pugh").value = "none"; $("bili-val").value = "";
         selectProtocol("");
-      });
-
-      let deferredPrompt = null;
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        $("btn-install").hidden = false;
-      });
-      $("btn-install").addEventListener("click", async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        $("btn-install").hidden = true;
       });
     }
 
     initIconsAndManifest();
+    const loaded = loadSession();
+    if (loaded) { state.session = { email: loaded.email }; state.keepLoggedIn = loaded.persistent; }
     bindEvents();
+    applyLanguage();
   </script>
 </body>
 </html>
