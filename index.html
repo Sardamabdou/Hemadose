@@ -55,6 +55,85 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .hidden { display: none !important; }
+
+    /* ======================== AUTH GATE (FULL SCREEN) ======================== */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      background: linear-gradient(155deg, #0f172a 0%, #0f4c81 60%, #991b1b 100%);
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .auth-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .auth-brand h1 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .auth-brand .creator {
+      font-size: 11px;
+      color: var(--accent-red);
+      direction: ltr;
+      text-align: left;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .lang-select-light {
+      max-width: 150px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .auth-subtitle {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* ======================== MAIN APP SHELL ======================== */
     .welcome-banner {
       background: #0b1324;
       color: #fecaca;
@@ -116,32 +195,21 @@
     }
 
     .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       flex-shrink: 0;
     }
 
-    .brand h1 { margin: 0; font-size: 18.5px; line-height: 1.15; }
+    .brand h1 { margin: 0; font-size: 18px; line-height: 1.15; }
     .brand .creator {
       margin: 1px 0 0;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #fecaca;
       direction: ltr;
       text-align: left;
     }
-    .brand p.subtitle { margin: 2px 0 0; font-size: 11.5px; opacity: 0.92; }
-
-    .lang-select {
-      max-width: 155px;
-      padding: 6px 8px;
-      border-radius: 9px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(15,23,42,0.75);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
+    .brand p.subtitle { margin: 1px 0 0; font-size: 11px; opacity: 0.92; }
 
     .header-actions {
       display: flex;
@@ -214,12 +282,7 @@
       flex-shrink: 0;
     }
 
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
+    .tabs { display: flex; gap: 6px; margin-bottom: 4px; }
     .tab-btn {
       flex: 1;
       padding: 8px;
@@ -230,7 +293,6 @@
       font-size: 13px;
       cursor: pointer;
     }
-
     .tab-btn.active {
       background: var(--primary);
       color: #fff;
@@ -297,6 +359,11 @@
       cursor: pointer;
     }
 
+    .settings-divider {
+      border-top: 1px solid #e2e8f0;
+      margin: 6px 0;
+    }
+
     .combo-wrap { position: relative; width: 100%; }
     .combo-list {
       position: absolute;
@@ -322,7 +389,6 @@
       gap: 2px;
       border-bottom: 1px solid #f1f5f9;
     }
-
     .combo-item:last-child { border-bottom: none; }
     .combo-item:hover, .combo-item.active { background: var(--accent-red-soft); }
     .combo-item strong { color: var(--primary); font-size: 14px; }
@@ -347,7 +413,7 @@
       border-radius: 10px;
       padding: 9px 11px;
       font-size: 13px;
-      margin-top: 10px;
+      margin-top: 8px;
       border-right: 4px solid;
       word-wrap: break-word;
     }
@@ -377,12 +443,11 @@
     .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #e0f2fe; color: #0369a1; }
     .pill-warn { background: #fef3c7; color: #92400e; }
 
-    .hidden { display: none !important; }
     .print-header, .print-sign { display: none; }
 
     @media print {
       body { background: #fff; }
-      .welcome-banner, header.app-header, .no-print { display: none !important; }
+      .auth-screen, .welcome-banner, header.app-header, #settings-card, .no-print { display: none !important; }
       main { margin: 0; max-width: 100%; padding: 0; gap: 10px; }
       .card { border: 1px solid #94a3b8; box-shadow: none; break-inside: avoid; }
       .dose-card { background: #fff; break-inside: avoid; }
@@ -392,19 +457,13 @@
   </style>
 </head>
 <body>
-  <!-- شريط الترحيب العلوي عند تحديث ملف الطبيب أو تسجيل الدخول -->
-  <div class="welcome-banner hidden" id="welcome-banner">
-    <div class="welcome-inner">
-      <span id="welcome-text"></span>
-      <span class="badge-session" id="session-badge"></span>
-    </div>
-  </div>
 
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="header-top">
-        <div class="brand">
-          <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-label="HemaDose Logo">
+  <!-- ======================== واجهة تسجيل الدخول / إنشاء الحساب (مقفلة قبل الدخول) ======================== -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-box">
+      <div class="auth-top-bar">
+        <div class="auth-brand">
+          <svg class="auth-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-label="HemaDose Logo">
             <rect width="128" height="128" rx="28" fill="#b91c1c"/>
             <path d="M64 20 C44 48 30 66 30 82 C30 100.8 45.2 114 64 114 C82.8 114 98 100.8 98 82 C98 66 84 48 64 20 Z" fill="#ffffff"/>
             <rect x="57" y="59" width="14" height="36" rx="4" fill="#b91c1c"/>
@@ -413,11 +472,10 @@
           <div>
             <h1>HemaDose</h1>
             <div class="creator">Created By Dr.Sardam Abdou</div>
-            <p class="subtitle" id="app-subtitle"></p>
           </div>
         </div>
 
-        <select id="lang-select" class="lang-select" aria-label="Language">
+        <select id="auth-lang-select" class="lang-select-light" aria-label="Language">
           <option value="ar">العربية</option>
           <option value="en">English</option>
           <option value="ku">Kurdî (Kurmanji)</option>
@@ -427,32 +485,14 @@
         </select>
       </div>
 
-      <div class="header-actions no-print">
-        <button type="button" class="btn btn-ghost" id="btn-auth-toggle"></button>
-        <button type="button" class="btn btn-ghost" id="btn-install" hidden></button>
-        <button type="button" class="btn btn-light" id="btn-print"></button>
-        <button type="button" class="btn btn-ghost" id="btn-export"></button>
-        <button type="button" class="btn btn-ghost" id="btn-reset"></button>
-      </div>
-    </div>
-  </header>
+      <p class="auth-subtitle" id="auth-gate-subtitle"></p>
 
-  <main>
-    <div class="print-header">
-      <h2 style="margin:0;color:#b91c1c;">HemaDose — Chemotherapy Dose Sheet</h2>
-      <div style="font-size:11px;color:#475569;direction:ltr;text-align:left;margin-top:2px;">Created By Dr.Sardam Abdou</div>
-      <div id="print-meta" style="font-size:12.5px;color:#334155;margin-top:4px;line-height:1.7;"></div>
-    </div>
-
-    <!-- قسم الحساب (البريد الإلكتروني فقط + رمز تحقق + الحفاظ على تسجيل الدخول) -->
-    <section class="card no-print" id="auth-card">
-      <h2 class="step-title"><span class="step-num">A</span> <span id="auth-title"></span></h2>
       <div class="tabs">
         <button type="button" class="tab-btn active" id="tab-login"></button>
         <button type="button" class="tab-btn" id="tab-register"></button>
       </div>
 
-      <div id="auth-form-panel" class="stack">
+      <div class="stack">
         <label class="field">
           <span class="field-label" id="lbl-email"></span>
           <input type="email" id="auth-email" placeholder="doctor@example.com" dir="ltr" />
@@ -476,191 +516,254 @@
           <span id="lbl-keep-login"></span>
         </label>
 
-        <div class="input-row">
-          <button type="button" class="btn btn-primary" id="btn-auth-submit"></button>
-          <button type="button" class="btn btn-outline" id="btn-skip-auth"></button>
-        </div>
-      </div>
-
-      <!-- ملف الطبيب بعد تسجيل الدخول -->
-      <div id="profile-panel" class="stack hidden">
-        <div class="grid-2">
-          <label class="field">
-            <span class="field-label" id="lbl-first-name"></span>
-            <input type="text" id="prof-first-name" />
-          </label>
-          <label class="field">
-            <span class="field-label" id="lbl-father-name"></span>
-            <input type="text" id="prof-father-name" />
-          </label>
-        </div>
-        <div class="grid-2">
-          <label class="field">
-            <span class="field-label" id="lbl-last-name"></span>
-            <input type="text" id="prof-last-name" />
-          </label>
-          <label class="field">
-            <span class="field-label" id="lbl-specialty"></span>
-            <input type="text" id="prof-specialty" placeholder="Hematology / Oncology" />
-          </label>
-        </div>
-        <label class="field">
-          <span class="field-label" id="lbl-academic-rank"></span>
-          <select id="prof-rank">
-            <option value="resident" id="opt-resident"></option>
-            <option value="specialist" id="opt-specialist"></option>
-          </select>
-        </label>
-
-        <label class="check-inline">
-          <input type="checkbox" id="prof-keep-login" checked />
-          <span id="lbl-prof-keep-login"></span>
-        </label>
-
-        <div class="input-row">
-          <button type="button" class="btn btn-primary" id="btn-save-profile"></button>
-          <button type="button" class="btn btn-outline" id="btn-logout"></button>
-        </div>
+        <button type="button" class="btn btn-primary" id="btn-auth-submit"></button>
       </div>
 
       <div id="auth-msg"></div>
-    </section>
+    </div>
+  </section>
 
-    <!-- الخطوة 1: البروتوكول وبيانات المريض الاختيارية -->
-    <section class="card">
-      <h2 class="step-title"><span class="step-num">1</span> <span id="step1-title"></span></h2>
-      <div class="stack">
-        <label class="field">
-          <span class="field-label" id="lbl-protocol"></span>
-          <div class="combo-wrap">
-            <input type="text" id="protocol-search" autocomplete="off" />
-            <ul id="protocol-dropdown" class="combo-list hidden"></ul>
+  <!-- ======================== التطبيق الرئيسي (لا يظهر إلا بعد تسجيل الدخول) ======================== -->
+  <div id="app-shell" class="hidden">
+    <div class="welcome-banner" id="welcome-banner">
+      <div class="welcome-inner">
+        <span id="welcome-text"></span>
+        <span class="badge-session" id="session-badge"></span>
+      </div>
+    </div>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand">
+            <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-label="HemaDose Logo">
+              <rect width="128" height="128" rx="28" fill="#b91c1c"/>
+              <path d="M64 20 C44 48 30 66 30 82 C30 100.8 45.2 114 64 114 C82.8 114 98 100.8 98 82 C98 66 84 48 64 20 Z" fill="#ffffff"/>
+              <rect x="57" y="59" width="14" height="36" rx="4" fill="#b91c1c"/>
+              <rect x="46" y="70" width="36" height="14" rx="4" fill="#b91c1c"/>
+            </svg>
+            <div>
+              <h1>HemaDose</h1>
+              <div class="creator">Created By Dr.Sardam Abdou</div>
+              <p class="subtitle" id="app-subtitle"></p>
+            </div>
           </div>
-        </label>
+          <button type="button" class="btn btn-light" id="btn-settings-toggle" style="flex:0 0 auto;"></button>
+        </div>
 
-        <label class="field hidden" id="phase-wrap">
-          <span class="field-label" id="lbl-phase"></span>
-          <select id="phase-select"></select>
-        </label>
-
-        <div class="grid-2">
-          <label class="field">
-            <span class="field-label"><span id="lbl-patient-name"></span> <span class="opt-tag" id="opt-tag-1"></span></span>
-            <input type="text" id="patient-name" />
-          </label>
-          <label class="field">
-            <span class="field-label"><span id="lbl-patient-id"></span> <span class="opt-tag" id="opt-tag-2"></span></span>
-            <input type="text" id="patient-id" />
-          </label>
+        <div class="header-actions no-print">
+          <button type="button" class="btn btn-ghost" id="btn-install" hidden></button>
+          <button type="button" class="btn btn-light" id="btn-print"></button>
+          <button type="button" class="btn btn-ghost" id="btn-export"></button>
+          <button type="button" class="btn btn-ghost" id="btn-reset"></button>
         </div>
       </div>
-      <div id="protocol-summary" class="alert alert-ok hidden"></div>
-    </section>
+    </header>
 
-    <!-- الخطوة 2: الطول والوزن -->
-    <section class="card hidden" id="step-anthropometrics">
-      <h2 class="step-title"><span class="step-num">2</span> <span id="step2-title"></span></h2>
-      <div class="grid-2">
-        <label class="field">
-          <span class="field-label" id="lbl-weight"></span>
-          <div class="input-row">
-            <input type="number" id="weight-val" step="0.1" min="0" placeholder="75" inputmode="decimal" />
-            <select id="weight-unit" style="max-width:80px;direction:ltr;">
-              <option value="kg">kg</option>
-              <option value="lb">lb</option>
-            </select>
-          </div>
-        </label>
-        <label class="field">
-          <span class="field-label" id="lbl-height"></span>
-          <div class="input-row">
-            <input type="number" id="height-val" step="0.1" min="0" placeholder="172" inputmode="decimal" />
-            <select id="height-unit" style="max-width:80px;direction:ltr;">
-              <option value="cm">cm</option>
-              <option value="m">m</option>
-            </select>
-          </div>
-        </label>
+    <main>
+      <div class="print-header">
+        <h2 style="margin:0;color:#b91c1c;">HemaDose — Chemotherapy Dose Sheet</h2>
+        <div style="font-size:11px;color:#475569;direction:ltr;text-align:left;margin-top:2px;">Created By Dr.Sardam Abdou</div>
+        <div id="print-meta" style="font-size:12.5px;color:#334155;margin-top:4px;line-height:1.7;"></div>
       </div>
 
-      <div class="toggle-row">
-        <label><input type="checkbox" id="cap-bsa" /> <span id="lbl-cap-bsa"></span></label>
-        <label><input type="checkbox" id="apply-caps" checked /> <span id="lbl-apply-caps"></span></label>
-      </div>
-
-      <div class="kpi-box">
-        <div class="kpi"><div class="k-label" id="kpi-w-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-kg">—</span></div></div>
-        <div class="kpi"><div class="k-label" id="kpi-h-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-cm">—</span></div></div>
-        <div class="kpi"><div class="k-label" id="kpi-b-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-bsa">—</span></div></div>
-      </div>
-
-      <div id="anthro-alerts"></div>
-    </section>
-
-    <!-- الخطوة 3: الكلية والكبد و Bilirubin -->
-    <section class="card hidden" id="step-organ">
-      <h2 class="step-title"><span class="step-num">3</span> <span id="step3-title"></span></h2>
-      <div class="stack">
-        <div class="grid-2">
+      <!-- قسم الإعدادات داخل التطبيق: تغيير اللغة + الحساب الشخصي -->
+      <section class="card no-print hidden" id="settings-card">
+        <h2 class="step-title"><span class="step-num">⚙</span> <span id="settings-title"></span></h2>
+        <div class="stack">
           <label class="field">
-            <span class="field-label" id="lbl-renal"></span>
-            <select id="renal-status">
-              <option value="none" id="opt-renal-none"></option>
-              <option value="aki" id="opt-renal-aki"></option>
-              <option value="ckd" id="opt-renal-ckd"></option>
+            <span class="field-label" id="lbl-settings-lang"></span>
+            <select id="settings-lang-select">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+              <option value="ku">Kurdî (Kurmanji)</option>
+              <option value="fr">Français</option>
+              <option value="tr">Türkçe</option>
+              <option value="de">Deutsch</option>
             </select>
           </label>
-          <label class="field hidden" id="crcl-wrap">
-            <span class="field-label">CrCl</span>
+
+          <div class="settings-divider"></div>
+
+          <strong style="font-size:13.5px;color:var(--primary);" id="lbl-personal-account"></strong>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label" id="lbl-first-name"></span>
+              <input type="text" id="prof-first-name" />
+            </label>
+            <label class="field">
+              <span class="field-label" id="lbl-father-name"></span>
+              <input type="text" id="prof-father-name" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label" id="lbl-last-name"></span>
+              <input type="text" id="prof-last-name" />
+            </label>
+            <label class="field">
+              <span class="field-label" id="lbl-specialty"></span>
+              <input type="text" id="prof-specialty" placeholder="Hematology / Oncology" />
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label" id="lbl-academic-rank"></span>
+            <select id="prof-rank">
+              <option value="resident" id="opt-resident"></option>
+              <option value="specialist" id="opt-specialist"></option>
+            </select>
+          </label>
+
+          <label class="check-inline">
+            <input type="checkbox" id="prof-keep-login" checked />
+            <span id="lbl-prof-keep-login"></span>
+          </label>
+
+          <div class="input-row">
+            <button type="button" class="btn btn-primary" id="btn-save-profile"></button>
+            <button type="button" class="btn btn-outline" id="btn-logout"></button>
+          </div>
+          <div id="settings-msg"></div>
+        </div>
+      </section>
+
+      <!-- الخطوة 1: البروتوكول وبيانات المريض الاختيارية -->
+      <section class="card">
+        <h2 class="step-title"><span class="step-num">1</span> <span id="step1-title"></span></h2>
+        <div class="stack">
+          <label class="field">
+            <span class="field-label" id="lbl-protocol"></span>
+            <div class="combo-wrap">
+              <input type="text" id="protocol-search" autocomplete="off" />
+              <ul id="protocol-dropdown" class="combo-list hidden"></ul>
+            </div>
+          </label>
+
+          <label class="field hidden" id="phase-wrap">
+            <span class="field-label" id="lbl-phase"></span>
+            <select id="phase-select"></select>
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label"><span id="lbl-patient-name"></span> <span class="opt-tag" id="opt-tag-1"></span></span>
+              <input type="text" id="patient-name" />
+            </label>
+            <label class="field">
+              <span class="field-label"><span id="lbl-patient-id"></span> <span class="opt-tag" id="opt-tag-2"></span></span>
+              <input type="text" id="patient-id" />
+            </label>
+          </div>
+        </div>
+        <div id="protocol-summary" class="alert alert-ok hidden"></div>
+      </section>
+
+      <!-- الخطوة 2: الطول والوزن -->
+      <section class="card hidden" id="step-anthropometrics">
+        <h2 class="step-title"><span class="step-num">2</span> <span id="step2-title"></span></h2>
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label" id="lbl-weight"></span>
             <div class="input-row">
-              <input type="number" id="crcl-val" step="1" min="0" placeholder="45" inputmode="decimal" />
-              <span style="align-self:center;font-size:12.5px;color:#475569;" class="ltr-num">mL/min</span>
+              <input type="number" id="weight-val" step="0.1" min="0" placeholder="75" inputmode="decimal" />
+              <select id="weight-unit" style="max-width:80px;direction:ltr;">
+                <option value="kg">kg</option>
+                <option value="lb">lb</option>
+              </select>
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-label" id="lbl-height"></span>
+            <div class="input-row">
+              <input type="number" id="height-val" step="0.1" min="0" placeholder="172" inputmode="decimal" />
+              <select id="height-unit" style="max-width:80px;direction:ltr;">
+                <option value="cm">cm</option>
+                <option value="m">m</option>
+              </select>
             </div>
           </label>
         </div>
 
-        <div class="grid-2">
-          <label class="field">
-            <span class="field-label" id="lbl-hepatic"></span>
-            <select id="hepatic-status">
-              <option value="no" id="opt-hep-no"></option>
-              <option value="yes" id="opt-hep-yes"></option>
-            </select>
-          </label>
-          <label class="field hidden" id="child-wrap">
-            <span class="field-label">Child-Pugh</span>
-            <select id="child-pugh">
-              <option value="none" id="opt-cp-none"></option>
-              <option value="A">Child-Pugh A</option>
-              <option value="B">Child-Pugh B</option>
-              <option value="C">Child-Pugh C</option>
-            </select>
-          </label>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="cap-bsa" /> <span id="lbl-cap-bsa"></span></label>
+          <label><input type="checkbox" id="apply-caps" checked /> <span id="lbl-apply-caps"></span></label>
         </div>
 
-        <label class="field">
-          <span class="field-label">Bilirubin <span class="opt-tag" id="opt-tag-3"></span></span>
-          <div class="input-row">
-            <input type="number" id="bili-val" step="0.1" min="0" placeholder="2.4" inputmode="decimal" />
-            <span style="align-self:center;font-size:12.5px;color:#475569;" class="ltr-num">mg/dL</span>
-          </div>
-        </label>
-      </div>
-      <div id="organ-alerts"></div>
-    </section>
+        <div class="kpi-box">
+          <div class="kpi"><div class="k-label" id="kpi-w-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-kg">—</span></div></div>
+          <div class="kpi"><div class="k-label" id="kpi-h-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-cm">—</span></div></div>
+          <div class="kpi"><div class="k-label" id="kpi-b-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-bsa">—</span></div></div>
+        </div>
 
-    <!-- الخطوة 4: الجرعات -->
-    <section class="card hidden" id="step-doses">
-      <h2 class="step-title"><span class="step-num">4</span> <span id="step4-title"></span></h2>
-      <div id="dose-gate-msg"></div>
-      <div class="dose-cards" id="dose-cards"></div>
-      <div class="alert alert-warn" style="margin-top:12px;" id="clinical-disclaimer"></div>
-      <div class="print-sign">
-        <div id="sign-doc"></div>
-        <div id="sign-pharm"></div>
-      </div>
-    </section>
-  </main>
+        <div id="anthro-alerts"></div>
+      </section>
+
+      <!-- الخطوة 3: الكلية والكبد و Bilirubin -->
+      <section class="card hidden" id="step-organ">
+        <h2 class="step-title"><span class="step-num">3</span> <span id="step3-title"></span></h2>
+        <div class="stack">
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label" id="lbl-renal"></span>
+              <select id="renal-status">
+                <option value="none" id="opt-renal-none"></option>
+                <option value="aki" id="opt-renal-aki"></option>
+                <option value="ckd" id="opt-renal-ckd"></option>
+              </select>
+            </label>
+            <label class="field hidden" id="crcl-wrap">
+              <span class="field-label">CrCl</span>
+              <div class="input-row">
+                <input type="number" id="crcl-val" step="1" min="0" placeholder="45" inputmode="decimal" />
+                <span style="align-self:center;font-size:12.5px;color:#475569;" class="ltr-num">mL/min</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label" id="lbl-hepatic"></span>
+              <select id="hepatic-status">
+                <option value="no" id="opt-hep-no"></option>
+                <option value="yes" id="opt-hep-yes"></option>
+              </select>
+            </label>
+            <label class="field hidden" id="child-wrap">
+              <span class="field-label">Child-Pugh</span>
+              <select id="child-pugh">
+                <option value="none" id="opt-cp-none"></option>
+                <option value="A">Child-Pugh A</option>
+                <option value="B">Child-Pugh B</option>
+                <option value="C">Child-Pugh C</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Bilirubin <span class="opt-tag" id="opt-tag-3"></span></span>
+            <div class="input-row">
+              <input type="number" id="bili-val" step="0.1" min="0" placeholder="2.4" inputmode="decimal" />
+              <span style="align-self:center;font-size:12.5px;color:#475569;" class="ltr-num">mg/dL</span>
+            </div>
+          </label>
+        </div>
+        <div id="organ-alerts"></div>
+      </section>
+
+      <!-- الخطوة 4: الجرعات -->
+      <section class="card hidden" id="step-doses">
+        <h2 class="step-title"><span class="step-num">4</span> <span id="step4-title"></span></h2>
+        <div id="dose-gate-msg"></div>
+        <div class="dose-cards" id="dose-cards"></div>
+        <div class="alert alert-warn" style="margin-top:12px;" id="clinical-disclaimer"></div>
+        <div class="print-sign">
+          <div id="sign-doc"></div>
+          <div id="sign-pharm"></div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script>
     const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#b91c1c"/><path d="M64 20 C44 48 30 66 30 82 C30 100.8 45.2 114 64 114 C82.8 114 98 100.8 98 82 C98 66 84 48 64 20 Z" fill="#ffffff"/><rect x="57" y="59" width="14" height="36" rx="4" fill="#b91c1c"/><rect x="46" y="70" width="36" height="14" rx="4" fill="#b91c1c"/></svg>`;
@@ -668,28 +771,29 @@
     const I18N = {
       ar: {
         dir: "rtl",
+        gateSubtitle: "يرجى تسجيل الدخول أو إنشاء حساب عبر البريد الإلكتروني للوصول إلى التطبيق.",
         subtitle: "حاسبة جرعات بروتوكولات أورام الدم (Du Bois BSA)",
         welcome: "أهلاً وسهلاً",
-        sessionLocal: "حساب محلي (تجريبي)",
         sessionPersistent: "الجلسة محفوظة",
         sessionTemp: "جلسة مؤقتة",
-        authToggle: "الحساب / الملف",
+        settingsBtn: "⚙ الإعدادات",
+        settingsTitle: "الإعدادات",
+        settingsLang: "لغة التطبيق",
+        personalAccount: "الحساب الشخصي للطبيب",
         install: "تثبيت",
         print: "طباعة / PDF",
         exportTxt: "حفظ .txt",
         reset: "مسح",
-        authTitle: "الحساب عبر البريد الإلكتروني وملف الطبيب",
         tabLogin: "تسجيل دخول",
         tabRegister: "إنشاء حساب",
         email: "البريد الإلكتروني",
         password: "كلمة المرور",
         otpLabel: "رمز التحقق (6 أرقام)",
-        otpHint: "تم توليد رمز تحقق تجريبي لإيميلك (لربط الإرسال الفعلي لاحقاً استخدم Supabase/Firebase Auth):",
+        otpHint: "تم توليد رمز تحقق تجريبي لإيميلك:",
         verifyOtp: "تأكيد الحساب",
         keepLogin: "الحفاظ على تسجيل الدخول",
         loginBtn: "دخول",
         registerBtn: "إرسال رمز التحقق",
-        skipAuth: "متابعة كضيف",
         firstName: "الاسم الأول",
         fatherName: "اسم الأب",
         lastName: "الكنية",
@@ -729,36 +833,37 @@
         signPharm: "توقيع الصيدلي السريري: ____________________",
         msgOtpSent: "تم إرسال رمز التحقق التجريبي: ",
         msgOtpInvalid: "رمز التحقق غير صحيح.",
-        msgVerified: "تم تأكيد الحساب وتسجيل الدخول بنجاح.",
-        msgProfileSaved: "تم تحديث ملف الطبيب وحفظه.",
+        msgVerified: "تم تأكيد الحساب بنجاح. يمكنك الآن تسجيل الدخول.",
+        msgProfileSaved: "تم تحديث الحساب الشخصي بنجاح.",
         msgEmailPassReq: "يرجى إدخال البريد الإلكتروني وكلمة المرور.",
         msgLoginErr: "بيانات الدخول غير صحيحة أو الحساب غير موجود.",
         msgNeedInput: "أدخل الطول والوزن بصورة صحيحة لعرض الجرعات."
       },
       en: {
         dir: "ltr",
+        gateSubtitle: "Please sign in or create an email account to access the app.",
         subtitle: "Hematology-Oncology Regimen Dose Calculator (Du Bois BSA)",
         welcome: "Welcome",
-        sessionLocal: "Local Demo Account",
         sessionPersistent: "Stay signed in",
         sessionTemp: "Temporary session",
-        authToggle: "Account / Profile",
+        settingsBtn: "⚙ Settings",
+        settingsTitle: "Settings",
+        settingsLang: "App Language",
+        personalAccount: "Personal Physician Account",
         install: "Install",
         print: "Print / PDF",
         exportTxt: "Save .txt",
         reset: "Reset",
-        authTitle: "Email Account & Physician Profile",
         tabLogin: "Sign In",
         tabRegister: "Create Account",
         email: "Email Address",
         password: "Password",
         otpLabel: "Verification Code (6 digits)",
-        otpHint: "Demo verification code generated for your email (connect Supabase/Firebase Auth for production email OTP):",
+        otpHint: "Demo verification code generated for your email:",
         verifyOtp: "Verify Account",
         keepLogin: "Keep me signed in",
         loginBtn: "Sign In",
         registerBtn: "Send Code",
-        skipAuth: "Continue as Guest",
         firstName: "First Name",
         fatherName: "Father's Name",
         lastName: "Surname",
@@ -798,36 +903,37 @@
         signPharm: "Clinical Pharmacist: _____________________",
         msgOtpSent: "Demo verification code: ",
         msgOtpInvalid: "Invalid verification code.",
-        msgVerified: "Email verified and signed in.",
-        msgProfileSaved: "Physician profile updated.",
+        msgVerified: "Account verified. You can now sign in.",
+        msgProfileSaved: "Personal profile updated.",
         msgEmailPassReq: "Please enter email and password.",
         msgLoginErr: "Invalid email/password or account not found.",
         msgNeedInput: "Enter valid weight and height to calculate doses."
       },
       ku: {
         dir: "ltr",
+        gateSubtitle: "Ji kerema xwe têkeve an hesabek bi e-nameyê çêke da ku bigihîjî sepanê.",
         subtitle: "Hesêbkarê Dozên Onkolojiya Xwînê (Du Bois BSA)",
         welcome: "Bi xêr hatî",
-        sessionLocal: "Hesabê herêmî",
         sessionPersistent: "Têketî bimîne",
         sessionTemp: "Danişîna demkî",
-        authToggle: "Hesab / Profîl",
+        settingsBtn: "⚙ Sazkarî",
+        settingsTitle: "Sazkarî",
+        settingsLang: "Zimanê Sepanê",
+        personalAccount: "Hesabê Kesane yê Bijîşk",
         install: "Saz bike",
         print: "Çap / PDF",
         exportTxt: "Tomar .txt",
         reset: "Paqij bike",
-        authTitle: "Hesabê E-nameyê û Profîla Bijîşk",
         tabLogin: "Têkeve",
         tabRegister: "Hesab çêke",
         email: "E-name (Email)",
         password: "Şîfre",
         otpLabel: "Koda piştrastkirinê (6 reqem)",
-        otpHint: "Koda ceribandinê ji bo e-nameya te hat çêkirin:",
+        otpHint: "Koda ceribandinê ji bo e-nameya te:",
         verifyOtp: "Hesab piştrast bike",
         keepLogin: "Têketî bimîne",
         loginBtn: "Têkeve",
         registerBtn: "Kodê bişîne",
-        skipAuth: "Wek mêvan berdewam bike",
         firstName: "Nav",
         fatherName: "Navê bav",
         lastName: "Paşnav",
@@ -844,7 +950,7 @@
         patientName: "Navê nexweş",
         patientId: "Nasname / MRN",
         optional: "(Bijarte)",
-        step2: "Giraniya û Bilindahiya Nexweş (BSA)",
+        step2: "Giranî û Bilindahî (BSA)",
         weight: "Giranî",
         height: "Bilindahî",
         capBsa: "Sînorê BSA li 2.0 m²",
@@ -867,7 +973,7 @@
         signPharm: "Îmzeya Dermansaz: ____________________",
         msgOtpSent: "Koda piştrastkirinê: ",
         msgOtpInvalid: "Kod ne rast e.",
-        msgVerified: "E-name hat piştrastkirin.",
+        msgVerified: "Hesab hat piştrastkirin. Niha dikarî têkevî.",
         msgProfileSaved: "Profîla bijîşk hat nûkirin.",
         msgEmailPassReq: "E-name û şîfreyê binivîse.",
         msgLoginErr: "Agahiyên têketinê ne rast in.",
@@ -875,17 +981,19 @@
       },
       fr: {
         dir: "ltr",
+        gateSubtitle: "Connectez-vous ou créez un compte e-mail pour accéder à l'application.",
         subtitle: "Calculateur de doses d'hémato-oncologie (Du Bois BSA)",
         welcome: "Bienvenue",
-        sessionLocal: "Compte local",
         sessionPersistent: "Rester connecté",
         sessionTemp: "Session temporaire",
-        authToggle: "Compte / Profil",
+        settingsBtn: "⚙ Paramètres",
+        settingsTitle: "Paramètres",
+        settingsLang: "Langue de l'application",
+        personalAccount: "Compte personnel du médecin",
         install: "Installer",
         print: "Imprimer / PDF",
         exportTxt: "Enregistrer .txt",
         reset: "Réinitialiser",
-        authTitle: "Compte E-mail & Profil Médecin",
         tabLogin: "Connexion",
         tabRegister: "Créer un compte",
         email: "Adresse e-mail",
@@ -896,7 +1004,6 @@
         keepLogin: "Rester connecté",
         loginBtn: "Se connecter",
         registerBtn: "Envoyer le code",
-        skipAuth: "Continuer en invité",
         firstName: "Prénom",
         fatherName: "Nom du père",
         lastName: "Nom de famille",
@@ -936,7 +1043,7 @@
         signPharm: "Pharmacien : ___________________",
         msgOtpSent: "Code de vérification démo : ",
         msgOtpInvalid: "Code invalide.",
-        msgVerified: "Compte vérifié et connecté.",
+        msgVerified: "Compte vérifié. Vous pouvez vous connecter.",
         msgProfileSaved: "Profil médecin mis à jour.",
         msgEmailPassReq: "Veuillez saisir l'e-mail et le mot de passe.",
         msgLoginErr: "Identifiants invalides.",
@@ -944,28 +1051,29 @@
       },
       tr: {
         dir: "ltr",
+        gateSubtitle: "Uygulamaya erişmek için lütfen giriş yapın veya e-posta ile hesap oluşturun.",
         subtitle: "Hematoloji-Onkoloji Doz Hesaplayıcı (Du Bois BSA)",
         welcome: "Hoş geldiniz",
-        sessionLocal: "Yerel hesap",
         sessionPersistent: "Oturumu açık tut",
         sessionTemp: "Geçici oturum",
-        authToggle: "Hesap / Profil",
+        settingsBtn: "⚙ Ayarlar",
+        settingsTitle: "Ayarlar",
+        settingsLang: "Uygulama Dili",
+        personalAccount: "Kişisel Hekim Hesabı",
         install: "Yükle",
         print: "Yazdır / PDF",
         exportTxt: "Kaydet .txt",
         reset: "Temizle",
-        authTitle: "E-posta Hesabı ve Hekim Profili",
         tabLogin: "Giriş Yap",
         tabRegister: "Hesap Oluştur",
         email: "E-posta",
         password: "Şifre",
         otpLabel: "Doğrulama Kodu (6 hane)",
-        otpHint: "E-postanız için oluşturulan demo doğrulama kodu:",
+        otpHint: "E-postanız için demo doğrulama kodu:",
         verifyOtp: "Hesabı Doğrula",
         keepLogin: "Oturumu açık tut",
         loginBtn: "Giriş",
         registerBtn: "Kod Gönder",
-        skipAuth: "Misafir devam et",
         firstName: "Ad",
         fatherName: "Baba adı",
         lastName: "Soyad",
@@ -1005,7 +1113,7 @@
         signPharm: "Klinik Eczacı: ____________________",
         msgOtpSent: "Demo doğrulama kodu: ",
         msgOtpInvalid: "Kod hatalı.",
-        msgVerified: "Hesap doğrulandı.",
+        msgVerified: "Hesap doğrulandı. Şimdi giriş yapabilirsiniz.",
         msgProfileSaved: "Profil güncellendi.",
         msgEmailPassReq: "E-posta ve şifre girin.",
         msgLoginErr: "Hatalı giriş bilgileri.",
@@ -1013,17 +1121,19 @@
       },
       de: {
         dir: "ltr",
+        gateSubtitle: "Bitte melden Sie sich an oder erstellen Sie ein E-Mail-Konto, um die App zu nutzen.",
         subtitle: "Hämato-Onkologie Dosisrechner (Du Bois BSA)",
         welcome: "Willkommen",
-        sessionLocal: "Lokales Konto",
         sessionPersistent: "Angemeldet bleiben",
         sessionTemp: "Temporäre Sitzung",
-        authToggle: "Konto / Profil",
+        settingsBtn: "⚙ Einstellungen",
+        settingsTitle: "Einstellungen",
+        settingsLang: "App-Sprache",
+        personalAccount: "Persönliches Arztkonto",
         install: "Installieren",
         print: "Drucken / PDF",
         exportTxt: "Speichern .txt",
         reset: "Zurücksetzen",
-        authTitle: "E-Mail-Konto & Arztprofil",
         tabLogin: "Anmelden",
         tabRegister: "Konto erstellen",
         email: "E-Mail-Adresse",
@@ -1034,7 +1144,6 @@
         keepLogin: "Angemeldet bleiben",
         loginBtn: "Anmelden",
         registerBtn: "Code senden",
-        skipAuth: "Als Gast fortfahren",
         firstName: "Vorname",
         fatherName: "Vatersname",
         lastName: "Nachname",
@@ -1074,7 +1183,7 @@
         signPharm: "Klinischer Apotheker: ______________",
         msgOtpSent: "Demo-Bestätigungscode: ",
         msgOtpInvalid: "Ungültiger Code.",
-        msgVerified: "E-Mail bestätigt.",
+        msgVerified: "Konto bestätigt. Sie können sich jetzt anmelden.",
         msgProfileSaved: "Arztprofil gespeichert.",
         msgEmailPassReq: "Bitte E-Mail und Passwort eingeben.",
         msgLoginErr: "Ungültige Anmeldedaten.",
@@ -1327,13 +1436,9 @@
 
     function loadSession() {
       const p = localStorage.getItem(STORAGE_PERSIST_SESSION);
-      if (p) {
-        try { return { ...JSON.parse(p), persistent: true }; } catch {}
-      }
+      if (p) { try { return { ...JSON.parse(p), persistent: true }; } catch {} }
       const s = sessionStorage.getItem(STORAGE_PERSIST_SESSION);
-      if (s) {
-        try { return { ...JSON.parse(s), persistent: false }; } catch {}
-      }
+      if (s) { try { return { ...JSON.parse(s), persistent: false }; } catch {} }
       return null;
     }
 
@@ -1355,15 +1460,10 @@
       document.documentElement.lang = state.lang;
       document.documentElement.dir = tr.dir;
       localStorage.setItem(STORAGE_LANG, state.lang);
-      $("lang-select").value = state.lang;
+      $("auth-lang-select").value = state.lang;
+      $("settings-lang-select").value = state.lang;
 
-      $("app-subtitle").textContent = tr.subtitle;
-      $("btn-auth-toggle").textContent = tr.authToggle;
-      $("btn-install").textContent = tr.install;
-      $("btn-print").textContent = tr.print;
-      $("btn-export").textContent = tr.exportTxt;
-      $("btn-reset").textContent = tr.reset;
-      $("auth-title").textContent = tr.authTitle;
+      $("auth-gate-subtitle").textContent = tr.gateSubtitle;
       $("tab-login").textContent = tr.tabLogin;
       $("tab-register").textContent = tr.tabRegister;
       $("lbl-email").textContent = tr.email;
@@ -1371,9 +1471,18 @@
       $("lbl-otp").textContent = tr.otpLabel;
       $("btn-verify-otp").textContent = tr.verifyOtp;
       $("lbl-keep-login").textContent = tr.keepLogin;
-      $("lbl-prof-keep-login").textContent = tr.keepLogin;
       $("btn-auth-submit").textContent = state.authMode === "login" ? tr.loginBtn : tr.registerBtn;
-      $("btn-skip-auth").textContent = tr.skipAuth;
+
+      $("app-subtitle").textContent = tr.subtitle;
+      $("btn-settings-toggle").textContent = tr.settingsBtn;
+      $("settings-title").textContent = tr.settingsTitle;
+      $("lbl-settings-lang").textContent = tr.settingsLang;
+      $("lbl-personal-account").textContent = tr.personalAccount;
+      $("lbl-prof-keep-login").textContent = tr.keepLogin;
+      $("btn-install").textContent = tr.install;
+      $("btn-print").textContent = tr.print;
+      $("btn-export").textContent = tr.exportTxt;
+      $("btn-reset").textContent = tr.reset;
       $("lbl-first-name").textContent = tr.firstName;
       $("lbl-father-name").textContent = tr.fatherName;
       $("lbl-last-name").textContent = tr.lastName;
@@ -1415,40 +1524,50 @@
       $("sign-doc").textContent = tr.signDoc;
       $("sign-pharm").textContent = tr.signPharm;
 
-      renderAuthUI();
+      updateGateUI();
       render();
     }
 
-    function renderAuthUI() {
+    function updateGateUI() {
       const tr = t();
-      const banner = $("welcome-banner");
       const users = loadUsers();
+      const isLoggedIn = Boolean(state.session && users[state.session.email]);
 
-      if (state.session && users[state.session.email]) {
+      $("auth-screen").classList.toggle("hidden", isLoggedIn);
+      $("app-shell").classList.toggle("hidden", !isLoggedIn);
+
+      if (isLoggedIn) {
         const u = users[state.session.email];
         const fullName = [u.firstName, u.fatherName, u.lastName].filter(Boolean).join(" ").trim() || u.email;
         const rankLabel = u.rank === "specialist" ? tr.specialist : tr.resident;
-        banner.classList.remove("hidden");
         $("welcome-text").textContent = `${tr.welcome} ${fullName}${u.specialty ? " • " + u.specialty : ""} (${rankLabel})`;
         $("session-badge").textContent = state.keepLoggedIn ? tr.sessionPersistent : tr.sessionTemp;
 
-        $("auth-form-panel").classList.add("hidden");
-        $("profile-panel").classList.remove("hidden");
         $("prof-first-name").value = u.firstName || "";
         $("prof-father-name").value = u.fatherName || "";
         $("prof-last-name").value = u.lastName || "";
         $("prof-specialty").value = u.specialty || "";
         $("prof-rank").value = u.rank || "resident";
         $("prof-keep-login").checked = Boolean(state.keepLoggedIn);
-      } else {
-        banner.classList.add("hidden");
-        $("auth-form-panel").classList.remove("hidden");
-        $("profile-panel").classList.add("hidden");
       }
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      $("tab-login").classList.toggle("active", mode === "login");
+      $("tab-register").classList.toggle("active", mode === "register");
+      if (mode === "login") $("otp-section").classList.add("hidden");
+      $("auth-msg").innerHTML = "";
+      applyLanguage();
     }
 
     function showAuthMsg(msg, type = "ok") {
       $("auth-msg").innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+    }
+
+    function showSettingsMsg(msg, type = "ok") {
+      $("settings-msg").innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+      setTimeout(() => { $("settings-msg").innerHTML = ""; }, 3500);
     }
 
     function initIconsAndManifest() {
@@ -1652,23 +1771,15 @@
     }
 
     function bindEvents() {
-      $("lang-select").addEventListener("change", (e) => { state.lang = e.target.value; applyLanguage(); });
-      $("btn-auth-toggle").addEventListener("click", () => $("auth-card").classList.toggle("hidden"));
-      $("btn-skip-auth").addEventListener("click", () => $("auth-card").classList.add("hidden"));
+      $("auth-lang-select").addEventListener("change", (e) => { state.lang = e.target.value; applyLanguage(); });
+      $("settings-lang-select").addEventListener("change", (e) => { state.lang = e.target.value; applyLanguage(); });
 
-      $("tab-login").addEventListener("click", () => {
-        state.authMode = "login";
-        $("tab-login").classList.add("active");
-        $("tab-register").classList.remove("active");
-        $("otp-section").classList.add("hidden");
-        applyLanguage();
+      $("btn-settings-toggle").addEventListener("click", () => {
+        $("settings-card").classList.toggle("hidden");
       });
-      $("tab-register").addEventListener("click", () => {
-        state.authMode = "register";
-        $("tab-register").classList.add("active");
-        $("tab-login").classList.remove("active");
-        applyLanguage();
-      });
+
+      $("tab-login").addEventListener("click", () => setAuthMode("login"));
+      $("tab-register").addEventListener("click", () => setAuthMode("register"));
 
       $("btn-auth-submit").addEventListener("click", () => {
         const tr = t();
@@ -1682,7 +1793,8 @@
           const u = users[email];
           if (!u || u.pass !== pass) return showAuthMsg(tr.msgLoginErr, "err");
           setSession({ email }, keep);
-          renderAuthUI();
+          $("settings-card").classList.add("hidden");
+          updateGateUI();
         } else {
           const code = String(Math.floor(100000 + Math.random() * 900000));
           state.pendingOtp = { email, pass, code, keep };
@@ -1704,11 +1816,13 @@
           firstName: "", fatherName: "", lastName: "", specialty: "", rank: "resident"
         };
         saveUsers(users);
-        setSession({ email: state.pendingOtp.email }, state.pendingOtp.keep);
+        const createdEmail = state.pendingOtp.email;
         state.pendingOtp = null;
         $("otp-section").classList.add("hidden");
+        setAuthMode("login");
+        $("auth-email").value = createdEmail;
+        $("auth-password").value = "";
         showAuthMsg(tr.msgVerified, "ok");
-        renderAuthUI();
       });
 
       $("btn-save-profile").addEventListener("click", () => {
@@ -1724,13 +1838,16 @@
         u.rank = $("prof-rank").value;
         saveUsers(users);
         setSession({ email: state.session.email }, $("prof-keep-login").checked);
-        showAuthMsg(tr.msgProfileSaved, "ok");
-        renderAuthUI();
+        updateGateUI();
+        showSettingsMsg(tr.msgProfileSaved, "ok");
       });
 
       $("btn-logout").addEventListener("click", () => {
         setSession(null, false);
-        renderAuthUI();
+        $("settings-card").classList.add("hidden");
+        $("auth-password").value = "";
+        $("auth-msg").innerHTML = "";
+        updateGateUI();
       });
 
       const search = $("protocol-search");
