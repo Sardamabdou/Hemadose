@@ -60,7 +60,6 @@
 
     .hidden { display: none !important; }
 
-    /* ======================== AUTH GATE (FULL SCREEN) ======================== */
     .auth-screen {
       min-height: 100vh;
       display: flex;
@@ -136,7 +135,6 @@
       color: var(--muted);
     }
 
-    /* ======================== MAIN APP SHELL ======================== */
     header.app-header {
       position: sticky;
       top: 0;
@@ -395,7 +393,6 @@
       margin: 6px 0;
     }
 
-    /* Unclipped Protocol Selector Dropdown + Quick List */
     .combo-wrap { position: relative; width: 100%; }
     .combo-list {
       position: absolute;
@@ -522,7 +519,6 @@
 </head>
 <body>
 
-  <!-- ======================== AUTH GATE (SUPABASE REAL AUTH + OTP) ======================== -->
   <section class="auth-screen" id="auth-screen">
     <div class="auth-box">
       <div class="auth-top-bar">
@@ -613,9 +609,7 @@
     </div>
   </section>
 
-  <!-- ======================== MAIN APP SHELL ======================== -->
   <div id="app-shell" class="hidden">
-    <!-- Dedicated Top Header: Logo, App Name, Created By, Welcome + Owner Badge ONLY -->
     <header class="app-header">
       <div class="header-inner">
         <div class="brand-center">
@@ -641,7 +635,6 @@
       </div>
     </header>
 
-    <!-- Independent Toolbar under Header (Settings as a dedicated button) -->
     <div class="action-bar no-print">
       <button type="button" class="btn btn-light" id="btn-settings-toggle"></button>
       <button type="button" class="btn btn-outline" id="btn-install" hidden></button>
@@ -657,7 +650,6 @@
         <div id="print-meta" style="font-size:12.5px;color:#334155;margin-top:4px;line-height:1.7;"></div>
       </div>
 
-      <!-- قسم الإعدادات داخل التطبيق (يُخفي البروتوكولات تماماً أثناء الفتح) -->
       <section class="card no-print hidden" id="settings-card">
         <h2 class="step-title"><span class="step-num">⚙</span> <span id="settings-title"></span></h2>
         <div class="stack">
@@ -728,9 +720,7 @@
         </div>
       </section>
 
-      <!-- ================= PROTOCOLS WORKSPACE (Hidden while Settings is open) ================= -->
       <div id="protocols-workspace" class="stack">
-        <!-- الخطوة 1: البروتوكول وبيانات المريض الاختيارية -->
         <section class="card">
           <h2 class="step-title"><span class="step-num">1</span> <span id="step1-title"></span></h2>
           <div class="stack">
@@ -763,7 +753,6 @@
           <div id="protocol-summary" class="alert alert-ok hidden"></div>
         </section>
 
-        <!-- الخطوة 2: الطول والوزن -->
         <section class="card hidden" id="step-anthropometrics">
           <h2 class="step-title"><span class="step-num">2</span> <span id="step2-title"></span></h2>
           <div class="grid-2">
@@ -807,7 +796,6 @@
           <div id="anthro-alerts"></div>
         </section>
 
-        <!-- الخطوة 3: الكلية والكبد و Bilirubin -->
         <section class="card hidden" id="step-organ">
           <h2 class="step-title"><span class="step-num">3</span> <span id="step3-title"></span></h2>
           <div class="stack">
@@ -820,13 +808,43 @@
                   <option value="ckd" id="opt-renal-ckd"></option>
                 </select>
               </label>
-              <label class="field hidden" id="crcl-wrap">
-                <span class="field-label">CrCl</span>
-                <div class="input-row">
-                  <input type="number" id="crcl-val" step="1" min="0" placeholder="45" inputmode="decimal" />
-                  <span style="align-self:center;font-size:12.5px;color:#475569;" class="ltr-num">mL/min</span>
+              <div class="stack hidden" id="crcl-wrap" style="gap:6px;">
+                <label class="field">
+                  <span class="field-label">CrCl <span class="opt-tag">(mL/min)</span></span>
+                  <div class="input-row">
+                    <input type="number" id="crcl-val" step="1" min="0" placeholder="45" inputmode="decimal" />
+                    <span style="align-self:center;font-size:12.5px;color:#475569;" class="ltr-num">mL/min</span>
+                  </div>
+                </label>
+                <label class="check-inline" style="font-size:12px;">
+                  <input type="checkbox" id="use-cg" />
+                  <span>Calculate via Cockcroft-Gault (if CrCl unknown)</span>
+                </label>
+                <div id="cg-box" class="hidden" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:8px;">
+                  <div class="grid-2" style="gap:8px;">
+                    <label class="field" style="font-size:12px;">
+                      <span>Age (years)</span>
+                      <input type="number" id="cg-age" min="18" max="120" placeholder="60" inputmode="numeric" />
+                    </label>
+                    <label class="field" style="font-size:12px;">
+                      <span>Sex</span>
+                      <select id="cg-sex">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="grid-2" style="gap:8px;margin-top:6px;">
+                    <label class="field" style="font-size:12px;">
+                      <span>Serum Creatinine (mg/dL)</span>
+                      <input type="number" id="cg-scr" step="0.01" min="0.1" max="20" placeholder="1.2" inputmode="decimal" />
+                    </label>
+                    <div style="display:flex;align-items:flex-end;font-size:12px;color:#0f4c81;font-weight:700;padding-bottom:8px;">
+                      <span id="cg-result" class="ltr-num">CG CrCl: —</span>
+                    </div>
+                  </div>
                 </div>
-              </label>
+              </div>
             </div>
 
             <div class="grid-2">
@@ -859,7 +877,6 @@
           <div id="organ-alerts"></div>
         </section>
 
-        <!-- الخطوة 4: الجرعات -->
         <section class="card hidden" id="step-doses">
           <h2 class="step-title"><span class="step-num">4</span> <span id="step4-title"></span></h2>
           <div id="dose-gate-msg"></div>
@@ -875,7 +892,6 @@
   </div>
 
   <script>
-    // ================= SUPABASE CONFIG =================
     const SUPABASE_URL = "https://cgjviqvsgweyfrnjvxci.supabase.co";
     const SUPABASE_KEY = "sb_publishable_ZUD19upTA0NM48gEcDIpJA_xgXvOzE-";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -1439,7 +1455,7 @@
       ]},
       "Lenalidomide + Obinutuzumab": { name: "Lenalidomide + Obinutuzumab — FL", cycle: "q28d", drugs: [
         { name: "Lenalidomide", dose: 20, unit: "mg", days: "Days 1–21", fixed: true, renal: "lenalidomide" },
-        { name: "Obinutuzumab", dose: 1000, unit: "mg", days: "C1: D1, 8, 15; C2–6: D1", fixed: true }
+        { name: "Obinutuzumab", dose: 1000, unit: "mg", days: "C1: D1, 8, D15; C2–6: D1", fixed: true }
       ]},
       "R-Gem-Ox": { name: "R-Gem-Ox — Salvage DLBCL", cycle: "q14d", drugs: [
         { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
@@ -1654,11 +1670,36 @@
         { name: "Prednisone", dose: 2, unit: "mg/kg", days: "Days 1–4", byWeight: true },
         { name: "Thalidomide", dose: 100, unit: "mg", days: "Daily", fixed: true }
       ]},
-      "Imatinib": { name: "Imatinib — CML / Ph+ ALL", cycle: "Daily", drugs: [{ name: "Imatinib", dose: 400, unit: "mg", days: "Daily", fixed: true }] },
-      "Dasatinib": { name: "Dasatinib — CML / Ph+ ALL", cycle: "Daily", drugs: [{ name: "Dasatinib", dose: 100, unit: "mg", days: "Daily", fixed: true }] },
-      "Nilotinib": { name: "Nilotinib — CML", cycle: "BID", drugs: [{ name: "Nilotinib", dose: 300, unit: "mg", days: "BID", fixed: true }] },
-      "Bosutinib": { name: "Bosutinib — CML", cycle: "Daily", drugs: [{ name: "Bosutinib", dose: 400, unit: "mg", days: "Daily", fixed: true }] },
-      "Ponatinib": { name: "Ponatinib — CML / Ph+ ALL", cycle: "Daily", drugs: [{ name: "Ponatinib", dose: 45, unit: "mg", days: "Daily", fixed: true }] },
+      "Imatinib": { name: "Imatinib — CML / Ph+ ALL", cycle: "Daily", phases: {
+        "Chronic Phase (CP)": { cycle: "Daily", drugs: [{ name: "Imatinib", dose: 400, unit: "mg", days: "Daily", fixed: true }] },
+        "Accelerated Phase (AP)": { cycle: "Daily", drugs: [{ name: "Imatinib", dose: 600, unit: "mg", days: "Daily", fixed: true }] },
+        "Myeloid Blast Phase (MBP)": { cycle: "Daily", drugs: [{ name: "Imatinib", dose: 600, unit: "mg", days: "Daily (may escalate to 800 mg)", fixed: true }] },
+        "Lymphoid Blast Phase (LBP)": { cycle: "Daily", drugs: [{ name: "Imatinib", dose: 600, unit: "mg", days: "Daily (or with chemo)", fixed: true }] }
+      }},
+      "Dasatinib": { name: "Dasatinib — CML / Ph+ ALL", cycle: "Daily", phases: {
+        "Chronic Phase (CP)": { cycle: "Daily", drugs: [{ name: "Dasatinib", dose: 100, unit: "mg", days: "Daily", fixed: true }] },
+        "Accelerated Phase (AP)": { cycle: "Daily", drugs: [{ name: "Dasatinib", dose: 140, unit: "mg", days: "Daily", fixed: true }] },
+        "Myeloid Blast Phase (MBP)": { cycle: "Daily", drugs: [{ name: "Dasatinib", dose: 140, unit: "mg", days: "Daily", fixed: true }] },
+        "Lymphoid Blast Phase (LBP)": { cycle: "Daily", drugs: [{ name: "Dasatinib", dose: 140, unit: "mg", days: "Daily", fixed: true }] }
+      }},
+      "Nilotinib": { name: "Nilotinib — CML", cycle: "BID", phases: {
+        "Chronic Phase (CP)": { cycle: "BID", drugs: [{ name: "Nilotinib", dose: 300, unit: "mg", days: "BID (400 mg BID if 2nd-line)", fixed: true }] },
+        "Accelerated Phase (AP)": { cycle: "BID", drugs: [{ name: "Nilotinib", dose: 400, unit: "mg", days: "BID", fixed: true }] },
+        "Myeloid Blast Phase (MBP)": { cycle: "BID", drugs: [{ name: "Nilotinib", dose: 400, unit: "mg", days: "BID (consult guidelines)", fixed: true }] },
+        "Lymphoid Blast Phase (LBP)": { cycle: "BID", drugs: [{ name: "Nilotinib", dose: 400, unit: "mg", days: "BID (consult guidelines)", fixed: true }] }
+      }},
+      "Bosutinib": { name: "Bosutinib — CML", cycle: "Daily", phases: {
+        "Chronic Phase (CP)": { cycle: "Daily", drugs: [{ name: "Bosutinib", dose: 400, unit: "mg", days: "Daily (500 mg if R/R)", fixed: true }] },
+        "Accelerated Phase (AP)": { cycle: "Daily", drugs: [{ name: "Bosutinib", dose: 500, unit: "mg", days: "Daily", fixed: true }] },
+        "Myeloid Blast Phase (MBP)": { cycle: "Daily", drugs: [{ name: "Bosutinib", dose: 500, unit: "mg", days: "Daily", fixed: true }] },
+        "Lymphoid Blast Phase (LBP)": { cycle: "Daily", drugs: [{ name: "Bosutinib", dose: 500, unit: "mg", days: "Daily", fixed: true }] }
+      }},
+      "Ponatinib": { name: "Ponatinib — CML / Ph+ ALL", cycle: "Daily", phases: {
+        "Chronic Phase (CP)": { cycle: "Daily", drugs: [{ name: "Ponatinib", dose: 45, unit: "mg", days: "Daily (reduce to 15 mg once ≤1% BCR::ABL1)", fixed: true }] },
+        "Accelerated Phase (AP)": { cycle: "Daily", drugs: [{ name: "Ponatinib", dose: 45, unit: "mg", days: "Daily", fixed: true }] },
+        "Myeloid Blast Phase (MBP)": { cycle: "Daily", drugs: [{ name: "Ponatinib", dose: 45, unit: "mg", days: "Daily", fixed: true }] },
+        "Lymphoid Blast Phase (LBP)": { cycle: "Daily", drugs: [{ name: "Ponatinib", dose: 45, unit: "mg", days: "Daily (or 30 mg with chemo)", fixed: true }] }
+      }},
       "Ibrutinib": { name: "Ibrutinib — CLL / MCL", cycle: "Daily", drugs: [{ name: "Ibrutinib", dose: 420, unit: "mg", days: "Daily", fixed: true }] },
       "Acalabrutinib": { name: "Acalabrutinib — CLL / MCL", cycle: "BID", drugs: [{ name: "Acalabrutinib", dose: 100, unit: "mg", days: "q12h (BID)", fixed: true }] },
       "Zanubrutinib": { name: "Zanubrutinib — CLL / WM / MCL", cycle: "BID or Daily", drugs: [{ name: "Zanubrutinib", dose: 160, unit: "mg", days: "BID (or 320 mg QD)", fixed: true }] },
@@ -1687,6 +1728,10 @@
       applyCaps: true,
       renalStatus: "none",
       crcl: "",
+      useCg: false,
+      cgAge: "",
+      cgSex: "male",
+      cgScr: "",
       hepaticStatus: "no",
       childPugh: "none",
       bili: ""
@@ -1788,7 +1833,7 @@
         const p = state.profile || {};
         const fullName = [p.first_name, p.father_name, p.last_name].filter(Boolean).join(" ").trim() || state.user.email;
         const rankLabel = p.rank === "consultant" ? tr.consultant : (p.rank === "specialist" ? tr.specialist : tr.resident);
-        $("welcome-text").textContent = `${tr.welcome} ${fullName}`;
+        $("welcome-text").textContent = `${tr.welcome} Dr. ${fullName}`;
         $("welcome-sub").textContent = `${p.specialty || "Hematology"} • ${rankLabel}`;
         $("owner-badge").classList.toggle("hidden", p.role !== "owner");
         $("session-badge").textContent = state.keepLoggedIn ? tr.sessionPersistent : tr.sessionTemp;
@@ -1892,7 +1937,7 @@
       const q = ($("protocol-search").value || "").trim().toLowerCase();
       const keys = Object.keys(PROTOCOLS).filter((k) => !q || k.toLowerCase().includes(q) || PROTOCOLS[k].name.toLowerCase().includes(q));
       box.innerHTML = keys.map((k) => `
-        <button type="button" class="proto-option ${k === state.protocolKey ? "active" : ""}" onclick="selectProtocol('${k.replace(/'/g, "\\'")}')">
+        <button type="button" class="proto-option ${k === state.protocolKey ? "active" : ""}" onclick="selectProtocol('${k.replace(/'/g, "\'")}')">
           <strong>${k}</strong>
           <small>${PROTOCOLS[k].name} • ${PROTOCOLS[k].cycle}</small>
         </button>
@@ -1966,8 +2011,20 @@
 
       let crcl = NaN;
       if (state.renalStatus !== "none") {
-        crcl = parseFloat(state.crcl);
-        if (state.crcl === "" || !Number.isFinite(crcl) || crcl < 0 || crcl > 200) organErr.push("CrCl 0–200 mL/min");
+        if (state.useCg) {
+          const age = parseFloat(state.cgAge);
+          const scr = parseFloat(state.cgScr);
+          if (Number.isFinite(age) && age >= 18 && age <= 120 && Number.isFinite(scr) && scr > 0 && Number.isFinite(kg)) {
+            crcl = ((140 - age) * kg) / (72 * scr);
+            if (state.cgSex === "female") crcl *= 0.85;
+            crcl = Math.max(0, Math.min(200, crcl));
+          } else {
+            organErr.push("Cockcroft-Gault requires valid Age (18–120), Weight, and SCr > 0");
+          }
+        } else {
+          crcl = parseFloat(state.crcl);
+          if (state.crcl === "" || !Number.isFinite(crcl) || crcl < 0 || crcl > 200) organErr.push("CrCl 0–200 mL/min");
+        }
       }
 
       let bili = NaN;
@@ -2028,6 +2085,14 @@
       $("kpi-cm").textContent = Number.isFinite(v.cm) ? `${v.cm.toFixed(1)} cm` : "—";
       $("kpi-bsa").textContent = Number.isFinite(v.bsa) ? `${v.bsa.toFixed(2)} m²` : "—";
       $("crcl-wrap").classList.toggle("hidden", state.renalStatus === "none");
+      $("cg-box").classList.toggle("hidden", !state.useCg);
+      $("crcl-val").disabled = state.useCg;
+      if (state.useCg && Number.isFinite(v.crcl)) {
+        $("cg-result").textContent = `CG CrCl: ${v.crcl.toFixed(1)} mL/min`;
+        $("crcl-val").value = v.crcl.toFixed(1);
+      } else if (state.useCg) {
+        $("cg-result").textContent = "CG CrCl: —";
+      }
       $("child-wrap").classList.toggle("hidden", state.hepaticStatus !== "yes");
 
       $("anthro-alerts").innerHTML = [...v.anthroErr.map(e => `<div class="alert alert-err">${e}</div>`), ...v.anthroWarn.map(w => `<div class="alert alert-warn">${w}</div>`)].join("");
@@ -2181,6 +2246,10 @@
       $("apply-caps").addEventListener("change", (e) => { state.applyCaps = e.target.checked; render(); });
       $("renal-status").addEventListener("change", (e) => { state.renalStatus = e.target.value; render(); });
       $("crcl-val").addEventListener("input", (e) => { state.crcl = e.target.value; render(); });
+      $("use-cg").addEventListener("change", (e) => { state.useCg = e.target.checked; render(); });
+      $("cg-age").addEventListener("input", (e) => { state.cgAge = e.target.value; render(); });
+      $("cg-sex").addEventListener("change", (e) => { state.cgSex = e.target.value; render(); });
+      $("cg-scr").addEventListener("input", (e) => { state.cgScr = e.target.value; render(); });
       $("hepatic-status").addEventListener("change", (e) => { state.hepaticStatus = e.target.value; render(); });
       $("child-pugh").addEventListener("change", (e) => { state.childPugh = e.target.value; render(); });
       $("bili-val").addEventListener("input", (e) => { state.bili = e.target.value; render(); });
@@ -2203,9 +2272,11 @@
 
       $("btn-reset").addEventListener("click", () => {
         state.protocolKey = ""; state.phaseKey = ""; state.weight = ""; state.height = "";
-        state.crcl = ""; state.bili = ""; state.renalStatus = "none"; state.hepaticStatus = "no"; state.childPugh = "none";
+        state.crcl = ""; state.useCg = false; state.cgAge = ""; state.cgSex = "male"; state.cgScr = "";
+        state.bili = ""; state.renalStatus = "none"; state.hepaticStatus = "no"; state.childPugh = "none";
         $("protocol-search").value = ""; $("weight-val").value = ""; $("height-val").value = "";
-        $("renal-status").value = "none"; $("crcl-val").value = ""; $("hepatic-status").value = "no";
+        $("renal-status").value = "none"; $("crcl-val").value = ""; $("use-cg").checked = false;
+        $("cg-age").value = ""; $("cg-sex").value = "male"; $("cg-scr").value = ""; $("hepatic-status").value = "no";
         $("child-pugh").value = "none"; $("bili-val").value = "";
         selectProtocol("");
       });
