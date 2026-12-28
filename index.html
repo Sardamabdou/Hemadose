@@ -184,17 +184,42 @@
 
     .welcome-pill-wrap {
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin-top: 4px;
+      background: rgba(11, 19, 36, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .welcome-top-row {
+      display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 2px;
-      background: rgba(11, 19, 36, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+    }
+
+    .welcome-sub-row {
+      font-size: 11px;
+      color: #e2e8f0;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    .bsa-method {
+      display: block;
+      font-size: 9.5px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 1px;
+      direction: ltr;
     }
 
     .badge-owner {
@@ -559,7 +584,9 @@
             </label>
             <label class="field">
               <span class="field-label" id="lbl-su-specialty"></span>
-              <input type="text" id="su-specialty" value="Hematology / Oncology" />
+              <select id="su-specialty">
+                <option value="Hematology">Hematology</option>
+              </select>
             </label>
           </div>
         </div>
@@ -604,9 +631,12 @@
         </div>
 
         <div class="welcome-pill-wrap" id="welcome-banner">
-          <span id="welcome-text"></span>
-          <span class="badge-owner hidden" id="owner-badge">OWNER</span>
-          <span class="badge-session" id="session-badge"></span>
+          <div class="welcome-top-row">
+            <span id="welcome-text"></span>
+            <span class="badge-owner hidden" id="owner-badge">OWNER</span>
+            <span class="badge-session" id="session-badge"></span>
+          </div>
+          <div class="welcome-sub-row" id="welcome-sub"></div>
         </div>
       </div>
     </header>
@@ -664,7 +694,9 @@
             </label>
             <label class="field">
               <span class="field-label" id="lbl-specialty"></span>
-              <input type="text" id="prof-specialty" placeholder="Hematology / Oncology" />
+              <select id="prof-specialty">
+                <option value="Hematology">Hematology</option>
+              </select>
             </label>
           </div>
           <div class="grid-2">
@@ -765,7 +797,11 @@
           <div class="kpi-box">
             <div class="kpi"><div class="k-label" id="kpi-w-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-kg">—</span></div></div>
             <div class="kpi"><div class="k-label" id="kpi-h-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-cm">—</span></div></div>
-            <div class="kpi"><div class="k-label" id="kpi-b-lbl"></div><div class="k-val"><span class="ltr-num" id="kpi-bsa">—</span></div></div>
+            <div class="kpi">
+              <div class="k-label" id="kpi-b-lbl"></div>
+              <div class="k-val"><span class="ltr-num" id="kpi-bsa">—</span></div>
+              <span class="bsa-method">(Du Bois)</span>
+            </div>
           </div>
 
           <div id="anthro-alerts"></div>
@@ -850,7 +886,7 @@
       ar: {
         dir: "rtl",
         gateSubtitle: "يرجى تسجيل الدخول أو إنشاء حساب عبر البريد الإلكتروني للوصول إلى التطبيق.",
-        subtitle: "حاسبة جرعات بروتوكولات أورام الدم (Du Bois BSA)",
+        subtitle: "حاسبة جرعات بروتوكولات أورام الدم",
         welcome: "أهلاً وسهلاً",
         sessionPersistent: "الجلسة محفوظة",
         sessionTemp: "جلسة مؤقتة",
@@ -923,7 +959,7 @@
       en: {
         dir: "ltr",
         gateSubtitle: "Please sign in or create an email account to access the app.",
-        subtitle: "Hematology-Oncology Regimen Dose Calculator (Du Bois BSA)",
+        subtitle: "Hematology-Oncology Regimen Dose Calculator",
         welcome: "Welcome",
         sessionPersistent: "Stay signed in",
         sessionTemp: "Temporary session",
@@ -996,7 +1032,7 @@
       ku: {
         dir: "ltr",
         gateSubtitle: "Ji kerema xwe têkeve an hesabek bi e-nameyê çêke da ku bigihîjî sepanê.",
-        subtitle: "Hesêbkarê Dozên Onkolojiya Xwînê (Du Bois BSA)",
+        subtitle: "Hesêbkarê Dozên Onkolojiya Xwînê",
         welcome: "Bi xêr hatî",
         sessionPersistent: "Têketî bimîne",
         sessionTemp: "Danişîna demkî",
@@ -1069,7 +1105,7 @@
       fr: {
         dir: "ltr",
         gateSubtitle: "Connectez-vous ou créez un compte e-mail pour accéder à l'application.",
-        subtitle: "Calculateur de doses d'hémato-oncologie (Du Bois BSA)",
+        subtitle: "Calculateur de doses d'hémato-oncologie",
         welcome: "Bienvenue",
         sessionPersistent: "Rester connecté",
         sessionTemp: "Session temporaire",
@@ -1142,7 +1178,7 @@
       tr: {
         dir: "ltr",
         gateSubtitle: "Uygulamaya erişmek için lütfen giriş yapın veya e-posta ile hesap oluşturun.",
-        subtitle: "Hematoloji-Onkoloji Doz Hesaplayıcı (Du Bois BSA)",
+        subtitle: "Hematoloji-Onkoloji Doz Hesaplayıcı",
         welcome: "Hoş geldiniz",
         sessionPersistent: "Oturumu açık tut",
         sessionTemp: "Geçici oturum",
@@ -1215,7 +1251,7 @@
       de: {
         dir: "ltr",
         gateSubtitle: "Bitte melden Sie sich an oder erstellen Sie ein E-Mail-Konto, um die App zu nutzen.",
-        subtitle: "Hämato-Onkologie Dosisrechner (Du Bois BSA)",
+        subtitle: "Hämato-Onkologie Dosisrechner",
         welcome: "Willkommen",
         sessionPersistent: "Angemeldet bleiben",
         sessionTemp: "Temporäre Sitzung",
@@ -1324,6 +1360,14 @@
         { name: "Procarbazine", dose: 100, unit: "mg/m²", days: "Days 1–7" },
         { name: "Prednisone", dose: 40, unit: "mg/m²", days: "Days 1–14" }
       ]},
+      "BrECADD": { name: "BrECADD — Hodgkin Lymphoma", cycle: "q21d", drugs: [
+        { name: "Brentuximab vedotin", dose: 1.8, unit: "mg/kg", days: "Day 1", byWeight: true, capMg: 180 },
+        { name: "Etoposide", dose: 150, unit: "mg/m²", days: "Days 1–3", hep: "etoposide", renal: "etoposide" },
+        { name: "Cyclophosphamide", dose: 1250, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+        { name: "Doxorubicin", dose: 40, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
+        { name: "Dacarbazine", dose: 250, unit: "mg/m²", days: "Days 2–3" },
+        { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4", fixed: true }
+      ]},
       "R-CHOP": { name: "R-CHOP — DLBCL", cycle: "q21d", drugs: [
         { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
         { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
@@ -1331,8 +1375,43 @@
         { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 1", capMg: 2.0, hep: "vinca" },
         { name: "Prednisone", dose: 100, unit: "mg", days: "Days 1–5", fixed: true }
       ]},
+      "O-CHOP": { name: "O-CHOP — Follicular / NHL", cycle: "q21d", drugs: [
+        { name: "Obinutuzumab", dose: 1000, unit: "mg", days: "C1: D1, D8, D15; C2–6: D1", fixed: true },
+        { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+        { name: "Doxorubicin", dose: 50, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
+        { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 1", capMg: 2.0, hep: "vinca" },
+        { name: "Prednisone", dose: 100, unit: "mg", days: "Days 1–5", fixed: true }
+      ]},
+      "Pola-R-CHP": { name: "Pola-R-CHP — DLBCL", cycle: "q21d", drugs: [
+        { name: "Polatuzumab vedotin", dose: 1.8, unit: "mg/kg", days: "Day 1", byWeight: true },
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+        { name: "Doxorubicin", dose: 50, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
+        { name: "Prednisone", dose: 100, unit: "mg", days: "Days 1–5", fixed: true }
+      ]},
+      "Pola-R-miniCHP": { name: "Pola-R-miniCHP — Elderly/Frail DLBCL", cycle: "q21d", drugs: [
+        { name: "Polatuzumab vedotin", dose: 1.8, unit: "mg/kg", days: "Day 1", byWeight: true },
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Cyclophosphamide", dose: 400, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+        { name: "Doxorubicin", dose: 25, unit: "mg/m²", days: "Day 1", hep: "anthracycline" },
+        { name: "Prednisone", dose: 40, unit: "mg/m²", days: "Days 1–5" }
+      ]},
+      "DA-EPOCH-R": { name: "DA-EPOCH-R — Aggressive B-Cell Lymphoma", cycle: "q21d (Dose-Adjusted)", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Etoposide (CI 96h)", dose: 50, unit: "mg/m²", days: "Days 1–4 (daily)", hep: "etoposide", renal: "etoposide" },
+        { name: "Doxorubicin (CI 96h)", dose: 10, unit: "mg/m²", days: "Days 1–4 (daily)", hep: "anthracycline" },
+        { name: "Vincristine (CI 96h)", dose: 0.4, unit: "mg/m²", days: "Days 1–4 (daily, no cap)", hep: "vinca" },
+        { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 5", renal: "cyclophosphamide" },
+        { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–5 (BID)" }
+      ]},
       "R-CVP": { name: "R-CVP — Follicular Lymphoma", cycle: "q21d", drugs: [
         { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
+        { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 1", capMg: 2.0, hep: "vinca" },
+        { name: "Prednisolone", dose: 40, unit: "mg/m²", days: "Days 1–5" }
+      ]},
+      "O-CVP": { name: "O-CVP — Follicular Lymphoma", cycle: "q21d", drugs: [
+        { name: "Obinutuzumab", dose: 1000, unit: "mg", days: "C1: D1, D8, D15; C2–8: D1", fixed: true },
         { name: "Cyclophosphamide", dose: 750, unit: "mg/m²", days: "Day 1", renal: "cyclophosphamide" },
         { name: "Vincristine", dose: 1.4, unit: "mg/m²", days: "Day 1", capMg: 2.0, hep: "vinca" },
         { name: "Prednisolone", dose: 40, unit: "mg/m²", days: "Days 1–5" }
@@ -1340,6 +1419,27 @@
       "BR": { name: "BR — Bendamustine + Rituximab", cycle: "q28d", drugs: [
         { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
         { name: "Bendamustine", dose: 90, unit: "mg/m²", days: "Days 1–2" }
+      ]},
+      "Obinutuzumab + Bendamustine": { name: "G-Benda — Obinutuzumab + Bendamustine", cycle: "q28d", drugs: [
+        { name: "Obinutuzumab", dose: 1000, unit: "mg", days: "C1: D1, D8, D15; C2–6: D1", fixed: true },
+        { name: "Bendamustine", dose: 90, unit: "mg/m²", days: "Days 1–2" }
+      ]},
+      "Rituximab (Low tumor burden)": { name: "Rituximab Monotherapy — Low Tumor Burden FL", cycle: "Weekly x4", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Days 1, 8, 15, 22" }
+      ]},
+      "Obinutuzumab": { name: "Obinutuzumab Monotherapy — FL / CLL", cycle: "q28d / Maintenance q2m", drugs: [
+        { name: "Obinutuzumab", dose: 1000, unit: "mg", days: "Induction D1, 8, 15; Maint q2m", fixed: true }
+      ]},
+      "Lenalidomide": { name: "Lenalidomide Monotherapy", cycle: "q28d", drugs: [
+        { name: "Lenalidomide", dose: 20, unit: "mg", days: "Days 1–21", fixed: true, renal: "lenalidomide" }
+      ]},
+      "Lenalidomide + Rituximab": { name: "R² — Lenalidomide + Rituximab", cycle: "q28d", drugs: [
+        { name: "Lenalidomide", dose: 20, unit: "mg", days: "Days 1–21", fixed: true, renal: "lenalidomide" },
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "C1: D1, 8, 15, 22; C2–5: D1" }
+      ]},
+      "Lenalidomide + Obinutuzumab": { name: "Lenalidomide + Obinutuzumab — FL", cycle: "q28d", drugs: [
+        { name: "Lenalidomide", dose: 20, unit: "mg", days: "Days 1–21", fixed: true, renal: "lenalidomide" },
+        { name: "Obinutuzumab", dose: 1000, unit: "mg", days: "C1: D1, 8, 15; C2–6: D1", fixed: true }
       ]},
       "R-Gem-Ox": { name: "R-Gem-Ox — Salvage DLBCL", cycle: "q14d", drugs: [
         { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
@@ -1356,6 +1456,26 @@
         { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
         { name: "Cisplatin", dose: 100, unit: "mg/m²", days: "Day 1", renal: "cisplatin" },
         { name: "Cytarabine (HiDAC)", dose: 2000, unit: "mg/m²", days: "Day 2", renal: "cytarabine" },
+        { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4", fixed: true }
+      ]},
+      "R-ESHAP": { name: "R-ESHAP — Salvage Lymphoma", cycle: "q21–28d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Etoposide", dose: 40, unit: "mg/m²", days: "Days 1–4", hep: "etoposide", renal: "etoposide" },
+        { name: "Methylprednisolone", dose: 500, unit: "mg", days: "Days 1–5", fixed: true },
+        { name: "Cisplatin (CI 96h)", dose: 25, unit: "mg/m²", days: "Days 1–4", renal: "cisplatin" },
+        { name: "Cytarabine", dose: 2000, unit: "mg/m²", days: "Day 5", renal: "cytarabine" }
+      ]},
+      "R-IVAC": { name: "R-IVAC — High-Grade Salvage / Burkitt", cycle: "q21d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Ifosfamide", dose: 1500, unit: "mg/m²", days: "Days 1–5", renal: "ifosfamide" },
+        { name: "Etoposide", dose: 60, unit: "mg/m²", days: "Days 1–5", hep: "etoposide", renal: "etoposide" },
+        { name: "Cytarabine", dose: 2000, unit: "mg/m²", days: "Days 1–2 (q12h)", renal: "cytarabine" },
+        { name: "IT Methotrexate", dose: 12, unit: "mg", days: "Day 5", fixed: true }
+      ]},
+      "R-GDP": { name: "R-GDP — Salvage Lymphoma", cycle: "q21d", drugs: [
+        { name: "Rituximab", dose: 375, unit: "mg/m²", days: "Day 1" },
+        { name: "Gemcitabine", dose: 1000, unit: "mg/m²", days: "Days 1, 8" },
+        { name: "Cisplatin", dose: 75, unit: "mg/m²", days: "Day 1", renal: "cisplatin" },
         { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4", fixed: true }
       ]},
       "R-HyperCVAD": { name: "R-HyperCVAD — Course A", cycle: "q21d", drugs: [
@@ -1381,6 +1501,9 @@
       "Venetoclax + Azacitidine": { name: "Venetoclax + Azacitidine — AML", cycle: "q28d", drugs: [
         { name: "Azacitidine", dose: 75, unit: "mg/m²", days: "Days 1–7" },
         { name: "Venetoclax", dose: 400, unit: "mg", days: "Daily", fixed: true }
+      ]},
+      "Venetoclax": { name: "Venetoclax Monotherapy — CLL / SLL", cycle: "Daily (Ramp-up)", drugs: [
+        { name: "Venetoclax (Target)", dose: 400, unit: "mg", days: "Daily (Ramp-up: 20→50→100→200→400 mg)", fixed: true }
       ]},
       "ATRA": { name: "ATRA — APL", cycle: "Daily", drugs: [
         { name: "ATRA", dose: 45, unit: "mg/m²", days: "Daily (BID)" }
@@ -1460,15 +1583,55 @@
           { name: "Methotrexate PO", dose: 20, unit: "mg/m²", days: "Weekly" }
         ]}
       }},
-      "BFM": { name: "BFM — ALL Induction", cycle: "Phase Ia", drugs: [
-        { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–28" },
-        { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 8–29", capMg: 2.0, hep: "vinca" },
-        { name: "Daunorubicin", dose: 30, unit: "mg/m²", days: "Days 8–29", hep: "anthracycline" }
-      ]},
+      "BFM": { name: "BFM — ALL (Multi-phase)", cycle: "Multi-phase", phases: {
+        "Protocol I — Phase Ia (Induction)": { cycle: "Days 1–33", drugs: [
+          { name: "Prednisone", dose: 60, unit: "mg/m²", days: "Days 1–28 (then taper)" },
+          { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 8, 15, 22, 29", capMg: 2.0, hep: "vinca" },
+          { name: "Daunorubicin", dose: 30, unit: "mg/m²", days: "Days 8, 15, 22, 29", hep: "anthracycline" },
+          { name: "L-Asparaginase", dose: 5000, unit: "IU/m²", days: "Days 12, 15, 18, 21, 24, 27, 30, 33" },
+          { name: "IT Methotrexate", dose: 12, unit: "mg", days: "Days 1, 12, 33", fixed: true }
+        ]},
+        "Protocol I — Phase Ib (Consolidation)": { cycle: "Days 36–64", drugs: [
+          { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Days 36, 64", renal: "cyclophosphamide" },
+          { name: "Cytarabine", dose: 75, unit: "mg/m²", days: "4 blocks x 4 days", renal: "cytarabine" },
+          { name: "6-MP", dose: 60, unit: "mg/m²", days: "Days 36–63" },
+          { name: "IT Methotrexate", dose: 12, unit: "mg", days: "Days 45, 59", fixed: true }
+        ]},
+        "Protocol M (HD-MTX / Extra-compartment)": { cycle: "4 Courses q14d", drugs: [
+          { name: "High-Dose Methotrexate", dose: 5000, unit: "mg/m²", days: "Days 8, 22, 36, 50" },
+          { name: "6-MP", dose: 25, unit: "mg/m²", days: "Days 1–56" },
+          { name: "IT Methotrexate", dose: 12, unit: "mg", days: "Days 8, 22, 36, 50", fixed: true }
+        ]},
+        "Protocol II — Phase IIa (Re-induction)": { cycle: "Days 1–35", drugs: [
+          { name: "Dexamethasone", dose: 10, unit: "mg/m²", days: "Days 1–21 (then taper)" },
+          { name: "Vincristine", dose: 1.5, unit: "mg/m²", days: "Days 8, 15, 22, 29", capMg: 2.0, hep: "vinca" },
+          { name: "Doxorubicin", dose: 30, unit: "mg/m²", days: "Days 8, 15, 22, 29", hep: "anthracycline" },
+          { name: "L-Asparaginase", dose: 10000, unit: "IU/m²", days: "Days 8, 11, 15, 18" }
+        ]},
+        "Protocol II — Phase IIb (Re-consolidation)": { cycle: "Days 36–49", drugs: [
+          { name: "Cyclophosphamide", dose: 1000, unit: "mg/m²", days: "Day 36", renal: "cyclophosphamide" },
+          { name: "Cytarabine", dose: 75, unit: "mg/m²", days: "Days 38–41, 45–48", renal: "cytarabine" },
+          { name: "6-TG", dose: 60, unit: "mg/m²", days: "Days 36–49" },
+          { name: "IT Methotrexate", dose: 12, unit: "mg", days: "Days 38, 45", fixed: true }
+        ]},
+        "Maintenance": { cycle: "Continuous", drugs: [
+          { name: "6-MP", dose: 50, unit: "mg/m²", days: "Daily PO" },
+          { name: "Methotrexate PO", dose: 20, unit: "mg/m²", days: "Weekly PO" }
+        ]}
+      }},
       "VTD": { name: "VTD — Myeloma", cycle: "q21d", drugs: [
         { name: "Bortezomib", dose: 1.3, unit: "mg/m²", days: "Days 1, 4, 8, 11", hep: "bortezomib" },
         { name: "Thalidomide", dose: 100, unit: "mg", days: "Days 1–21", fixed: true },
         { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4, 8–11", fixed: true }
+      ]},
+      "VTD-PACE": { name: "VTD-PACE — Aggressive Myeloma / PCL", cycle: "q28d", drugs: [
+        { name: "Bortezomib", dose: 1.0, unit: "mg/m²", days: "Days 1, 4, 8, 11", hep: "bortezomib" },
+        { name: "Thalidomide", dose: 200, unit: "mg", days: "Daily", fixed: true },
+        { name: "Dexamethasone", dose: 40, unit: "mg", days: "Days 1–4", fixed: true },
+        { name: "Cisplatin (CI 96h)", dose: 10, unit: "mg/m²", days: "Days 1–4 (daily)", renal: "cisplatin" },
+        { name: "Doxorubicin (CI 96h)", dose: 10, unit: "mg/m²", days: "Days 1–4 (daily)", hep: "anthracycline" },
+        { name: "Cyclophosphamide (CI 96h)", dose: 400, unit: "mg/m²", days: "Days 1–4 (daily)", renal: "cyclophosphamide" },
+        { name: "Etoposide (CI 96h)", dose: 40, unit: "mg/m²", days: "Days 1–4 (daily)", hep: "etoposide", renal: "etoposide" }
       ]},
       "RVD": { name: "RVD — Myeloma", cycle: "q21d", drugs: [
         { name: "Lenalidomide", dose: 25, unit: "mg", days: "Days 1–14", fixed: true, renal: "lenalidomide" },
@@ -1494,8 +1657,12 @@
       "Imatinib": { name: "Imatinib — CML / Ph+ ALL", cycle: "Daily", drugs: [{ name: "Imatinib", dose: 400, unit: "mg", days: "Daily", fixed: true }] },
       "Dasatinib": { name: "Dasatinib — CML / Ph+ ALL", cycle: "Daily", drugs: [{ name: "Dasatinib", dose: 100, unit: "mg", days: "Daily", fixed: true }] },
       "Nilotinib": { name: "Nilotinib — CML", cycle: "BID", drugs: [{ name: "Nilotinib", dose: 300, unit: "mg", days: "BID", fixed: true }] },
+      "Bosutinib": { name: "Bosutinib — CML", cycle: "Daily", drugs: [{ name: "Bosutinib", dose: 400, unit: "mg", days: "Daily", fixed: true }] },
       "Ponatinib": { name: "Ponatinib — CML / Ph+ ALL", cycle: "Daily", drugs: [{ name: "Ponatinib", dose: 45, unit: "mg", days: "Daily", fixed: true }] },
-      "Ibrutinib": { name: "Ibrutinib — CLL / MCL", cycle: "Daily", drugs: [{ name: "Ibrutinib", dose: 420, unit: "mg", days: "Daily", fixed: true }] }
+      "Ibrutinib": { name: "Ibrutinib — CLL / MCL", cycle: "Daily", drugs: [{ name: "Ibrutinib", dose: 420, unit: "mg", days: "Daily", fixed: true }] },
+      "Acalabrutinib": { name: "Acalabrutinib — CLL / MCL", cycle: "BID", drugs: [{ name: "Acalabrutinib", dose: 100, unit: "mg", days: "q12h (BID)", fixed: true }] },
+      "Zanubrutinib": { name: "Zanubrutinib — CLL / WM / MCL", cycle: "BID or Daily", drugs: [{ name: "Zanubrutinib", dose: 160, unit: "mg", days: "BID (or 320 mg QD)", fixed: true }] },
+      "Pirtobrutinib": { name: "Pirtobrutinib — R/R CLL / MCL", cycle: "Daily", drugs: [{ name: "Pirtobrutinib", dose: 200, unit: "mg", days: "Daily", fixed: true }] }
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1621,14 +1788,15 @@
         const p = state.profile || {};
         const fullName = [p.first_name, p.father_name, p.last_name].filter(Boolean).join(" ").trim() || state.user.email;
         const rankLabel = p.rank === "consultant" ? tr.consultant : (p.rank === "specialist" ? tr.specialist : tr.resident);
-        $("welcome-text").textContent = `${tr.welcome} ${fullName}${p.specialty ? " • " + p.specialty : ""} (${rankLabel})`;
+        $("welcome-text").textContent = `${tr.welcome} ${fullName}`;
+        $("welcome-sub").textContent = `${p.specialty || "Hematology"} • ${rankLabel}`;
         $("owner-badge").classList.toggle("hidden", p.role !== "owner");
         $("session-badge").textContent = state.keepLoggedIn ? tr.sessionPersistent : tr.sessionTemp;
 
         $("prof-first-name").value = p.first_name || "";
         $("prof-father-name").value = p.father_name || "";
         $("prof-last-name").value = p.last_name || "";
-        $("prof-specialty").value = p.specialty || "";
+        $("prof-specialty").value = "Hematology";
         $("prof-rank").value = p.rank || "resident";
         $("prof-role").value = p.role || "doctor";
         $("prof-keep-login").checked = Boolean(state.keepLoggedIn);
@@ -1671,7 +1839,7 @@
           first_name: meta.first_name || "",
           father_name: meta.father_name || "",
           last_name: meta.last_name || "",
-          specialty: meta.specialty || "Hematology / Oncology",
+          specialty: "Hematology",
           rank: meta.rank || "resident"
         };
         const { data: created } = await sb.from("profiles").upsert(payload, { onConflict: "id" }).select().maybeSingle();
@@ -1932,7 +2100,7 @@
             first_name: $("su-first-name").value.trim(),
             father_name: $("su-father-name").value.trim(),
             last_name: $("su-last-name").value.trim(),
-            specialty: $("su-specialty").value.trim() || "Hematology / Oncology",
+            specialty: "Hematology",
             rank: "resident"
           };
           const { data, error } = await sb.auth.signUp({ email, password, options: { data: meta } });
@@ -1973,7 +2141,7 @@
           first_name: $("prof-first-name").value.trim(),
           father_name: $("prof-father-name").value.trim(),
           last_name: $("prof-last-name").value.trim(),
-          specialty: $("prof-specialty").value.trim(),
+          specialty: "Hematology",
           rank: $("prof-rank").value
         };
         const { data, error } = await sb.from("profiles").update(updates).eq("id", state.user.id).select().single();
